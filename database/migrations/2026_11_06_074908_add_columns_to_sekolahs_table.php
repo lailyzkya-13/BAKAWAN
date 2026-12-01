@@ -8,20 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('sekolahs', function (Blueprint $table) {
-            $table->string('nama_sekolah')->nullable();
-            $table->string('kode_sekolah')->nullable()->unique();
-        });
+        if (!Schema::hasColumn('sekolahs', 'nama_sekolah')) {
+            Schema::table('sekolahs', function (Blueprint $table) {
+                $table->string('nama_sekolah')->nullable();
+            });
+        }
+
+        if (!Schema::hasColumn('sekolahs', 'kode_sekolah')) {
+            Schema::table('sekolahs', function (Blueprint $table) {
+                $table->string('kode_sekolah')->nullable()->unique();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('sekolahs', function (Blueprint $table) {
-            $table->dropUnique(['kode_sekolah']);
-            $table->dropColumn([
-                'nama_sekolah',
-                'kode_sekolah',
-            ]);
-        });
+        // Pertahankan kolom sekolah yang sudah ada.
     }
 };

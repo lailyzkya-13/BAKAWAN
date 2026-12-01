@@ -1,0 +1,424 @@
+
+/* =========================================
+   LOGIN GURU BAKAWAN
+========================================= */
+
+:root {
+    --login-green: #1f3b2d;
+    --login-pink: #c04d72;
+    --login-pink-hover: #a93f63;
+    --login-text: #555555;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body.login-guru-body {
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: 'Poppins', sans-serif;
+    background: #263b40;
+}
+
+/* =========================================
+   BACKGROUND LOGIN
+========================================= */
+
+.login-guru-page {
+    position: relative;
+
+    width: 100%;
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 28px 24px;
+
+    background-image:
+        linear-gradient(
+            rgba(20, 35, 40, 0.15),
+            rgba(20, 35, 40, 0.15)
+        ),
+        url('../images/login-lahan-basah-landscape.jpg');
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* =========================================
+   WRAPPER LOGIN
+========================================= */
+
+.login-guru-page .login-wrapper {
+    width: 100%;
+    max-width: 420px;
+
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* =========================================
+   LOGO TENGAH
+========================================= */
+
+.login-guru-page .login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 14px;
+}
+
+.login-guru-page .logo-besar {
+    display: block;
+
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    margin: 0 auto;
+}
+
+/* =========================================
+   CARD LOGIN
+========================================= */
+
+.login-guru-page .login-card {
+    width: 100%;
+    max-width: 420px;
+
+    margin: 0 auto;
+    padding: 28px 30px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+
+    text-align: left;
+}
+
+/* =========================================
+   JUDUL LOGIN
+========================================= */
+
+.login-guru-page .login-card h2 {
+    margin: 0 0 8px;
+
+    text-align: center;
+
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: var(--login-green);
+}
+
+.login-guru-page .login-card p {
+    margin: 0 0 24px;
+
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    color: var(--login-text);
+}
+
+/* =========================================
+   FORM LOGIN
+========================================= */
+
+.login-guru-page .form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.login-guru-page .form-group label {
+    display: block;
+
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #333333;
+}
+
+.login-guru-page .form-group input {
+    display: block;
+
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    border: 1px solid #dddddd;
+    border-radius: 9px;
+
+    outline: none;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    background: #f7f3eb;
+    color: #333333;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-guru-page .form-group input:focus {
+    border-color: #c05378;
+
+    box-shadow:
+        0 0 0 3px rgba(192, 77, 114, 0.12);
+}
+
+.login-guru-page .form-group input::placeholder {
+    color: #999999;
+}
+
+/* =========================================
+   PASSWORD
+========================================= */
+
+.login-guru-page .password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.login-guru-page .password-wrapper input {
+    padding-right: 48px;
+}
+
+.login-guru-page .toggle-password {
+    position: absolute;
+
+    right: 8px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: #63836d;
+    font-size: 19px;
+
+    cursor: pointer;
+}
+
+.login-guru-page .toggle-password:hover {
+    color: #c04d72;
+}
+
+/* =========================================
+   TOMBOL MASUK
+========================================= */
+
+.login-guru-page .btn-masuk-guru {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 20px;
+    margin-top: 8px;
+
+    background: var(--login-pink);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.login-guru-page .btn-masuk-guru:hover {
+    background: var(--login-pink-hover);
+    transform: translateY(-1px);
+}
+
+.login-guru-page .btn-masuk-guru:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   PESAN ERROR
+========================================= */
+
+.login-guru-page .error-box {
+    background: #ffe5e5;
+    color: #b30000;
+
+    padding: 10px 12px;
+    margin-bottom: 16px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .login-guru-page {
+        padding: 28px 22px;
+    }
+
+    .login-guru-page .login-wrapper {
+        max-width: 410px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
+@media (max-width: 576px) {
+
+    .login-guru-page {
+        padding: 24px 18px;
+        background-position: center center;
+    }
+
+    .login-guru-page .login-wrapper {
+        max-width: 380px;
+    }
+
+    .login-guru-page .logo-besar {
+        width: 160px;
+    }
+
+    .login-guru-page .login-brand {
+        margin-bottom: 12px;
+    }
+
+    .login-guru-page .login-card {
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    .login-guru-page .login-card h2 {
+        font-size: 24px;
+    }
+
+    .login-guru-page .login-card p {
+        font-size: 12px;
+        margin-bottom: 22px;
+    }
+
+    .login-guru-page .form-group {
+        margin-bottom: 16px;
+    }
+
+    .login-guru-page .form-group label {
+        font-size: 13px;
+    }
+
+    .login-guru-page .form-group input {
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .login-guru-page .btn-masuk-guru {
+        min-height: 48px;
+        font-size: 14px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE HP KECIL
+========================================= */
+
+@media (max-width: 360px) {
+
+    .login-guru-page {
+        padding: 20px 12px;
+    }
+
+    .login-guru-page .login-card {
+        padding: 22px 16px;
+    }
+
+    .login-guru-page .logo-besar {
+        width: 145px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE LAYAR PENDEK
+========================================= */
+
+@media (max-height: 650px) {
+
+    .login-guru-page {
+        align-items: flex-start;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+}
