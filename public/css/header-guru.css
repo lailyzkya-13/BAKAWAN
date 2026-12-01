@@ -1,0 +1,220 @@
+
+/* =========================================
+   HEADER GURU BAKAWAN
+========================================= */
+
+.header-guru {
+    position: relative;
+    width: 100%;
+    height: 76px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+
+    flex-shrink: 0;
+    z-index: 1000;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.header-guru .navbar-bakawan {
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    background: #ffffff;
+}
+
+.header-guru .header-container {
+    width: 100%;
+    max-width: 1320px;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+
+    padding: 0 30px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   LOGO BAKAWAN
+   UKURAN SAMA DENGAN HEADER SISWA
+========================================= */
+
+.header-guru .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 220px;
+    height: 72px;
+
+    flex: 0 0 220px;
+
+    margin: 0;
+    padding: 0;
+}
+
+.header-guru .logo-bakawan {
+    display: block;
+
+    width: 220px !important;
+    height: 72px !important;
+
+    object-fit: contain;
+    transform: none;
+}
+
+/* =========================================
+   IDENTITAS GURU
+========================================= */
+
+.header-guru .login-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: auto;
+    margin: 0 0 0 auto;
+    padding: 0;
+}
+
+.header-guru .guru-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 110px;
+    height: 42px;
+
+    padding: 0 20px;
+    gap: 9px;
+
+    background: #216b57;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    user-select: none;
+}
+
+.header-guru .guru-badge i {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* =========================================
+   RESPONSIVE LAPTOP KECIL
+========================================= */
+
+@media (min-width: 992px) and (max-width: 1200px) {
+
+    .header-guru .header-container {
+        padding: 0 22px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .header-guru {
+        height: 72px;
+    }
+
+    .header-guru .header-container {
+        padding: 0 24px;
+    }
+
+    .header-guru .logo-area {
+        width: 185px;
+        height: 65px;
+        flex-basis: 185px;
+    }
+
+    .header-guru .logo-bakawan {
+        width: 185px !important;
+        height: 65px !important;
+        object-fit: contain;
+    }
+
+    .header-guru .guru-badge {
+        min-width: 100px;
+        height: 40px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE HP
+========================================= */
+
+@media (max-width: 576px) {
+
+    .header-guru {
+        height: 64px;
+    }
+
+    .header-guru .header-container {
+        padding: 0 16px;
+    }
+
+    .header-guru .logo-area {
+        width: 155px;
+        height: 55px;
+        flex-basis: 155px;
+    }
+
+    .header-guru .logo-bakawan {
+        width: 155px !important;
+        height: 55px !important;
+        object-fit: contain;
+    }
+
+    .header-guru .guru-badge {
+        min-width: 82px;
+        height: 36px;
+
+        padding: 0 12px;
+        gap: 6px;
+
+        font-size: 13px;
+        border-radius: 9px;
+    }
+
+    .header-guru .guru-badge i {
+        font-size: 15px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE HP SANGAT KECIL
+========================================= */
+
+@media (max-width: 360px) {
+
+    .header-guru .header-container {
+        padding: 0 12px;
+    }
+
+    .header-guru .guru-badge {
+        min-width: 75px;
+        padding: 0 10px;
+    }
+
+}

@@ -72,11 +72,7 @@
                 <a
                     href="{{ route('materi.siswa') }}"
                     class="btn-mulai">
-
                     <span>Mulai Belajar</span>
-
-                    <span class="panah">→</span>
-
                 </a>
 
             </div>

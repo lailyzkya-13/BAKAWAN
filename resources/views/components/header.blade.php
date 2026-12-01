@@ -1,4 +1,7 @@
 
+{{-- GLOBAL RESPONSIVE CSS --}}
+<link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+
 <header class="main-header">
     <nav class="navbar navbar-expand-lg navbar-bakawan">
 
@@ -105,3 +108,24 @@
 
     </nav>
 </header>
+
+{{-- BOOTSTRAP JAVASCRIPT OTOMATIS UNTUK MENU MOBILE --}}
+@once
+    <script>
+        window.addEventListener('load', function () {
+
+            // Muat Bootstrap hanya jika belum tersedia
+            if (typeof window.bootstrap?.Collapse === 'undefined') {
+
+                const script = document.createElement('script');
+
+                script.src =
+                    'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js';
+
+                document.body.appendChild(script);
+
+            }
+
+        });
+    </script>
+@endonce
