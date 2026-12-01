@@ -174,15 +174,6 @@
             margin-top: 18px;
         }
 
-        .hero-decoration img {
-            width: 65px;
-            height: 65px;
-            object-fit: contain;
-            border-radius: 12px;
-            background: white;
-            padding: 5px;
-        }
-
         /* =====================================
            3. STATUS PERMAINAN
         ===================================== */
@@ -422,20 +413,27 @@
         }
 
         .scene-title {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
             font-size: 13px;
             font-weight: 700;
             margin-bottom: 6px;
+            text-align: center;
         }
 
         .scene-description {
-            font-size: 10px;
+            font-size: 20px;
             color: var(--muted);
             margin-bottom: 18px;
         }
 
         .material-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
             gap: 8px;
         }
 
@@ -455,9 +453,9 @@
 
         .material-item small {
             display: block;
-            font-size: 8px;
+            font-size: 11px;
             color: var(--muted);
-            margin-top: 5px;
+            margin-top: 8px;
         }
 
         .material-item:hover:not(:disabled) {
@@ -483,6 +481,67 @@
             font-size: 11px;
             font-weight: 700;
             margin-top: 17px;
+        }
+
+        /* =====================================
+           DRAG AND DROP BAHAN BAKU (BACKUP)
+        ===================================== */
+
+        .material-item[draggable="true"] {
+            cursor: grab;
+            user-select: none;
+        }
+
+        .material-item.dragging {
+            opacity: 0.4;
+            transform: scale(0.95);
+        }
+
+        .material-dropzone {
+            min-height: 130px;
+            margin-top: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: white;
+            border: 2px dashed var(--green);
+            border-radius: 18px;
+            color: var(--green);
+            transition: 0.2s;
+        }
+
+        .material-dropzone>i {
+            font-size: 34px;
+        }
+
+        .material-dropzone strong {
+            font-size: 12px;
+        }
+
+        .material-dropzone small {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .material-dropzone.drag-over {
+            background: var(--green-light);
+            border-color: var(--pink);
+            transform: scale(1.02);
+        }
+
+        .material-dropzone.complete {
+            background: var(--green-light);
+            border-style: solid;
+        }
+
+        @media (max-width: 650px) {
+            .material-dropzone {
+                min-height: 110px;
+                padding: 14px;
+            }
         }
 
         /* =====================================
@@ -516,7 +575,7 @@
 
         .craft-steps {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
             gap: 10px;
             margin-top: 20px;
         }
@@ -539,7 +598,7 @@
 
         .craft-step small {
             display: block;
-            font-size: 9px;
+            font-size: 15px;
             line-height: 1.5;
         }
 
@@ -607,7 +666,7 @@
         }
 
         .price-option small {
-            font-size: 9px;
+            font-size: 15px;
             color: var(--muted);
         }
 
@@ -1037,7 +1096,7 @@
             }
 
             .material-grid {
-                grid-template-columns: repeat(5, 1fr);
+                grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
                 gap: 4px;
             }
 
@@ -1100,12 +1159,13 @@
 
         /* FOTO PRODUK */
         .foto-produk {
-            width: 135px;
-            height: 115px;
+            width: 260px;
+            max-width: 100%;
+            height: 220px;
             object-fit: contain;
             border-radius: 15px;
             display: block;
-            margin: 0 auto 12px;
+            margin: 0 auto 15px;
             background: #fffaf4;
             padding: 6px;
         }
@@ -1140,12 +1200,12 @@
 
         .foto-produk-mini {
             display: inline-block;
-            width: 54px;
-            height: 54px;
+            width: 200px;
+            height: 200px;
             object-fit: contain;
             vertical-align: middle;
             border-radius: 10px;
-            margin-right: 8px;
+            margin-right: 10px;
         }
 
         .foto-langkah {
@@ -1159,8 +1219,9 @@
 
         .material-item img {
             display: block;
-            width: 52px;
-            height: 52px;
+            width: 150px;
+            height: 150px;
+            max-width: 100%;
             object-fit: contain;
             margin: 0 auto;
         }
@@ -1170,7 +1231,7 @@
             height: 150px;
         }
 
-        .craft-product > i {
+        .craft-product>i {
             font-size: 70px;
             color: var(--green);
         }
@@ -1180,7 +1241,7 @@
             height: 58px;
         }
 
-        .craft-step > span > i {
+        .craft-step>span>i {
             font-size: 30px;
             color: var(--green);
         }
@@ -1188,8 +1249,11 @@
         .shop-image img {
             display: block;
             width: 100%;
-            max-height: 170px;
+            height: 250px;
+
             object-fit: cover;
+            object-position: center;
+
             border-radius: 14px;
             margin: 0 auto 14px;
         }
@@ -1245,15 +1309,14 @@
             }
 
             .material-item img {
-                width: 42px;
-                height: 42px;
+                width: 100px;
+                height: 100px;
             }
 
             .nature-scene .nature-icons i {
                 font-size: 34px;
             }
         }
-
     </style>
 </head>
 
@@ -1282,18 +1345,6 @@
                 Buat produk, buka toko, layani pelanggan,
                 dan selamatkan lingkungan lahan basah.
             </p>
-
-            <div class="hero-decoration">
-
-                <img src="{{ asset('images/ikan.png') }}" alt="Ikan">
-
-                <img src="{{ asset('images/purun.jpeg') }}" alt="Tanaman Purun">
-
-                <img src="{{ asset('images/tas-purun.png') }}" alt="Tas Anyaman Purun">
-
-                <img src="{{ asset('images/kerupuk-ikan.png') }}" alt="Kerupuk Ikan">
-
-            </div>
 
         </section>
 
@@ -1357,79 +1408,59 @@
             Belajar berwirausaha sambil menjaga lahan basah <i class="bi bi-leaf-fill" aria-hidden="true"></i>
         </footer>
 
-    </main>
 
-
-    <!-- =====================================
+        <!-- =====================================
          JAVASCRIPT PERMAINAN
     ====================================== -->
 
+    </main>
+
+
+    @php
+        $produkUntukSiswa = $daftarProduk->map(function ($produk) {
+            return [
+                'id' => $produk->id,
+                'name' => $produk->nama_produk,
+                'description' => $produk->deskripsi,
+                'category' => $produk->kategori,
+                'image' => $produk->gambar_produk
+                    ? asset('images/wirausaha/' . $produk->gambar_produk)
+                    : null,
+                'cost' => (int) $produk->modal,
+                'prices' => $produk->harga_jual ?? [],
+                'materials' => collect($produk->bahan_baku ?? [])
+                    ->map(function ($bahan) {
+                        return [
+                            'name' => $bahan['nama'] ?? 'Bahan baku',
+                            'image' => !empty($bahan['gambar'])
+                                ? asset('images/wirausaha/' . $bahan['gambar'])
+                                : null,
+                        ];
+                    })->values()->all(),
+                'steps' => collect($produk->langkah_produksi ?? [])
+                    ->map(function ($langkah) {
+                        return [
+                            'title' => $langkah['judul'] ?? 'Tahapan produksi',
+                            'icon' => $langkah['ikon'] ?? null,
+                            'image' => !empty($langkah['gambar'])
+                                ? asset('images/wirausaha/' . $langkah['gambar'])
+                                : null,
+                        ];
+                    })->values()->all(),
+            ];
+        })->values()->all();
+    @endphp
+
     <script>
+
 
         /* =====================================
            1. DATA PRODUK
         ===================================== */
 
 
-        const products = {
+        const products = @json($produkUntukSiswa);
 
-            purun: {
-                name: "Tas Anyaman Purun",
-
-                // Foto produk jadi
-                image: "{{ asset('images/tas-purun.png') }}",
-
-                // Foto bahan baku
-                materialImage: "{{ asset('images/purun.jpeg') }}",
-
-                cost: 8000,
-                prices: [10000, 12000, 15000],
-
-                steps: [
-                    {
-                        image: "{{ asset('images/purun.jpeg') }}",
-                        title: "Siapkan Purun"
-                    },
-                    {
-                        icon: "bi bi-arrow-left-right",
-                        title: "Anyam Purun"
-                    },
-                    {
-                        image: "{{ asset('images/tas-purun.png') }}",
-                        title: "Rapikan Tas"
-                    }
-                ]
-            },
-
-            ikan: {
-                name: "Kerupuk Ikan",
-
-                // Foto produk jadi
-                image: "{{ asset('images/kerupuk-ikan.png') }}",
-
-                // Foto bahan baku
-                materialImage: "{{ asset('images/ikan.png') }}",
-
-                cost: 4000,
-                prices: [6000, 8000, 10000],
-
-                steps: [
-                    {
-                        image: "{{ asset('images/ikan.png') }}",
-                        title: "Siapkan Ikan"
-                    },
-                    {
-                        icon: "bi bi-basket",
-                        title: "Campur Bahan"
-                    },
-                    {
-                        icon: "bi bi-sun",
-                        title: "Jemur Kerupuk"
-                    }
-                ]
-            }
-
-        };
 
 
         function renderVisual(item, className = "foto-game") {
@@ -1617,34 +1648,27 @@
         }
 
 
-        function calculateStars() {
 
+        function calculateStars() {
             let stars = 0;
 
-            if (game.product && game.collected.length === 3) {
+            if (game.product && game.collected.length === game.product.materials.length) {
                 stars++;
             }
 
-            if (game.craftStep === 3) {
+            if (game.product && game.craftStep === game.product.steps.length) {
                 stars++;
             }
 
-            if (game.price) {
-                stars++;
-            }
+            if (game.price) stars++;
 
             stars += game.customerIndex;
 
-            if (game.stage >= 5 || game.cleaned.length === 4) {
-                stars++;
-            }
+            if (game.cleaned.length === 4) stars++;
 
-            if (game.ecoChoice === "good") {
-                stars++;
-            }
+            if (game.ecoChoice === "good") stars++;
 
             return stars;
-
         }
 
 
@@ -1745,177 +1769,102 @@
            9. TAHAP 1: BAHAN BAKU
         ===================================== */
 
+
         function renderMaterialStage() {
-
-
             let html = `
-
-    <span class="stage-label">
-        MISI 1 DARI 6
-    </span>
-
-    <h2 class="stage-title">
-        <i class="bi bi-flower1"></i>
-        Ayo Cari Bahan Baku!
-    </h2>
-
-    <p class="stage-description">
-        Pilih produk yang ingin kamu buat.
-        Setelah itu, ketuk bahan baku untuk mengumpulkannya.
-    </p>
-
-`;
-
-
+                <span class="stage-label">MISI 1 DARI 6</span>
+                <h2 class="stage-title"><i class="bi bi-flower1"></i> Ayo Cari Bahan Baku!</h2>
+                <p class="stage-description">
+                    Pilih produk yang ingin dibuat. Kumpulkan semua bahan baku yang terdaftar.
+                    Seret bahan ke keranjang atau ketuk jika menggunakan HP.
+                </p>
+            `;
 
             if (!game.product) {
-
-                html += `
-
-                    <div class="product-grid">
-
-                        <button
-                            type="button"
-                            class="product-option"
-                            data-action="choose-product"
-                            data-product="purun">
-
-                            <img
-    src="{{ asset('images/tas-purun.png') }}"
-    alt="Tas Anyaman Purun"
-    class="foto-produk"
->
-
-                            <strong>Tas Anyaman Purun</strong>
-
-                            <small>
-                                Kerajinan dari tanaman purun
-                                yang tumbuh di lahan basah.
-                            </small>
-
-                        </button>
-
-
-                        <button
-                            type="button"
-                            class="product-option"
-                            data-action="choose-product"
-                            data-product="ikan">
-
-                            <img
-    src="{{ asset('images/kerupuk-ikan.png') }}"
-    alt="Kerupuk Ikan"
-    class="foto-produk"
->
-
-                            <strong>Kerupuk Ikan</strong>
-
-                            <small>
-                                Makanan olahan dari ikan
-                                hasil perikanan.
-                            </small>
-
-                        </button>
-
-                    </div>
-
-                    <div class="feedback">
-                        <i class="bi bi-lightbulb-fill feedback-icon" aria-hidden="true"></i>
-                        Pilih satu produk untuk memulai usahamu!
-                    </div>
-
-                `;
-
-            } else {
-
-                let materialHTML = "";
-
-                for (let i = 0; i < 5; i++) {
-
-                    const collected =
-                        game.collected.includes(i);
-
-                    materialHTML += `
-
-                        
-<button
-    type="button"
-    class="material-item ${collected ? "collected" : ""}"
-    data-action="collect"
-    data-index="${i}"
-    ${collected || game.collected.length >= 3 ? "disabled" : ""}>
-
-    <span>
-        ${collected
-                            ? '<i class="bi bi-check-circle-fill"></i>'
-                            : `<img src="${game.product.materialImage}" alt="Bahan baku">`
-                        }
-    </span>
-
-    <small>
-        ${collected ? "Diambil" : "Ketuk"}
-    </small>
-
-</button>
-
-
-                    `;
-
+                if (!products.length) {
+                    stageContent.innerHTML = `
+                        ${html}
+                        <div class="feedback warning">
+                            Belum ada produk aktif. Minta guru mengaktifkan produk di menu Kelola Wirausaha Lahan Basah.
+                        </div>`;
+                    return;
                 }
 
+                let productCards = "";
 
-                html += `
+                products.forEach(function (product) {
+                    productCards += `
+                        <button type="button" class="product-option"
+                            data-action="choose-product" data-product="${product.id}">
+                            ${product.image ? `<img src="${product.image}" alt="${product.name}" class="foto-produk">` : ""}
+                            <strong>${product.name}</strong>
+                            <small>${product.description || product.category || "Produk kewirausahaan lahan basah"}</small>
+                        </button>`;
+                });
 
-                    <div class="material-scene">
-
-                        <div class="scene-title">
-                            ${renderVisual(game.product, "foto-produk-mini")} ${game.product.name}
-                        </div>
-
-                        <p class="scene-description">
-                            Ketuk 3 bahan baku secukupnya!
-                        </p>
-
-                        <div class="material-grid">
-                            ${materialHTML}
-                        </div>
-
-                        <div class="collection-count">
-                            <i class="bi bi-basket-fill" aria-hidden="true"></i>
-                            Bahan terkumpul: ${game.collected.length}/3
-                        </div>
-
-                    </div>
-
-
-                    
-<div class="feedback">
-    <i class="bi bi-leaf-fill feedback-icon"></i>
-    Ingat! Ambil bahan secukupnya
-    agar alam tetap terjaga.
-</div>
-
-
-                    <div class="button-center">
-
-                        <button
-                            type="button"
-                            class="game-button pink"
-                            data-action="next-craft"
-                            ${game.collected.length < 3 ? "disabled" : ""}>
-
-                            Lanjut Membuat Produk <i class="bi bi-arrow-right" aria-hidden="true"></i>
-
-                        </button>
-
-                    </div>
-
-                `;
-
+                stageContent.innerHTML = `
+                    ${html}
+                    <div class="product-grid">${productCards}</div>
+                    <div class="feedback">
+                        <i class="bi bi-lightbulb-fill feedback-icon"></i>
+                        Pilih satu produk untuk memulai usahamu!
+                    </div>`;
+                return;
             }
 
-            stageContent.innerHTML = html;
+            let materialHTML = "";
 
+            game.product.materials.forEach(function (material, index) {
+                const collected = game.collected.includes(index);
+
+                materialHTML += `
+                    <button type="button" draggable="true"
+                        class="material-item ${collected ? "collected" : ""}"
+                        data-action="collect" data-index="${index}"
+                        ${collected || game.collected.length >= game.product.materials.length ? "disabled" : ""}>
+                        <span>
+                            ${collected
+                        ? '<i class="bi bi-check-circle-fill"></i>'
+                        : material.image
+                            ? `<img src="${material.image}" alt="${material.name}">`
+                            : '<i class="bi bi-box-seam"></i>'}
+                        </span>
+                        <small>${collected ? "Diambil" : material.name}</small>
+                    </button>`;
+            });
+
+            const totalMaterials = game.product.materials.length;
+            const allCollected = totalMaterials > 0 && game.collected.length === totalMaterials;
+
+            stageContent.innerHTML = `
+                ${html}
+                <div class="material-scene">
+                    <div class="scene-title">
+                        ${game.product.image ? `<img src="${game.product.image}" class="foto-produk-mini" alt="${game.product.name}">` : ""}
+                        ${game.product.name}
+                    </div>
+                    <p class="scene-description">Kumpulkan ${totalMaterials} bahan baku untuk membuat produk ini.</p>
+                    <div class="material-grid">${materialHTML}</div>
+                    <div class="material-dropzone ${allCollected ? "complete" : ""}" id="materialDropzone">
+                        <i class="bi bi-basket2-fill" aria-hidden="true"></i>
+                        <strong>${allCollected ? "Semua bahan sudah terkumpul!" : "Seret bahan baku ke sini"}</strong>
+                        <small>Atau ketuk bahan baku untuk mengumpulkannya.</small>
+                    </div>
+                    <div class="collection-count">
+                        <i class="bi bi-basket-fill"></i>
+                        Bahan terkumpul: ${game.collected.length}/${totalMaterials}
+                    </div>
+                </div>
+                <div class="feedback">
+                    <i class="bi bi-leaf-fill feedback-icon"></i>
+                    Ambil bahan secukupnya agar sumber daya alam tetap terjaga.
+                </div>
+                <div class="button-center">
+                    <button type="button" class="game-button pink" data-action="next-craft"
+                        ${!allCollected ? "disabled" : ""}>
+                        Lanjut Membuat Produk <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>`;
         }
 
 
@@ -1923,124 +1872,58 @@
            10. TAHAP 2: MEMBUAT PRODUK
         ===================================== */
 
-        function renderCraftStage() {
 
+        function renderCraftStage() {
+            const totalSteps = game.product.steps.length;
             let stepsHTML = "";
 
             game.product.steps.forEach(function (step, index) {
-
-                let className = "";
-
-                if (index < game.craftStep) {
-                    className = "done";
-                } else if (index === game.craftStep) {
-                    className = "active";
-                }
+                const className = index < game.craftStep
+                    ? "done"
+                    : index === game.craftStep ? "active" : "";
 
                 stepsHTML += `
-
-                    <button
-                        type="button"
-                        class="craft-step ${className}"
-                        data-action="craft"
-                        data-index="${index}"
+                    <button type="button" class="craft-step ${className}"
+                        data-action="craft" data-index="${index}"
                         ${index !== game.craftStep ? "disabled" : ""}>
-
                         <span>
                             ${index < game.craftStep
-                                ? '<i class="bi bi-check-circle-fill" aria-hidden="true"></i>'
-                                : renderVisual(step, "foto-langkah")}
+                        ? '<i class="bi bi-check-circle-fill"></i>'
+                        : step.image
+                            ? `<img src="${step.image}" class="foto-langkah" alt="${step.title}">`
+                            : `<i class="${step.icon || "bi bi-tools"}"></i>`}
                         </span>
-
-                        <small>
-                            ${step.title}
-                        </small>
-
-                    </button>
-
-                `;
-
+                        <small>${step.title}</small>
+                    </button>`;
             });
 
-
-            const productDisplay =
-                game.craftStep === 3
-                    ? renderVisual(game.product, "foto-game")
-                    : renderVisual({ image: game.product.materialImage }, "foto-game");
-
+            const finished = game.craftStep === totalSteps;
+            const productDisplay = game.product.image
+                ? `<img src="${game.product.image}" class="foto-game" alt="${game.product.name}">`
+                : '<i class="bi bi-box-seam"></i>';
 
             stageContent.innerHTML = `
-
-                <span class="stage-label">
-                    MISI 2 DARI 6
-                </span>
-
-                <h2 class="stage-title">
-    <i class="bi bi-tools"></i>
-    Ayo Buat Produk!
-</h2>
-
-                <p class="stage-description">
-                    Ketuk setiap langkah untuk membuat produkmu.
-                </p>
-
+                <span class="stage-label">MISI 2 DARI 6</span>
+                <h2 class="stage-title"><i class="bi bi-tools"></i> Ayo Buat Produk!</h2>
+                <p class="stage-description">Selesaikan tahapan produksi sesuai urutan.</p>
                 <div class="craft-scene">
-
-                    <div style="font-size:12px;font-weight:700;">
-                        ${game.product.name}
-                    </div>
-
-                    <div class="craft-product">
-                        ${productDisplay}
-                    </div>
-
-                    <div style="font-size:11px;color:#78877F;">
-                        ${game.craftStep}/3 langkah selesai
-                    </div>
-
-                    <div class="craft-steps">
-                        ${stepsHTML}
-                    </div>
-
+                    <div style="font-size:12px;font-weight:700;">${game.product.name}</div>
+                    <div class="craft-product">${productDisplay}</div>
+                    <div style="font-size:11px;color:#78877F;">${game.craftStep}/${totalSteps} langkah selesai</div>
+                    <div class="craft-steps">${stepsHTML}</div>
                 </div>
-
-
-                ${game.craftStep === 3 ? `
-
-                    
-<div class="feedback">
-    <i class="bi bi-check-circle-fill feedback-icon"></i>
-    Hebat! Produkmu berhasil dibuat!
-</div>
-
-
+                ${finished ? `
+                    <div class="feedback"><i class="bi bi-check-circle-fill feedback-icon"></i> Hebat! Produkmu berhasil dibuat!</div>
                     <div class="button-center">
-
-                        <button
-                            type="button"
-                            class="game-button pink"
-                            data-action="next-shop">
-
-                            Atur Toko Sekarang <i class="bi bi-arrow-right" aria-hidden="true"></i>
-
+                        <button type="button" class="game-button pink" data-action="next-shop">
+                            Atur Toko Sekarang <i class="bi bi-arrow-right"></i>
                         </button>
-
                     </div>
-
                 ` : `
-
-                    
-<div class="feedback">
-    <i class="bi bi-lightbulb-fill feedback-icon"></i>
-    Selesaikan ketiga langkah untuk
-    menghasilkan produk.
-</div>
-
-
-                `}
-
-            `;
-
+                    <div class="feedback"><i class="bi bi-lightbulb-fill feedback-icon"></i>
+                        Selesaikan ${totalSteps} tahapan produksi untuk menghasilkan produk.
+                    </div>
+                `}`;
         }
 
 
@@ -2112,7 +1995,7 @@
 
                     <div class="shop-image">
     <img
-        src="{{ asset('images/pasar-lahan-basah.jpg') }}"
+        src="{{ asset('images/pasar2.png') }}"
         alt="Pasar tradisional lahan basah"
     >
 </div>
@@ -2538,8 +2421,8 @@
 
                         <span>
                             ${cleaned
-                                ? '<i class="bi bi-check-circle-fill" aria-hidden="true"></i>'
-                                : `<i class="${item.icon}" aria-hidden="true"></i>`}
+                        ? '<i class="bi bi-check-circle-fill" aria-hidden="true"></i>'
+                        : `<i class="${item.icon}" aria-hidden="true"></i>`}
                         </span>
 
                         <small>${cleaned ? "Bersih!" : item.name}</small>
@@ -2582,8 +2465,8 @@
                     ${game.ecoChoice ? `
                         <div class="feedback ${game.ecoChoice === "good" ? "" : "warning"}">
                             ${game.ecoChoice === "good"
-                                ? '<i class="bi bi-star-fill feedback-icon" aria-hidden="true"></i> Hebat! Kamu pengusaha yang peduli lingkungan!'
-                                : '<i class="bi bi-heart-fill feedback-icon" aria-hidden="true"></i> Belum tepat. Sumber daya lahan basah harus dijaga agar tetap lestari.'}
+                        ? '<i class="bi bi-star-fill feedback-icon" aria-hidden="true"></i> Hebat! Kamu pengusaha yang peduli lingkungan!'
+                        : '<i class="bi bi-heart-fill feedback-icon" aria-hidden="true"></i> Belum tepat. Sumber daya lahan basah harus dijaga agar tetap lestari.'}
                         </div>
                     ` : ""}
 
@@ -2764,11 +2647,16 @@
 
             if (action === "choose-product") {
 
-                const key = button.dataset.product;
+                const productId = button.dataset.product;
 
-                game.product = products[key];
+                game.product = products.find(function (product) {
+                    return String(product.id) === String(productId);
+                });
 
                 game.collected = [];
+                game.craftStep = 0;
+                game.price = null;
+                game.packaging = "eco";
 
             }
 
@@ -2782,7 +2670,7 @@
 
                 if (
                     !game.collected.includes(index) &&
-                    game.collected.length < 3
+                    game.collected.length < game.product.materials.length
                 ) {
 
                     game.collected.push(index);
@@ -2796,7 +2684,7 @@
 
             else if (action === "next-craft") {
 
-                if (game.collected.length === 3) {
+                if (game.collected.length === game.product.materials.length) {
 
                     game.stage = 1;
 
@@ -2825,7 +2713,7 @@
 
             else if (action === "next-shop") {
 
-                if (game.craftStep === 3) {
+                if (game.craftStep === game.product.steps.length) {
 
                     game.stage = 2;
 
@@ -3015,10 +2903,108 @@
 
 
         /* =====================================
+           DRAG AND DROP BAHAN BAKU
+           Hanya aktif pada Misi 1.
+        ===================================== */
+
+        // Mulai menyeret salah satu bahan baku.
+        stageContent.addEventListener("dragstart", function (event) {
+
+            const item = event.target.closest(".material-item");
+
+            if (!item || item.disabled || game.stage !== 0) return;
+
+            event.dataTransfer.setData(
+                "text/plain",
+                "bakawan-material:" + item.dataset.index
+            );
+
+            event.dataTransfer.effectAllowed = "move";
+            item.classList.add("dragging");
+
+        });
+
+
+        // Hapus efek visual setelah proses menyeret selesai.
+        stageContent.addEventListener("dragend", function (event) {
+
+            const item = event.target.closest(".material-item");
+
+            if (item) {
+                item.classList.remove("dragging");
+            }
+
+        });
+
+
+        // Izinkan bahan dijatuhkan ke area keranjang.
+        stageContent.addEventListener("dragover", function (event) {
+
+            const dropzone = event.target.closest("#materialDropzone");
+
+            if (!dropzone || game.stage !== 0) return;
+
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "move";
+            dropzone.classList.add("drag-over");
+
+        });
+
+
+        // Hilangkan efek saat bahan keluar dari area keranjang.
+        stageContent.addEventListener("dragleave", function (event) {
+
+            const dropzone = event.target.closest("#materialDropzone");
+
+            if (!dropzone) return;
+
+            if (!dropzone.contains(event.relatedTarget)) {
+                dropzone.classList.remove("drag-over");
+            }
+
+        });
+
+
+        // Masukkan bahan ke keranjang saat dilepaskan.
+        stageContent.addEventListener("drop", function (event) {
+
+            const dropzone = event.target.closest("#materialDropzone");
+
+            if (!dropzone || game.stage !== 0) return;
+
+            event.preventDefault();
+            dropzone.classList.remove("drag-over");
+
+            const draggedData = event.dataTransfer.getData("text/plain");
+            const prefix = "bakawan-material:";
+
+            if (!draggedData.startsWith(prefix)) return;
+
+            const index = Number(draggedData.slice(prefix.length));
+
+            if (
+                Number.isInteger(index) &&
+                index >= 0 &&
+                index < game.product.materials.length &&
+                game.product &&
+                !game.collected.includes(index) &&
+                game.collected.length < game.product.materials.length
+            ) {
+
+                game.collected.push(index);
+                renderGame();
+
+            }
+
+        });
+
+
+        /* =====================================
            16. MULAI PERMAINAN
         ===================================== */
 
         renderGame();
+
 
     </script>
 

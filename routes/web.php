@@ -15,6 +15,7 @@ use App\Http\Controllers\AuthGuruController;
 use App\Http\Controllers\KelolaAktivitasController;
 use App\Http\Controllers\KelolaHubunganEkosistemController;
 use App\Http\Controllers\KelolaPetualanganBangauController;
+use App\Http\Controllers\ProdukWirausahaController;
 
 use App\Models\Materi;
 use App\Models\Siswa;
@@ -875,17 +876,43 @@ Route::middleware('auth')
    AKTIVITAS 4 - WIRAUSAHA LAHAN BASAH
 ========================================== */
 
-Route::get('/aktivitas/wirausaha-lahan-basah', function () {
+// AKTIVITAS 4 - WIRAUSAHA LAHAN BASAH
+Route::get(
+    '/aktivitas/wirausaha-lahan-basah',
+    [AktivitasController::class, 'wirausahaLahanBasah']
+)->name('aktivitas.empat');
 
-    return view('aktivitas-empat');
+/* ==========================================
+   CRUD AKTIVITAS 4 - WIRAUSAHA LAHAN BASAH
+========================================== */
 
-})->name('aktivitas.empat');
+Route::middleware('auth')
+    ->prefix('guru/aktivitas/wirausaha')
+    ->name('guru.aktivitas.empat.')
+    ->group(function () {
 
+        // READ - Menampilkan daftar produk
+        Route::get(
+            '/',
+            [ProdukWirausahaController::class, 'index']
+        )->name('index');
 
-// UJI COBA AKTIVITAS 4 VERSI BACKUP
+        // CREATE - Menambahkan produk
+        Route::post(
+            '/',
+            [ProdukWirausahaController::class, 'store']
+        )->name('store');
 
-Route::get('/uji-aktivitas-empat', function () {
+        // UPDATE - Mengedit produk
+        Route::put(
+            '/{id}',
+            [ProdukWirausahaController::class, 'update']
+        )->name('update');
 
-    return view('aktivitas-empat-backup');
+        // DELETE - Menghapus produk
+        Route::delete(
+            '/{id}',
+            [ProdukWirausahaController::class, 'destroy']
+        )->name('destroy');
 
-})->name('uji.aktivitas.empat');
+    });

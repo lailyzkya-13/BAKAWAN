@@ -638,8 +638,8 @@ body {
 ========================================= */
 
 .drop-area .objek-card {
-    width: 108px;
-    min-height: 135px;
+    width: 150px;
+    min-height: 150px;
 
     cursor: default;
 
@@ -647,8 +647,8 @@ body {
 }
 
 .drop-area .objek-image {
-    width: 70px;
-    height: 62px;
+    width: 200px;
+    height: 200px;
 }
 
 .drop-area .drag-text {
