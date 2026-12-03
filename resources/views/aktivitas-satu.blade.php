@@ -149,35 +149,14 @@
 
                     @forelse ($objekAktivitas as $objek)
 
+
                         @php
-                            /*
-                             * Nama gambar berdasarkan nama objek.
-                             * Tidak perlu mengubah database.
-                             */
-
-                            $namaObjek = strtolower(
-                                trim($objek->nama_objek)
-                            );
-
-                            $daftarGambar = [
-                                'teratai' => 'teratai.png',
-                                'katak' => 'katak.png',
-                                'air' => 'air.png',
-                                'batu' => 'batu.png',
-                                'ikan' => 'ikan.png',
-                                'matahari' => 'matahari.png',
-                                'cahaya matahari' => 'matahari.png',
-                                'tanah' => 'tanah.png',
-                                'bangau' => 'bangau.png',
-                            ];
-
-                            $namaGambar = $daftarGambar[$namaObjek]
-                                ?? $objek->gambar;
-
+                            // Mengambil gambar sesuai file yang tersimpan di database
                             $urlGambar = asset(
-                                'images/aktivitas/' . $namaGambar
+                                'images/aktivitas/' . $objek->gambar
                             );
                         @endphp
+
 
                         <div class="objek-card" draggable="true" data-id="{{ $objek->id }}"
                             data-kategori="{{ $objek->kategori }}" data-nama="{{ $objek->nama_objek }}"

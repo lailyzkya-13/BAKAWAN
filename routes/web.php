@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,7 @@ use App\Http\Controllers\KelolaAktivitasController;
 use App\Http\Controllers\KelolaHubunganEkosistemController;
 use App\Http\Controllers\KelolaPetualanganBangauController;
 use App\Http\Controllers\FoodDropController;
+use App\Http\Controllers\ProdukWirausahaController;
 
 use App\Models\Materi;
 use App\Models\Siswa;
@@ -23,26 +25,28 @@ use App\Models\HasilKuis;
 use App\Models\SoalKuis;
 
 
-/* ==========================================
-   HALAMAN UTAMA
-========================================== */
+/* =====================================================
+   1. HALAMAN UTAMA
+===================================================== */
 
 Route::get('/', function () {
     return redirect()->route('beranda');
 });
 
 
-/* ==========================================
-   HALAMAN SISWA
-========================================== */
+/* =====================================================
+   2. HALAMAN SISWA
+===================================================== */
 
-// Beranda Siswa
+// BERANDA SISWA
+
 Route::get('/beranda', function () {
 
     $materiBiotik = Materi::where(
         'judul',
         'Komponen Biotik dan Abiotik'
     )->first();
+
     $materiEkosistem = \App\Models\Materi::find(2);
 
     return view('beranda', compact(
@@ -53,73 +57,12 @@ Route::get('/beranda', function () {
 })->name('beranda');
 
 
-/* ==========================================
-   AKTIVITAS SISWA
-========================================== */
+/* =====================================================
+   3. MATERI SISWA
+===================================================== */
 
-// Daftar Aktivitas
-Route::get('/aktivitas', [
-    AktivitasController::class,
-    'index'
-])->name('aktivitas');
+// Daftar Materi
 
-
-// Aktivitas 1
-Route::get('/aktivitas/klasifikasi-biotik-abiotik', [
-    AktivitasController::class,
-    'aktivitasSatu'
-])->name('aktivitas.satu');
-
-
-// Aktivitas 2
-Route::get('/aktivitas/hubungan-dalam-ekosistem', [
-    AktivitasController::class,
-    'aktivitasDua'
-])->name('aktivitas.dua');
-
-
-/* ==========================================
-   AKTIVITAS 3 - GAME FOOD DROP TERBARU
-========================================== */
-
-Route::get('/aktivitas/misi-satwa-banua', [
-    FoodDropController::class,
-    'index'
-])->name('aktivitas.bangau');
-
-// Mengalihkan URL lama ke URL terbaru
-Route::redirect(
-    '/aktivitas/petualangan-bangau',
-    '/aktivitas/misi-satwa-banua'
-);
-
-// Cadangan Game Petualangan Bangau 2D
-Route::get('/aktivitas/petualangan-bangau-2d', [
-    AktivitasController::class,
-    'petualanganBangau2D'
-])->name('aktivitas.bangau.2d');
-
-
-// Cadangan Game Petualangan Bangau 3D
-Route::get('/aktivitas/petualangan-bangau-3d', [
-    AktivitasController::class,
-    'petualanganBangau'
-])->name('aktivitas.bangau.3d');
-
-
-// Aktivitas Mencocokkan
-Route::get('/aktivitas/mencocokkan', function () {
-
-    return view('aktivitas.mencocokkan');
-
-})->name('aktivitas.mencocokkan');
-
-
-/* ==========================================
-   MATERI SISWA
-========================================== */
-
-// Daftar Materi Siswa
 Route::get('/materi-siswa', function () {
 
     $materi = Materi::orderByRaw("
@@ -135,7 +78,8 @@ Route::get('/materi-siswa', function () {
 })->name('materi.siswa');
 
 
-// Detail Materi Siswa
+// Detail Materi
+
 Route::get('/materi-siswa/{materi}', function (Materi $materi) {
 
     $materi->load('subbab');
@@ -150,9 +94,7 @@ Route::get('/materi-siswa/{materi}', function (Materi $materi) {
 
         $subbabAktif = $semuaSubbab->first(
             function ($item) use ($idSubbab) {
-
                 return (string) $item->id === (string) $idSubbab;
-
             }
         );
 
@@ -164,9 +106,7 @@ Route::get('/materi-siswa/{materi}', function (Materi $materi) {
     $posisi = $subbabAktif
         ? $semuaSubbab->search(
             function ($item) use ($subbabAktif) {
-
                 return $item->id === $subbabAktif->id;
-
             }
         )
         : false;
@@ -191,6 +131,7 @@ Route::get('/materi-siswa/{materi}', function (Materi $materi) {
 
 
 // Materi Biotik dari Database
+
 Route::get('/materi/biotik-abiotik', function () {
 
     $materi = Materi::where(
@@ -206,11 +147,92 @@ Route::get('/materi/biotik-abiotik', function () {
 })->name('materi.biotik');
 
 
+/* =====================================================
+   4. AKTIVITAS SISWA
+===================================================== */
+
+// Daftar Aktivitas
+
+Route::get('/aktivitas', [
+    AktivitasController::class,
+    'index'
+])->name('aktivitas');
+
+
+// AKTIVITAS 1 - KLASIFIKASI BIOTIK DAN ABIOTIK
+
+Route::get('/aktivitas/klasifikasi-biotik-abiotik', [
+    AktivitasController::class,
+    'aktivitasSatu'
+])->name('aktivitas.satu');
+
+
+// AKTIVITAS 2 - HUBUNGAN DALAM EKOSISTEM
+
+Route::get('/aktivitas/hubungan-dalam-ekosistem', [
+    AktivitasController::class,
+    'aktivitasDua'
+])->name('aktivitas.dua');
+
+
 /* ==========================================
-   EVALUASI SISWA
+   AKTIVITAS 3 - MISI SATWA BANUA
+   GAME FOOD DROP TERBARU
 ========================================== */
 
+Route::get('/aktivitas/misi-satwa-banua', [
+    FoodDropController::class,
+    'index'
+])->name('aktivitas.bangau');
+
+
+// Mengalihkan URL lama ke URL terbaru
+
+Route::redirect(
+    '/aktivitas/petualangan-bangau',
+    '/aktivitas/misi-satwa-banua'
+);
+
+
+// Cadangan Game Petualangan Bangau 2D
+
+Route::get('/aktivitas/petualangan-bangau-2d', [
+    AktivitasController::class,
+    'petualanganBangau2D'
+])->name('aktivitas.bangau.2d');
+
+
+// Cadangan Game Petualangan Bangau 3D
+
+Route::get('/aktivitas/petualangan-bangau-3d', [
+    AktivitasController::class,
+    'petualanganBangau'
+])->name('aktivitas.bangau.3d');
+
+
+// AKTIVITAS 4 - WIRAUSAHA LAHAN BASAH
+
+Route::get('/aktivitas/wirausaha-lahan-basah', [
+    AktivitasController::class,
+    'wirausahaLahanBasah'
+])->name('aktivitas.empat');
+
+
+// Aktivitas Mencocokkan
+
+Route::get('/aktivitas/mencocokkan', function () {
+
+    return view('aktivitas.mencocokkan');
+
+})->name('aktivitas.mencocokkan');
+
+
+/* =====================================================
+   5. EVALUASI SISWA
+===================================================== */
+
 // Halaman Identitas Siswa
+
 Route::get('/evaluasi', function () {
 
     return view('evaluasi');
@@ -219,6 +241,7 @@ Route::get('/evaluasi', function () {
 
 
 // Memulai Evaluasi
+
 Route::post('/evaluasi/mulai', function (Request $request) {
 
     $data = $request->validate([
@@ -262,9 +285,7 @@ Route::post('/evaluasi/mulai', function (Request $request) {
 })->name('evaluasi.mulai');
 
 
-/* ==========================================
-   MENYIMPAN HASIL EVALUASI SISWA
-========================================== */
+// Menyimpan Hasil Evaluasi
 
 Route::post('/evaluasi/simpan', function (Request $request) {
 
@@ -401,11 +422,8 @@ Route::post('/evaluasi/simpan', function (Request $request) {
 })->name('evaluasi.simpan');
 
 
-/* ==========================================
-   HALAMAN EVALUASI SISWA
-========================================== */
-
 // Petunjuk Evaluasi
+
 Route::get('/evaluasi/petunjuk', function () {
 
     if (
@@ -421,6 +439,7 @@ Route::get('/evaluasi/petunjuk', function () {
 
 
 // Soal Evaluasi
+
 Route::get('/evaluasi/soal', function () {
 
     $daftarSoal = \App\Models\SoalKuis::orderBy('id', 'asc')
@@ -443,6 +462,7 @@ Route::get('/evaluasi/soal', function () {
 
 
 // Hasil Evaluasi Siswa
+
 Route::get('/evaluasi/hasil', function () {
 
     if (
@@ -458,6 +478,7 @@ Route::get('/evaluasi/hasil', function () {
 
 
 // Pembahasan Evaluasi Siswa
+
 Route::get('/evaluasi/pembahasan', function () {
 
     if (
@@ -472,9 +493,9 @@ Route::get('/evaluasi/pembahasan', function () {
 })->name('evaluasi.pembahasan');
 
 
-/* ==========================================
-   TENTANG BAKAWAN
-========================================== */
+/* =====================================================
+   6. TENTANG BAKAWAN
+===================================================== */
 
 Route::get('/tentang', function () {
 
@@ -483,25 +504,28 @@ Route::get('/tentang', function () {
 })->name('tentang');
 
 
-/* ==========================================
-   HALAMAN LOGIN GURU
-========================================== */
+/* =====================================================
+   7. HALAMAN GURU
+===================================================== */
 
-// Menampilkan halaman login guru
+// LOGIN GURU
+
 Route::get('/login-guru', [
     AuthGuruController::class,
     'showLogin'
 ])->name('login.guru');
 
 
-// Memproses login guru
+// Memproses Login Guru
+
 Route::post('/login-guru', [
     AuthGuruController::class,
     'login'
 ])->name('login.guru.proses');
 
 
-// Alias untuk middleware auth Laravel
+// Alias Login Laravel
+
 Route::get('/login', function () {
 
     return redirect()->route('login.guru');
@@ -509,7 +533,8 @@ Route::get('/login', function () {
 })->name('login');
 
 
-// Logout guru
+// Logout Guru
+
 Route::post('/logout-guru', [
     AuthGuruController::class,
     'logout'
@@ -517,17 +542,19 @@ Route::post('/logout-guru', [
 
 
 // Dashboard Guru
+
 Route::get('/dashboard', [
     DashboardGuruController::class,
     'index'
 ])->middleware('auth')->name('dashboard');
 
 
-/* ==========================================
-   CRUD MATERI GURU
-========================================== */
+/* =====================================================
+   8. CRUD MATERI GURU
+===================================================== */
 
 // Daftar Materi
+
 Route::get('/materi', [
     KelolaMateriGuruController::class,
     'index'
@@ -535,6 +562,7 @@ Route::get('/materi', [
 
 
 // Tambah Materi
+
 Route::get('/materi/tambah', [
     KelolaMateriGuruController::class,
     'create'
@@ -542,6 +570,7 @@ Route::get('/materi/tambah', [
 
 
 // Simpan Materi
+
 Route::post('/materi', [
     KelolaMateriGuruController::class,
     'store'
@@ -549,6 +578,7 @@ Route::post('/materi', [
 
 
 // Detail Materi
+
 Route::get('/materi/detail/{materi}', [
     KelolaMateriGuruController::class,
     'show'
@@ -556,6 +586,7 @@ Route::get('/materi/detail/{materi}', [
 
 
 // Edit Materi
+
 Route::get('/materi/{materi}/edit', [
     KelolaMateriGuruController::class,
     'edit'
@@ -563,6 +594,7 @@ Route::get('/materi/{materi}/edit', [
 
 
 // Update Materi
+
 Route::put('/materi/{materi}', [
     KelolaMateriGuruController::class,
     'update'
@@ -570,17 +602,19 @@ Route::put('/materi/{materi}', [
 
 
 // Hapus Materi
+
 Route::delete('/materi/{materi}', [
     KelolaMateriGuruController::class,
     'destroy'
 ])->name('materi.destroy');
 
 
-/* ==========================================
-   CRUD SOAL KUIS GURU
-========================================== */
+/* =====================================================
+   9. CRUD SOAL KUIS GURU
+===================================================== */
 
 // Daftar Soal
+
 Route::get('/soal-kuis', [
     KelolaKuisController::class,
     'index'
@@ -588,6 +622,7 @@ Route::get('/soal-kuis', [
 
 
 // Tambah Soal
+
 Route::post('/soal-kuis', [
     KelolaKuisController::class,
     'store'
@@ -595,6 +630,7 @@ Route::post('/soal-kuis', [
 
 
 // Update Soal
+
 Route::put('/soal-kuis/{soalKuis}', [
     KelolaKuisController::class,
     'update'
@@ -602,24 +638,27 @@ Route::put('/soal-kuis/{soalKuis}', [
 
 
 // Hapus Soal
+
 Route::delete('/soal-kuis/{soalKuis}', [
     KelolaKuisController::class,
     'destroy'
 ])->name('soal.kuis.destroy');
 
 
-/* ==========================================
-   HASIL EVALUASI GURU
-========================================== */
+/* =====================================================
+   10. HASIL EVALUASI GURU
+===================================================== */
 
-// Menampilkan halaman hasil evaluasi guru
+// Menampilkan Hasil Evaluasi
+
 Route::get('/hasil-evaluasi', [
     HasilEvaluasiController::class,
     'index'
 ])->name('hasil-evaluasi');
 
 
-// Menampilkan halaman pengelolaan evaluasi
+// Halaman Pengelolaan Evaluasi
+
 Route::get('/hasil-evaluasi/kelola', [
     HasilEvaluasiController::class,
     'index'
@@ -627,6 +666,7 @@ Route::get('/hasil-evaluasi/kelola', [
 
 
 // Export PDF
+
 Route::get('/hasil-evaluasi/export/pdf', [
     HasilEvaluasiController::class,
     'exportPdf'
@@ -634,47 +674,52 @@ Route::get('/hasil-evaluasi/export/pdf', [
 
 
 // Export Excel
+
 Route::get('/hasil-evaluasi/export/excel', [
     HasilEvaluasiController::class,
     'exportExcel'
 ])->name('hasil.evaluasi.excel');
 
 
-/* ==========================================
-   PROFIL GURU
-========================================== */
+/* =====================================================
+   11. PROFIL GURU
+===================================================== */
 
-// Menampilkan profil
+// Menampilkan Profil
+
 Route::get('/profil', [
     ProfilGuruController::class,
     'index'
 ])->name('profil');
 
 
-// Menyimpan profil
+// Menyimpan Profil
+
 Route::post('/profil', [
     ProfilGuruController::class,
     'store'
 ])->name('profil.store');
 
 
-// Mengubah profil
+// Mengubah Profil
+
 Route::put('/profil', [
     ProfilGuruController::class,
     'update'
 ])->name('profil.update');
 
 
-// Menghapus profil
+// Menghapus Profil
+
 Route::delete('/profil', [
     ProfilGuruController::class,
     'destroy'
 ])->name('profil.destroy');
 
 
-/* ==========================================
-   TOKEN EVALUASI GURU
-========================================== */
+/* =====================================================
+   12. TOKEN EVALUASI GURU
+===================================================== */
 
 Route::post('/guru/token/buat', function () {
 
@@ -712,26 +757,38 @@ Route::post('/guru/token/buat', function () {
 })->middleware('auth')->name('guru.token.buat');
 
 
-/* ==========================================
-   CRUD AKTIVITAS 1 - GURU
-========================================== */
+/* =====================================================
+   13. CRUD AKTIVITAS 1 - GURU
+   KLASIFIKASI BIOTIK DAN ABIOTIK
+===================================================== */
 
 Route::middleware('auth')->group(function () {
+
+    // READ
 
     Route::get(
         '/guru/aktivitas/klasifikasi',
         [KelolaObjekAktivitasController::class, 'index']
     )->name('guru.aktivitas.index');
 
+
+    // CREATE
+
     Route::post(
         '/guru/aktivitas/klasifikasi',
         [KelolaObjekAktivitasController::class, 'store']
     )->name('guru.aktivitas.store');
 
+
+    // UPDATE
+
     Route::put(
         '/guru/aktivitas/klasifikasi/{objekAktivitas}',
         [KelolaObjekAktivitasController::class, 'update']
     )->name('guru.aktivitas.update');
+
+
+    // DELETE
 
     Route::delete(
         '/guru/aktivitas/klasifikasi/{objekAktivitas}',
@@ -739,7 +796,8 @@ Route::middleware('auth')->group(function () {
     )->name('guru.aktivitas.destroy');
 
 
-    // Halaman daftar aktivitas guru
+    // Halaman Daftar Aktivitas Guru
+
     Route::get('/guru/aktivitas', function () {
 
         return view('kelola-aktivitas');
@@ -749,34 +807,38 @@ Route::middleware('auth')->group(function () {
 });
 
 
-/* ==========================================
-   CRUD AKTIVITAS PEMBELAJARAN - GURU
-========================================== */
+/* =====================================================
+   14. CRUD AKTIVITAS PEMBELAJARAN GURU
+===================================================== */
 
 Route::middleware('auth')->group(function () {
 
-    // Menampilkan aktivitas
+    // READ
+
     Route::get(
         '/guru/kelola-aktivitas',
         [KelolaAktivitasController::class, 'index']
     )->name('guru.kelola-aktivitas.index');
 
 
-    // Menambah aktivitas
+    // Menambah Aktivitas
+
     Route::post(
         '/guru/kelola-aktivitas',
         [KelolaAktivitasController::class, 'store']
     )->name('guru.kelola-aktivitas.store');
 
 
-    // Mengedit aktivitas
+    // Mengedit Aktivitas
+
     Route::put(
         '/guru/kelola-aktivitas/{id}',
         [KelolaAktivitasController::class, 'update']
     )->name('guru.kelola-aktivitas.update');
 
 
-    // Menghapus aktivitas
+    // Menghapus Aktivitas
+
     Route::delete(
         '/guru/kelola-aktivitas/{id}',
         [KelolaAktivitasController::class, 'destroy']
@@ -785,14 +847,15 @@ Route::middleware('auth')->group(function () {
 });
 
 
-/* ==========================================
-   CRUD AKTIVITAS 2 - GURU
+/* =====================================================
+   15. CRUD AKTIVITAS 2 - GURU
    HUBUNGAN DALAM EKOSISTEM
-========================================== */
+===================================================== */
 
 Route::middleware('auth')->group(function () {
 
     // READ
+
     Route::get(
         '/guru/aktivitas/hubungan',
         [KelolaHubunganEkosistemController::class, 'index']
@@ -800,6 +863,7 @@ Route::middleware('auth')->group(function () {
 
 
     // CREATE
+
     Route::post(
         '/guru/aktivitas/hubungan',
         [KelolaHubunganEkosistemController::class, 'store']
@@ -807,6 +871,7 @@ Route::middleware('auth')->group(function () {
 
 
     // UPDATE
+
     Route::put(
         '/guru/aktivitas/hubungan/{hubunganEkosistem}',
         [KelolaHubunganEkosistemController::class, 'update']
@@ -814,6 +879,7 @@ Route::middleware('auth')->group(function () {
 
 
     // DELETE
+
     Route::delete(
         '/guru/aktivitas/hubungan/{hubunganEkosistem}',
         [KelolaHubunganEkosistemController::class, 'destroy']
@@ -822,10 +888,11 @@ Route::middleware('auth')->group(function () {
 });
 
 
-/* ==========================================
-   CRUD AKTIVITAS 3 - PETUALANGAN SI BANGAU
+/* =====================================================
+   16. CRUD AKTIVITAS 3 - GURU
+   PETUALANGAN SI BANGAU
    ROUTE PENGELOLAAN GAME LAMA
-========================================== */
+===================================================== */
 
 Route::middleware('auth')
     ->prefix('guru/aktivitas/petualangan-bangau')
@@ -833,6 +900,7 @@ Route::middleware('auth')
     ->group(function () {
 
         // READ
+
         Route::get(
             '/',
             [KelolaPetualanganBangauController::class, 'index']
@@ -840,6 +908,7 @@ Route::middleware('auth')
 
 
         // CREATE MISI
+
         Route::post(
             '/misi',
             [KelolaPetualanganBangauController::class, 'storeMisi']
@@ -847,6 +916,7 @@ Route::middleware('auth')
 
 
         // UPDATE MISI
+
         Route::put(
             '/misi/{misi}',
             [KelolaPetualanganBangauController::class, 'updateMisi']
@@ -854,6 +924,7 @@ Route::middleware('auth')
 
 
         // DELETE MISI
+
         Route::delete(
             '/misi/{misi}',
             [KelolaPetualanganBangauController::class, 'destroyMisi']
@@ -861,6 +932,7 @@ Route::middleware('auth')
 
 
         // CREATE ITEM
+
         Route::post(
             '/misi/{misi}/item',
             [KelolaPetualanganBangauController::class, 'storeItem']
@@ -868,6 +940,7 @@ Route::middleware('auth')
 
 
         // UPDATE ITEM
+
         Route::put(
             '/item/{item}',
             [KelolaPetualanganBangauController::class, 'updateItem']
@@ -875,6 +948,7 @@ Route::middleware('auth')
 
 
         // DELETE ITEM
+
         Route::delete(
             '/item/{item}',
             [KelolaPetualanganBangauController::class, 'destroyItem']
@@ -883,145 +957,228 @@ Route::middleware('auth')
     });
 
 
-/* ==========================================
-   AKTIVITAS 4 - WIRAUSAHA LAHAN BASAH
-========================================== */
+/* =====================================================
+   17. CRUD AKTIVITAS 4 - GURU
+   WIRAUSAHA LAHAN BASAH
+===================================================== */
 
-Route::get('/aktivitas/wirausaha-lahan-basah', function () {
+Route::middleware('auth')
+    ->prefix('guru/aktivitas/wirausaha')
+    ->name('guru.aktivitas.empat.')
+    ->group(function () {
 
-    return view('aktivitas-empat');
+        // READ - Menampilkan Daftar Produk
 
-})->name('aktivitas.empat');
-
-
-// UJI COBA AKTIVITAS 4 VERSI BACKUP
-Route::get('/uji-aktivitas-empat', function () {
-
-    return view('aktivitas-empat-backup');
-
-})->name('uji.aktivitas.empat');
+        Route::get(
+            '/',
+            [ProdukWirausahaController::class, 'index']
+        )->name('index');
 
 
-/* ==========================================
-   PREVIEW GAME PETUALANGAN BANGAU 3D
-========================================== */
+        // CREATE - Menambahkan Produk
+
+        Route::post(
+            '/',
+            [ProdukWirausahaController::class, 'store']
+        )->name('store');
+
+
+        // UPDATE - Mengedit Produk
+
+        Route::put(
+            '/{id}',
+            [ProdukWirausahaController::class, 'update']
+        )->name('update');
+
+
+        // DELETE - Menghapus Produk
+
+        Route::delete(
+            '/{id}',
+            [ProdukWirausahaController::class, 'destroy']
+        )->name('destroy');
+
+    });
+
+
+/* =====================================================
+   18. UJI COBA AKTIVITAS 4
+===================================================== */
+
+Route::redirect(
+    '/uji-aktivitas-empat',
+    '/aktivitas/wirausaha-lahan-basah'
+)->name('uji.aktivitas.empat');
+
+
+/* =====================================================
+   19. PREVIEW GAME PETUALANGAN BANGAU 3D
+===================================================== */
 
 Route::get('/game-3d-preview', [
     AktivitasController::class,
     'petualanganBangau'
 ])->name('game.3d.preview');
 
-/*
-|--------------------------------------------------------------------------
-| MISI SATWA BANUA - AKUN DAN TOP UP KOIN
-|--------------------------------------------------------------------------
-*/
+
+/* =====================================================
+   20. MISI SATWA BANUA
+   AKUN PEMAIN DAN TOP UP KOIN
+===================================================== */
 
 Route::prefix('misi-satwa-banua/api')
     ->name('food-drop.')
     ->group(function () {
+
+        // Registrasi Pemain
 
         Route::post('/register', [
             \App\Http\Controllers\FoodDropPlayerController::class,
             'register'
         ])->middleware('throttle:5,1');
 
+
+        // Login Pemain
+
         Route::post('/login', [
             \App\Http\Controllers\FoodDropPlayerController::class,
             'login'
         ])->middleware('throttle:5,1');
+
+
+        // Data Pemain
 
         Route::get('/me', [
             \App\Http\Controllers\FoodDropPlayerController::class,
             'me'
         ]);
 
+
+        // Logout Pemain
+
         Route::post('/logout', [
             \App\Http\Controllers\FoodDropPlayerController::class,
             'logout'
         ]);
+
+
+        // Daftar Karakter
 
         Route::get('/characters', [
             \App\Http\Controllers\FoodDropPlayerController::class,
             'characters'
         ]);
 
+
+        // Membeli Karakter
+
         Route::post('/characters/buy', [
             \App\Http\Controllers\FoodDropPlayerController::class,
             'buyCharacter'
         ])->middleware('throttle:20,1');
+
+
+        // Memilih Karakter
 
         Route::post('/characters/select', [
             \App\Http\Controllers\FoodDropPlayerController::class,
             'selectCharacter'
         ]);
 
+
+        // Tutorial Game
+
         Route::post('/tutorial', [
             \App\Http\Controllers\FoodDropPlayerController::class,
             'tutorial'
         ]);
+
+
+        // Daftar Paket Koin
 
         Route::get('/packages', [
             \App\Http\Controllers\CoinPaymentController::class,
             'packages'
         ]);
 
+
+        // Checkout Pembayaran Midtrans
+
         Route::post('/checkout', [
             \App\Http\Controllers\CoinPaymentController::class,
             'checkout'
         ])->middleware('throttle:5,1');
+
+
+        // Riwayat Pembayaran
 
         Route::get('/payment/history', [
             \App\Http\Controllers\CoinPaymentController::class,
             'history'
         ]);
 
+
+        // Status Pembayaran
+
         Route::post('/payment/{orderId}/status', [
             \App\Http\Controllers\CoinPaymentController::class,
             'status'
         ])->middleware('throttle:30,1');
+
+
+        // Bukti Pembayaran
 
         Route::get('/payment/{orderId}/receipt', [
             \App\Http\Controllers\CoinPaymentController::class,
             'receipt'
         ])->name('payment.receipt');
 
+
+        // Bantuan Pembayaran
+
         Route::get('/payment/{orderId}/support', [
             \App\Http\Controllers\CoinPaymentController::class,
             'support'
         ])->name('payment.support');
 
-        Route::post(
-            '/mission/save',
-            [\App\Http\Controllers\FoodDropPlayerController::class, 'saveMission']
-        )->middleware('throttle:20,1');
+
+        // Menyimpan Hasil Misi
+
+        Route::post('/mission/save', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'saveMission'
+        ])->middleware('throttle:20,1');
 
     });
-/* ==========================================
-   HASIL GAME MISI SATWA BANUA - GURU
-========================================== */
+
+
+/* =====================================================
+   21. HASIL GAME MISI SATWA BANUA - GURU
+===================================================== */
 
 Route::middleware('auth')
     ->prefix('guru/hasil-game')
     ->name('guru.hasil-game.')
     ->group(function () {
 
-        // Dashboard hasil permainan
-    
+        // Dashboard Hasil Permainan
+
         Route::get('/', [
             \App\Http\Controllers\GuruFoodDropController::class,
             'index'
         ])->name('index');
 
-        // Ekspor data dan kode pemain
-    
+
+        // Ekspor Data dan Kode Pemain
+
         Route::get('/export', [
             \App\Http\Controllers\GuruFoodDropController::class,
             'export'
         ])->name('export');
 
-        // Detail hasil permainan siswa
-    
+
+        // Detail Hasil Permainan Siswa
+
         Route::get('/{id}', [
             \App\Http\Controllers\GuruFoodDropController::class,
             'show'

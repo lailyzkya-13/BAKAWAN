@@ -41,17 +41,6 @@
 
         <div class="login-wrapper">
 
-            <!-- LOGO BAKAWAN TENGAH -->
-            <div class="login-brand">
-
-                <img
-                    src="{{ asset('images/logo-bakawan.png') }}"
-                    alt="Logo BAKAWAN"
-                    class="logo-besar"
-                >
-
-            </div>
-
             <!-- CARD LOGIN -->
             <div class="login-card">
 
