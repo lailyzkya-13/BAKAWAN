@@ -107,13 +107,13 @@
                 <button type="button"
                         class="btn-pembahasan-sebelumnya"
                         id="btnPembahasanSebelumnya">
-                    ← Pembahasan Sebelumnya
+                    Pembahasan Sebelumnya
                 </button>
 
                 <button type="button"
                         class="btn-pembahasan-berikutnya"
                         id="btnPembahasanBerikutnya">
-                    Pembahasan Berikutnya →
+                    Pembahasan Berikutnya
                 </button>
 
             </div>

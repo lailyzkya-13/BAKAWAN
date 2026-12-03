@@ -109,7 +109,7 @@
     <div class="kelola-dua">
 
         <a href="{{ route('guru.aktivitas.beranda') }}" style="color:#2d6a4f;text-decoration:none;font-weight:bold;">
-            ← Kembali ke Daftar Aktivitas
+            Kembali ke Daftar Aktivitas
         </a>
 
         <h1 style="margin-top:20px;">Kelola Aktivitas 2</h1>
@@ -216,7 +216,6 @@
                             <p><strong>{{ $item->objek_kiri }}</strong></p>
                         </div>
 
-                        <strong>→</strong>
 
                         <div>
                             <img src="{{ asset('images/aktivitas/' . $item->gambar_kanan) }}" alt="{{ $item->objek_kanan }}">

@@ -15,6 +15,7 @@ class SubbabMateri extends Model
         'isi',
         'contoh',
         'urutan',
+        'gambar',
     ];
 
     // Subbab merupakan bagian dari satu materi

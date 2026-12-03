@@ -4,15 +4,27 @@ namespace App\Http\Controllers;
 
 use App\Models\HasilKuis;
 use App\Models\Siswa;
+use Illuminate\Http\Request;
 
 class DashboardGuruController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // 1. Menghitung jumlah siswa terdaftar
-        $jumlahMurid = Siswa::count();
-        // Mengambil seluruh siswa yang terdaftar
+        // 1. Mengambil kelas yang dipilih guru
+        $kelasDipilih = $request->query('kelas');
 
+        // 2. Mengambil daftar kelas dari database
+        $daftarKelas = Siswa::query()
+            ->whereNotNull('kelas')
+            ->where('kelas', '!=', '')
+            ->distinct()
+            ->orderBy('kelas')
+            ->pluck('kelas');
+
+        // 3. Menghitung jumlah siswa terdaftar
+        $jumlahMurid = Siswa::count();
+
+        // 4. Mengambil daftar siswa berdasarkan filter kelas
         $daftarSiswa = Siswa::query()
             ->select('siswa.*')
             ->addSelect([
@@ -23,23 +35,24 @@ class DashboardGuruController extends Controller
                     ->orderByDesc('hasil_kuis.id')
                     ->limit(1)
             ])
+            ->when($kelasDipilih, function ($query) use ($kelasDipilih) {
+                $query->where('siswa.kelas', $kelasDipilih);
+            })
             ->orderBy('kelas')
             ->orderBy('nama_lengkap')
             ->get();
 
-
-        // 2. Menghitung jumlah kelas yang berbeda
+        // 5. Menghitung jumlah kelas yang berbeda
         $jumlahKelas = Siswa::query()
             ->whereNotNull('kelas')
             ->where('kelas', '!=', '')
             ->distinct()
             ->count('kelas');
 
-        // 3. Menghitung rata-rata nilai seluruh hasil kuis
+        // 6. Menghitung rata-rata nilai seluruh hasil kuis
         $rataRataNilai = HasilKuis::avg('nilai');
 
-
-        // 5. Menghitung rata-rata nilai masing-masing kelas
+        // 7. Menghitung rata-rata nilai masing-masing kelas
         $rekapNilaiPerKelas = Siswa::query()
             ->leftJoin('hasil_kuis', 'siswa.id', '=', 'hasil_kuis.siswa_id')
             ->whereNotNull('siswa.kelas')
@@ -51,14 +64,15 @@ class DashboardGuruController extends Controller
             ->orderBy('siswa.kelas')
             ->get();
 
-        // 6. Mengirim data database ke halaman dashboard
+        // 8. Mengirim data ke halaman dashboard
         return view('dashboard-guru', compact(
             'jumlahMurid',
             'jumlahKelas',
             'rataRataNilai',
             'rekapNilaiPerKelas',
-            'daftarSiswa'
+            'daftarSiswa',
+            'daftarKelas',
+            'kelasDipilih'
         ));
-
     }
 }

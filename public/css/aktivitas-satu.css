@@ -269,7 +269,7 @@ body {
     margin-bottom: 20px;
 }
 
-.section-title > div {
+.section-title>div {
     display: flex;
     align-items: center;
 
@@ -586,11 +586,14 @@ body {
 
 .drop-placeholder {
     width: 100%;
+    min-height: 169px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     margin: auto;
-
     text-align: center;
-
     color: #83958e;
 }
 

@@ -64,7 +64,7 @@
 
             <!-- KEMBALI -->
             <a href="{{ route('aktivitas') }}" class="btn-kembali-atas">
-                ← Kembali
+                Kembali
             </a>
 
             <!-- JUDUL -->
@@ -214,7 +214,6 @@
                     <div class="drop-area" id="dropBiotik">
 
                         <div class="drop-placeholder">
-                            <span>↓</span>
 
                             <p>
                                 Letakkan objek biotik di sini
@@ -244,7 +243,6 @@
                     <div class="drop-area" id="dropAbiotik">
 
                         <div class="drop-placeholder">
-                            <span>↓</span>
 
                             <p>
                                 Letakkan objek abiotik di sini
@@ -352,7 +350,7 @@
                     </button>
 
                     <a href="{{ route('aktivitas') }}" class="btn-aktivitas-lain">
-                        Aktivitas Lain →
+                        Aktivitas Lain
                     </a>
 
                 </div>

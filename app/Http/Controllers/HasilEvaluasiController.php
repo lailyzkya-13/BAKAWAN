@@ -7,45 +7,78 @@ use App\Models\HasilKuis;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Exports\HasilEvaluasiExport;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Http\Request;
 
 class HasilEvaluasiController extends Controller
 {
     // 1. MENAMPILKAN HASIL EVALUASI GURU
-    public function index()
+    public function index(Request $request)
     {
-        // Mengambil daftar siswa
-        $daftarSiswa = Siswa::orderBy('nama_lengkap')->get();
+        // Mengambil kelas yang dipilih
+        $kelasDipilih = $request->query('kelas');
 
-        // Mengambil riwayat hasil kuis
-        $hasilPerSiswa = HasilKuis::orderByDesc('id')
+        // Mengambil daftar kelas dari database
+        $daftarKelas = Siswa::query()
+            ->whereNotNull('kelas')
+            ->where('kelas', '!=', '')
+            ->distinct()
+            ->orderBy('kelas')
+            ->pluck('kelas');
+
+        // Mengambil daftar siswa berdasarkan kelas
+        $daftarSiswa = Siswa::query()
+            ->when($kelasDipilih, function ($query) use ($kelasDipilih) {
+                $query->where('kelas', $kelasDipilih);
+            })
+            ->orderBy('nama_lengkap')
+            ->get();
+
+        // Mengambil riwayat hasil kuis siswa
+        $hasilPerSiswa = HasilKuis::whereIn(
+            'siswa_id',
+            $daftarSiswa->pluck('id')
+        )
+            ->orderByDesc('id')
             ->get()
             ->groupBy('siswa_id');
 
         // Menampilkan halaman hasil evaluasi guru
         return view('evaluasi-guru', compact(
             'daftarSiswa',
-            'hasilPerSiswa'
+            'hasilPerSiswa',
+            'daftarKelas',
+            'kelasDipilih'
         ));
     }
 
     // 2. EXPORT HASIL EVALUASI KE PDF
-    public function exportPdf()
+    public function exportPdf(Request $request)
     {
-        // Mengambil daftar siswa
-        $daftarSiswa = Siswa::orderBy('nama_lengkap')->get();
+        // Mengambil kelas yang dipilih
+        $kelasDipilih = $request->query('kelas');
+
+        // Mengambil siswa berdasarkan kelas
+        $daftarSiswa = Siswa::query()
+            ->when($kelasDipilih, function ($query) use ($kelasDipilih) {
+                $query->where('kelas', $kelasDipilih);
+            })
+            ->orderBy('nama_lengkap')
+            ->get();
 
         // Mengambil riwayat hasil kuis
-        $hasilPerSiswa = HasilKuis::orderByDesc('id')
+        $hasilPerSiswa = HasilKuis::whereIn(
+            'siswa_id',
+            $daftarSiswa->pluck('id')
+        )
+            ->orderByDesc('id')
             ->get()
             ->groupBy('siswa_id');
 
-        // Membuat PDF dari view khusus
-
+        // Membuat PDF
         $pdf = Pdf::loadView('export-pdf', [
             'daftarSiswa' => $daftarSiswa,
             'hasilPerSiswa' => $hasilPerSiswa,
         ]);
-
 
         // Menggunakan kertas A4 mendatar
         $pdf->setPaper('a4', 'landscape');
@@ -54,11 +87,14 @@ class HasilEvaluasiController extends Controller
         return $pdf->download('hasil-evaluasi-bakawan.pdf');
     }
 
-    // Export hasil evaluasi siswa ke Excel
-    public function exportExcel()
+    // 3. EXPORT HASIL EVALUASI KE EXCEL
+    public function exportExcel(Request $request)
     {
+        // Mengambil kelas yang dipilih
+        $kelasDipilih = $request->query('kelas');
+
         return Excel::download(
-            new HasilEvaluasiExport,
+            new HasilEvaluasiExport($kelasDipilih),
             'hasil-evaluasi-bakawan.xlsx'
         );
     }

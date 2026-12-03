@@ -628,7 +628,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const title = document.createElement('strong');
 
             title.textContent =
-                `${card.dataset.name} → ${card.dataset.target}`;
+                `${card.dataset.name} ${card.dataset.target}`;
 
             const description = document.createElement('p');
             description.textContent =

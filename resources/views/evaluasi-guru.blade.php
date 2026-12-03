@@ -3,8 +3,8 @@
 @section('content')
 
     <!-- =====================================
-        1. CSS HALAMAN EVALUASI GURU
-    ===================================== -->
+                    1. CSS HALAMAN EVALUASI GURU
+                ===================================== -->
 
     <style>
         /* Judul halaman */
@@ -179,6 +179,25 @@
             color: #2d6a4f;
         }
 
+        /* FILTER KELAS */
+
+        .filter-kelas {
+            padding: 11px 15px;
+            border: 1px solid #cce3d5;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #2d6a4f;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-kelas:focus {
+            outline: 2px solid #cce3d5;
+            border-color: #2d6a4f;
+        }
+
         /* Tombol berada di sebelah kanan */
         .tombol-export {
             display: flex;
@@ -217,8 +236,8 @@
 
 
     <!-- =====================================
-                                         2. JUDUL HALAMAN
-                                    ===================================== -->
+                                                     2. JUDUL HALAMAN
+                                                ===================================== -->
 
     <h1 class="judul-halaman">
         Hasil Evaluasi Siswa
@@ -230,8 +249,8 @@
 
 
     <!-- =====================================
-                                         3. TABEL NILAI SISWA
-                                    ===================================== -->
+                                                     3. TABEL NILAI SISWA
+                                                ===================================== -->
 
 
 
@@ -244,18 +263,40 @@
 
             <div class="tombol-export">
 
-                <a href="{{ route('hasil.evaluasi.pdf') }}" class="btn-export-pdf">
+                <!-- FILTER KELAS -->
+                <form method="GET" action="{{ url()->current() }}">
+
+                    <select name="kelas" class="filter-kelas" aria-label="Filter kelas" onchange="this.form.submit()">
+
+                        <option value="">Semua Kelas</option>
+
+                        @foreach ($daftarKelas as $kelas)
+
+                            <option value="{{ $kelas }}" {{ $kelasDipilih == $kelas ? 'selected' : '' }}>
+
+                                Kelas {{ $kelas }}
+
+                            </option>
+
+                        @endforeach
+
+                    </select>
+
+                </form>
+
+                <!-- EXPORT PDF -->
+                <a href="{{ route('hasil.evaluasi.pdf', ['kelas' => $kelasDipilih]) }}" class="btn-export-pdf">
                     Export PDF
                 </a>
 
-                <a href="{{ route('hasil.evaluasi.excel') }}" class="btn-export-excel">
+                <!-- EXPORT EXCEL -->
+                <a href="{{ route('hasil.evaluasi.excel', ['kelas' => $kelasDipilih]) }}" class="btn-export-excel">
                     Export Excel
                 </a>
 
             </div>
 
         </div>
-
 
         <!-- TABEL NILAI SISWA -->
         <div class="tabel-wrapper">
@@ -337,8 +378,8 @@
 
 
                                 <!-- =====================================
-                                                                                                         4. DETAIL NILAI SETIAP SISWA
-                                                                                                    ===================================== -->
+                                                                                                                                 4. DETAIL NILAI SETIAP SISWA
+                                                                                                                            ===================================== -->
 
                                 <dialog id="detail-{{ $siswa->id }}" class="modal-detail">
 
@@ -416,7 +457,6 @@
 
                                             <br>
 
-                                            Waktu:
                                             Waktu:
                                             {{ $hasil->created_at?->copy()->timezone('Asia/Makassar')->format('d/m/Y H:i') ?? '-' }}
 

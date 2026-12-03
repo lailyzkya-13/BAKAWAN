@@ -121,6 +121,27 @@
             color: #758278;
         }
 
+
+        /* GAMBAR PENDUKUNG SUBBAB */
+
+        .gambar-materi-subbab {
+            width: 100%;
+            margin: 24px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .gambar-materi-subbab img {
+            width: 100%;
+            max-width: 650px;
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 16px;
+            border: 1px solid #e1eae3;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+        }
+
+
         @media (max-width: 768px) {
             .video-judul {
                 font-size: 18px;
@@ -153,10 +174,7 @@
 
                 <!-- Kembali ke daftar materi siswa -->
                 <a href="{{ route('materi.siswa') }}" class="btn-kembali-materi">
-
-                    <span class="back-arrow">←</span>
                     <span>Kembali</span>
-
                 </a>
 
 
@@ -269,6 +287,15 @@
 
                             </p>
 
+                        @endif
+
+
+
+                        {{-- GAMBAR PENDUKUNG SUBBAB --}}
+                        @if ($item->gambar)
+                            <div class="gambar-materi-subbab">
+                                <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->judul }}" loading="lazy">
+                            </div>
                         @endif
 
 
@@ -426,9 +453,7 @@
                             @if ($index > 0)
 
                                 <button type="button" class="btn-sebelumnya"
-                                    data-target="subbab-{{ $daftarSubbab[$index - 1]->id }}">
-
-                                    ← Sebelumnya
+                                    data-target="subbab-{{ $daftarSubbab[$index - 1]->id }}">Sebelumnya
 
                                 </button>
 
@@ -444,7 +469,7 @@
                                 <button type="button" class="btn-selanjutnya"
                                     data-target="subbab-{{ $daftarSubbab[$index + 1]->id }}">
 
-                                    Selanjutnya →
+                                    Selanjutnya
 
                                 </button>
 
@@ -452,7 +477,7 @@
 
                                 <button type="button" class="btn-selanjutnya" data-target="ringkasan">
 
-                                    Ringkasan →
+                                    Ringkasan
 
                                 </button>
 
@@ -537,9 +562,7 @@
                         @if ($daftarSubbab->isNotEmpty())
 
                             <button type="button" class="btn-sebelumnya"
-                                data-target="subbab-{{ $daftarSubbab->last()->id }}">
-
-                                ← Sebelumnya
+                                data-target="subbab-{{ $daftarSubbab->last()->id }}">Sebelumnya
 
                             </button>
 
@@ -551,7 +574,7 @@
 
                         <button type="button" class="btn-selanjutnya" data-target="latihan">
 
-                            Latihan →
+                            Latihan
 
                         </button>
 
@@ -597,7 +620,7 @@
                             </p>
 
                             <a href="{{ route('aktivitas.dua') }}" class="btn-mulai-latihan">
-                                Mulai Aktivitas →
+                                Mulai Aktivitas
                             </a>
 
                         @elseif (trim($materi->judul) === 'Komponen Biotik dan Abiotik')
@@ -611,7 +634,7 @@
                             </p>
 
                             <a href="{{ route('aktivitas.satu') }}" class="btn-mulai-latihan">
-                                Mulai Aktivitas →
+                                Mulai Aktivitas
                             </a>
 
                         @else
@@ -629,9 +652,7 @@
 
                     <div class="navigasi-materi">
 
-                        <button type="button" class="btn-sebelumnya" data-target="ringkasan">
-
-                            ← Sebelumnya
+                        <button type="button" class="btn-sebelumnya" data-target="ringkasan"> Sebelumnya
 
                         </button>
 

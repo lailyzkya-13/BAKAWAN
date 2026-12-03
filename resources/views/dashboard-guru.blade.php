@@ -3,8 +3,8 @@
 @section('content')
 
     <!-- ==========================================
-                 1. HEADER DASHBOARD
-            ========================================== -->
+                                 1. HEADER DASHBOARD
+                            ========================================== -->
 
     <div class="dashboard-background">
 
@@ -17,8 +17,8 @@
 
 
     <!-- ==========================================
-                 2. RINGKASAN DATA
-            ========================================== -->
+                                 2. RINGKASAN DATA
+                            ========================================== -->
 
     <div class="summary-container">
 
@@ -96,67 +96,92 @@
     </div>
 
     <!-- ==========================================
-                 TOKEN EVALUASI SISWA
-            ========================================== -->
+                                 TOKEN EVALUASI SISWA
+                            ========================================== -->
 
     <div class="dashboard-box" style="margin-bottom: 25px;">
 
         <div class="box-header">
             <h2>Token Evaluasi Siswa</h2>
-            <p>Buat token untuk dibagikan kepada siswa sebelum evaluasi.</p>
+            <p>Buat token untuk akses evaluasi siswa</p>
         </div>
 
-        <form action="{{ route('guru.token.buat') }}" method="POST">
-            @csrf
+    <form action="{{ route('guru.token.buat') }}" method="POST">
+        @csrf
 
-            <button type="submit" style="
-                            background-color: #2d6a4f;
-                            color: white;
-                            border: none;
-                            padding: 12px 20px;
-                            border-radius: 8px;
-                            cursor: pointer;
-                            font-weight: 600;
-                        ">
-                Buat Token Evaluasi
-            </button>
-        </form>
+        <button type="submit" style="
+                                            background-color: #2d6a4f;
+                                            color: white;
+                                            border: none;
+                                            padding: 12px 20px;
+                                            border-radius: 8px;
+                                            cursor: pointer;
+                                            font-weight: 600;
+                                        ">
+            Buat Token Evaluasi
+        </button>
+    </form>
 
-        @if(session('token_baru'))
-            <div style="margin-top: 20px;">
-                <p>Token berhasil dibuat:</p>
+    @if(session('token_baru'))
+        <div style="margin-top: 20px;">
+            <p>Token berhasil dibuat:</p>
 
-                <h2 style="color: #2d6a4f;">
-                    {{ session('token_baru') }}
-                </h2>
+            <h2 style="color: #2d6a4f;">
+                {{ session('token_baru') }}
+            </h2>
 
-                <p>Bagikan token ini kepada siswa.</p>
-            </div>
-        @endif
+            <p>Bagikan token ini kepada siswa.</p>
+        </div>
+    @endif
 
-        @if(session('error'))
-            <p style="color: red; margin-top: 15px;">
-                {{ session('error') }}
-            </p>
-        @endif
+    @if(session('error'))
+        <p style="color: red; margin-top: 15px;">
+            {{ session('error') }}
+        </p>
+    @endif
 
     </div>
 
     <!-- ==========================================
-                 3. BAGIAN BAWAH DASHBOARD
-            ========================================== -->
+                                 3. BAGIAN BAWAH DASHBOARD
+                            ========================================== -->
 
     <div class="dashboard-grid">
 
 
         <!-- ======================================
-                     AKTIVITAS MURID
-                ======================================= -->
+                                     AKTIVITAS MURID
+                                ======================================= -->
         <div class="dashboard-box">
 
-            <div class="box-header">
-                <h2>Aktivitas Murid</h2>
-                <p>Daftar seluruh siswa dan status evaluasinya</p>
+            <div class="box-header activity-header">
+
+                <div>
+                    <h2>Aktivitas Murid</h2>
+                    <p>Daftar siswa dan status evaluasinya</p>
+                </div>
+
+                <!-- FILTER KELAS -->
+                <form method="GET" action="{{ route('dashboard') }}">
+
+                    <select name="kelas" class="filter-kelas" aria-label="Filter kelas" onchange="this.form.submit()">
+
+                        <option value="">Semua Kelas</option>
+
+                        @foreach ($daftarKelas as $kelas)
+
+                            <option value="{{ $kelas }}" {{ $kelasDipilih == $kelas ? 'selected' : '' }}>
+
+                                Kelas {{ $kelas }}
+
+                            </option>
+
+                        @endforeach
+
+                    </select>
+
+                </form>
+
             </div>
 
             <div class="activity-list">
@@ -212,8 +237,8 @@
 
 
         <!-- ======================================
-                     REKAP NILAI KUIS PER KELAS
-                ======================================= -->
+                                     REKAP NILAI KUIS PER KELAS
+                                ======================================= -->
 
         <div class="dashboard-box">
 
@@ -297,8 +322,8 @@
 
 
     <!-- ==========================================
-                 4. CSS DASHBOARD GURU
-            ========================================== -->
+                                 4. CSS DASHBOARD GURU
+                            ========================================== -->
 
 
     <style>
@@ -376,8 +401,8 @@
 
 
         /* ======================================
-                   KARTU RINGKASAN
-                ====================================== */
+                                   KARTU RINGKASAN
+                                ====================================== */
 
         .summary-container {
             display: grid;
@@ -444,8 +469,8 @@
 
 
         /* ======================================
-                   BAGIAN BAWAH DASHBOARD
-                ====================================== */
+                                   BAGIAN BAWAH DASHBOARD
+                                ====================================== */
 
         .dashboard-grid {
             display: grid;
@@ -479,8 +504,34 @@
 
 
         /* ======================================
-                   AKTIVITAS MURID
-                ====================================== */
+                                   AKTIVITAS MURID
+                                ====================================== */
+        /* FILTER KELAS */
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filter-kelas {
+            padding: 9px 12px;
+            border: 1px solid #cce3d5;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #2d6a4f;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-kelas:focus {
+            outline: 2px solid #cce3d5;
+            border-color: #2d6a4f;
+        }
 
         .activity-item {
             display: flex;
@@ -534,8 +585,8 @@
 
 
         /* ======================================
-                   REKAP NILAI KUIS
-                ====================================== */
+                                   REKAP NILAI KUIS
+                                ====================================== */
 
         .score-item {
             margin-bottom: 20px;
@@ -587,8 +638,8 @@
 
 
         /* ======================================
-                   RESPONSIVE
-                ====================================== */
+                                   RESPONSIVE
+                                ====================================== */
 
         @media (max-width: 1000px) {
 
@@ -613,8 +664,8 @@
 
 
     <!-- ==========================================
-                 5. ICON DASHBOARD
-            ========================================== -->
+                                 5. ICON DASHBOARD
+                            ========================================== -->
 
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 

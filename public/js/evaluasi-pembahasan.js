@@ -141,8 +141,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         btnBerikutnya.textContent =
             nomorAktif === daftarSoal.length - 1
-                ? 'Kembali ke Hasil Evaluasi →'
-                : 'Pembahasan Berikutnya →';
+                ? 'Kembali ke Hasil Evaluasi'
+                : 'Pembahasan Berikutnya';
 
         tampilkanNavigasi();
     }

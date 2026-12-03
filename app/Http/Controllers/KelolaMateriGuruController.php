@@ -10,24 +10,16 @@ use Illuminate\Database\QueryException;
 
 class KelolaMateriGuruController extends Controller
 {
-    // ========================================
     // 1. MENAMPILKAN DAFTAR MATERI
-    // ========================================
-
     public function index()
     {
-        // Mengambil semua materi dari database
         $materi = Materi::oldest()->get();
 
-        // Menampilkan halaman guru
         return view('materi-guru', compact('materi'));
     }
 
 
-    // ========================================
-    // 2. MENAMPILKAN FORM TAMBAH MATERI
-    // ========================================
-
+    // 2. FORM TAMBAH MATERI
     public function create()
     {
         return view('materi-form-guru', [
@@ -36,29 +28,21 @@ class KelolaMateriGuruController extends Controller
     }
 
 
-    // ========================================
     // 3. MENYIMPAN MATERI BARU
-    // ========================================
-
     public function store(Request $request)
     {
-        // Memeriksa data yang diisi guru
         $data = $this->validasi($request);
 
-        // Gambar awal belum ada
         $gambar = null;
 
-        // Jika guru mengunggah gambar
+        // Upload gambar sampul
         if ($request->hasFile('gambar')) {
-
             $gambar = $request->file('gambar')
                 ->store('materi', 'public');
         }
 
-        // Menyimpan materi dan subbab
-        DB::transaction(function () use ($data, $gambar) {
+        DB::transaction(function () use ($data, $gambar, $request) {
 
-            // Simpan materi utama
             $materi = Materi::create([
                 'judul' => $data['judul'],
                 'deskripsi' => $data['deskripsi'] ?? null,
@@ -68,74 +52,60 @@ class KelolaMateriGuruController extends Controller
                 'ringkasan' => $data['ringkasan'] ?? null,
             ]);
 
-            // Simpan semua subbab
+            // Menyimpan seluruh subbab beserta gambarnya
             $this->simpanSubbab(
                 $materi,
-                $data['subbab']
+                $data['subbab'],
+                $request
             );
         });
 
-        // Kembali ke halaman daftar materi
         return redirect()
             ->route('materi')
             ->with('success', 'Materi berhasil ditambahkan!');
     }
 
 
-    // ========================================
     // 4. MELIHAT DETAIL MATERI
-    // ========================================
-
-
     public function show(Materi $materi)
     {
-        // Mengambil semua subbab sesuai urutan
         $materi->load([
             'subbab' => function ($query) {
                 $query->orderBy('urutan');
             }
         ]);
 
-        // Daftar seluruh subbab
         $semuaSubbab = $materi->subbab->values();
 
-        // Mengambil ID subbab yang dipilih
         $idSubbab = request()->query('subbab');
 
-        // Secara default tampilkan subbab pertama
         $subbabAktif = $semuaSubbab->first();
 
-        // Jika guru memilih subbab tertentu
         if ($idSubbab !== null) {
 
             $subbabAktif = $semuaSubbab->first(function ($item) use ($idSubbab) {
                 return (string) $item->id === (string) $idSubbab;
             });
 
-            // Jika subbab tidak ditemukan
             if (!$subbabAktif) {
                 abort(404);
             }
         }
 
-        // Mencari posisi subbab aktif
         $posisi = $subbabAktif
             ? $semuaSubbab->search(function ($item) use ($subbabAktif) {
                 return $item->id === $subbabAktif->id;
             })
             : false;
 
-        // Subbab sebelumnya
         $sebelumnya = ($posisi !== false && $posisi > 0)
             ? $semuaSubbab->get($posisi - 1)
             : null;
 
-        // Subbab selanjutnya
         $selanjutnya = ($posisi !== false)
             ? $semuaSubbab->get($posisi + 1)
             : null;
 
-        // Mengirim semua data ke halaman detail guru
         return view('materi-biotik', compact(
             'materi',
             'semuaSubbab',
@@ -146,14 +116,9 @@ class KelolaMateriGuruController extends Controller
     }
 
 
-
-    // ========================================
     // 5. MENAMPILKAN FORM EDIT
-    // ========================================
-
     public function edit(Materi $materi)
     {
-        // Memuat subbab untuk ditampilkan di form
         $materi->load([
             'subbab' => function ($query) {
                 $query->orderBy('urutan');
@@ -167,37 +132,30 @@ class KelolaMateriGuruController extends Controller
     }
 
 
-    // ========================================
     // 6. MENYIMPAN PERUBAHAN MATERI
-    // ========================================
-
-    public function update(
-        Request $request,
-        Materi $materi
-    ) {
-        // Memeriksa data form
+    public function update(Request $request, Materi $materi)
+    {
         $data = $this->validasi($request);
 
-        // Simpan lokasi gambar lama
         $gambarLama = $materi->gambar;
-
-        // Gunakan gambar lama terlebih dahulu
         $gambar = $gambarLama;
 
-        // Penanda apakah guru mengunggah gambar baru
         $adaGambarBaru = $request->hasFile('gambar');
 
-        // Jika ada gambar baru, simpan
+        // Upload sampul baru jika tersedia
         if ($adaGambarBaru) {
-
             $gambar = $request->file('gambar')
                 ->store('materi', 'public');
         }
 
-        // Simpan perubahan ke database
-        DB::transaction(function () use ($materi, $data, $gambar) {
+        // Menyimpan perubahan dan memperbarui subbab
+        $gambarYangPerluDihapus = DB::transaction(function () use (
+            $materi,
+            $data,
+            $gambar,
+            $request
+        ) {
 
-            // Perbarui materi utama
             $materi->update([
                 'judul' => $data['judul'],
                 'deskripsi' => $data['deskripsi'] ?? null,
@@ -207,21 +165,22 @@ class KelolaMateriGuruController extends Controller
                 'ringkasan' => $data['ringkasan'] ?? null,
             ]);
 
-            // Hapus data subbab lama
-            $materi->subbab()->delete();
-
-            // Simpan kembali subbab hasil edit
-            $this->simpanSubbab(
+            // Memperbarui subbab tanpa menghapus semuanya
+            return $this->simpanSubbab(
                 $materi,
-                $data['subbab']
+                $data['subbab'],
+                $request
             );
         });
 
-        // Hapus file gambar lama jika diganti
-        if ($adaGambarBaru && $gambarLama) {
+        // Hapus gambar lama yang sudah diganti atau subbabnya dihapus
+        foreach ($gambarYangPerluDihapus as $file) {
+            Storage::disk('public')->delete($file);
+        }
 
-            Storage::disk('public')
-                ->delete($gambarLama);
+        // Hapus sampul lama jika diganti
+        if ($adaGambarBaru && $gambarLama) {
+            Storage::disk('public')->delete($gambarLama);
         }
 
         return redirect()
@@ -230,38 +189,34 @@ class KelolaMateriGuruController extends Controller
     }
 
 
-    // ========================================
     // 7. MENGHAPUS MATERI
-    // ========================================
-
     public function destroy(Materi $materi)
     {
-        // Menyimpan lokasi gambar
-        $gambar = $materi->gambar;
+        // Mengumpulkan semua gambar sebelum menghapus data
+        $gambarMateri = $materi->gambar;
+
+        $gambarSubbab = $materi->subbab()
+            ->whereNotNull('gambar')
+            ->pluck('gambar')
+            ->all();
 
         try {
 
             DB::transaction(function () use ($materi) {
 
-                // Pertama: hapus soal kuis terkait
                 DB::table('soal_kuis')
                     ->where('materi_id', $materi->id)
                     ->delete();
 
-                // Kedua: hapus seluruh subbab
                 $materi->subbab()->delete();
 
-                // Ketiga: hapus materi utama
                 $materi->delete();
-
             });
 
         } catch (QueryException $e) {
 
-            // Mencatat kesalahan database
             report($e);
 
-            // Menampilkan pesan kesalahan
             return redirect()
                 ->route('materi')
                 ->with(
@@ -270,11 +225,14 @@ class KelolaMateriGuruController extends Controller
                 );
         }
 
-        // Hapus gambar setelah database berhasil
-        if ($gambar) {
+        // Menghapus file setelah database berhasil dihapus
+        $semuaGambar = array_filter(array_merge(
+            [$gambarMateri],
+            $gambarSubbab
+        ));
 
-            Storage::disk('public')
-                ->delete($gambar);
+        foreach ($semuaGambar as $file) {
+            Storage::disk('public')->delete($file);
         }
 
         return redirect()
@@ -283,62 +241,121 @@ class KelolaMateriGuruController extends Controller
     }
 
 
-    // ========================================
-    // 8. VALIDASI FORM MATERI
-    // ========================================
-
+    // 8. VALIDASI FORM
     private function validasi(Request $request)
     {
         return $request->validate([
 
-            // Informasi utama
             'judul' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
             'durasi' => 'nullable|string|max:100',
             'ringkasan' => 'nullable|string',
 
-            // Gambar
+            // Gambar sampul
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
 
-            // Daftar subbab
+            // Data subbab
             'subbab' => 'required|array|min:1',
 
-            // Informasi setiap subbab
+            'subbab.*.id' => 'nullable|integer',
+
             'subbab.*.judul' => 'required|string|max:255',
             'subbab.*.pengantar' => 'required|string',
             'subbab.*.isi' => 'required|string',
             'subbab.*.contoh' => 'nullable|string',
 
+            // Gambar setiap subbab
+            'subbab.*.gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+
         ]);
     }
 
 
-    // ========================================
-    // 9. MENYIMPAN SELURUH SUBBAB
-    // ========================================
-
+    // 9. MENYIMPAN DAN MEMPERBARUI SUBBAB
     private function simpanSubbab(
         Materi $materi,
-        array $daftarSubbab
+        array $daftarSubbab,
+        Request $request
     ) {
-        // Mengulang setiap subbab
+        $idSubbabTersimpan = [];
+
+        $gambarYangPerluDihapus = [];
+
         foreach (array_values($daftarSubbab) as $index => $subbab) {
 
-            // Simpan subbab melalui relasi materi
-            $materi->subbab()->create([
+            // Memeriksa apakah subbab merupakan data lama
+            $subbabModel = null;
 
+            if (!empty($subbab['id'])) {
+
+                // Pastikan ID subbab benar-benar milik materi ini
+                $subbabModel = $materi->subbab()
+                    ->where('id', $subbab['id'])
+                    ->firstOrFail();
+            }
+
+            $gambarLama = $subbabModel?->gambar;
+
+            $gambar = $gambarLama;
+
+            // Mengambil file gambar berdasarkan nomor subbab
+            $fileGambar = $request->file(
+                "subbab.$index.gambar"
+            );
+
+            // Jika guru mengunggah gambar baru
+            if ($fileGambar) {
+
+                $gambar = $fileGambar->store(
+                    'subbab',
+                    'public'
+                );
+
+                // Mencatat gambar lama untuk dihapus
+                if ($gambarLama) {
+                    $gambarYangPerluDihapus[] = $gambarLama;
+                }
+            }
+
+            $dataSubbab = [
                 'judul' => $subbab['judul'],
-
                 'pengantar' => $subbab['pengantar'],
-
                 'isi' => $subbab['isi'],
-
+                'gambar' => $gambar,
                 'contoh' => $subbab['contoh'] ?? null,
-
-                // Urutan dimulai dari 1
                 'urutan' => $index + 1,
+            ];
 
-            ]);
+            if ($subbabModel) {
+
+                // Memperbarui subbab lama
+                $subbabModel->update($dataSubbab);
+
+            } else {
+
+                // Membuat subbab baru
+                $subbabModel = $materi->subbab()
+                    ->create($dataSubbab);
+            }
+
+            $idSubbabTersimpan[] = $subbabModel->id;
         }
+
+        // Mengambil subbab lama yang sudah dihapus dari form
+        $subbabDihapus = $materi->subbab()
+            ->whereNotIn('id', $idSubbabTersimpan)
+            ->get();
+
+        // Mengumpulkan gambar milik subbab yang dihapus
+        foreach ($subbabDihapus as $item) {
+
+            if ($item->gambar) {
+                $gambarYangPerluDihapus[] = $item->gambar;
+            }
+
+            $item->delete();
+        }
+
+        return $gambarYangPerluDihapus;
     }
 }

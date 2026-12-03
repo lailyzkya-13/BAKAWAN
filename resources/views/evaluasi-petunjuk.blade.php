@@ -171,7 +171,6 @@
                     href="{{ route('evaluasi') }}"
                     class="btn-kembali"
                 >
-                    <span>←</span>
                     Kembali
                 </a>
 
@@ -180,7 +179,6 @@
                     class="btn-mulai"
                 >
                     Mulai Mengerjakan
-                    <span>→</span>
                 </a>
 
             </div>

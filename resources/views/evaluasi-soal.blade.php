@@ -251,13 +251,11 @@
             <div class="soal-actions">
 
                 <button type="button" class="btn-sebelumnya" id="btnSebelumnya">
-                    <span>←</span>
                     Soal Sebelumnya
                 </button>
 
                 <button type="button" class="btn-selanjutnya" id="btnSelanjutnya">
                     Soal Selanjutnya
-                    <span>→</span>
                 </button>
 
             </div>

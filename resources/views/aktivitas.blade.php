@@ -484,7 +484,6 @@
 
                     <a href="{{ route('aktivitas.satu') }}" class="aktivitas-button">
                         <span>Mulai Aktivitas</span>
-                        <span class="button-arrow">→</span>
                     </a>
 
                 </article>
@@ -540,7 +539,6 @@
 
                     <a href="{{ route('aktivitas.dua') }}" class="aktivitas-button">
                         <span>Mulai Aktivitas</span>
-                        <span class="button-arrow">→</span>
                     </a>
 
                 </article>
@@ -596,7 +594,6 @@
 
                     <a href="{{ route('aktivitas.bangau') }}" class="aktivitas-button">
                         <span>Mulai Bermain</span>
-                        <span class="button-arrow">→</span>
                     </a>
 
                 </article>
@@ -644,11 +641,7 @@
                     </div>
 
                     <a href="{{ route('aktivitas.empat') }}" class="aktivitas-button">
-
                         <span>Mulai Aktivitas</span>
-
-                        <span class="button-arrow">→</span>
-
                     </a>
 
                 </article>

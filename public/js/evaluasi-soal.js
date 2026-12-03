@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
 
             btnSelanjutnya.innerHTML =
-                'Soal Selanjutnya <span>→</span>';
+                'Soal Selanjutnya';
 
         }
 

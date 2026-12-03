@@ -113,7 +113,6 @@
 
                     <button type="submit" class="btn-mulai-kuis">
                         <span>Mulai Kuis</span>
-                        <span class="arrow-icon">→</span>
                     </button>
 
                 </div>

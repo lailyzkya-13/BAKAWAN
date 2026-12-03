@@ -361,7 +361,7 @@
             <!-- TOMBOL KEMBALI -->
             <a href="{{ route('materi.siswa') }}" class="detail-kembali">
 
-                ← Kembali ke Daftar Materi
+                Kembali ke Daftar Materi
 
             </a>
 
@@ -526,9 +526,7 @@
                                                 <a href="{{ route('materi.siswa.show', [
                                     'materi' => $materi->id,
                                     'subbab' => $sebelumnya->id
-                                ]) }}" class="detail-btn">
-
-                                                    ← Sebelumnya
+                                ]) }}" class="detail-btn"> Sebelumnya
 
                                                 </a>
 
@@ -547,7 +545,7 @@
                                     'subbab' => $selanjutnya->id
                                 ]) }}" class="detail-btn detail-btn-pink">
 
-                                                    Selanjutnya →
+                                                    Selanjutnya
 
                                                 </a>
 
@@ -555,7 +553,7 @@
 
                                 <a href="{{ route('materi.siswa') }}" class="detail-btn detail-btn-pink">
 
-                                    Selesai →
+                                    Selesai
 
                                 </a>
 

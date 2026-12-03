@@ -260,7 +260,6 @@
 
                 <a href="{{ route('guru.aktivitas.index') }}" class="aktivitas-button">
                     <span>Kelola Aktivitas 1</span>
-                    <span>→</span>
                 </a>
 
             </article>
@@ -299,7 +298,6 @@
 
                 <a href="{{ route('guru.aktivitas.dua.index') }}" class="aktivitas-button">
                     <span>Kelola Aktivitas 2</span>
-                    <span>→</span>
                 </a>
 
             </article>
@@ -376,7 +374,6 @@
                     style="background: var(--accent);">
 
                     <span>Kelola Aktivitas 4</span>
-                    <span>→</span>
 
                 </a>
 

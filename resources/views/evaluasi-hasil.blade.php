@@ -54,7 +54,6 @@
                 <a href="{{ route('evaluasi.pembahasan') }}"
                    class="btn-pembahasan">
                     Lihat Pembahasan
-                    <span>→</span>
                 </a>
 
                 <a href="{{ route('beranda') }}"

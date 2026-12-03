@@ -119,7 +119,6 @@
 
                     <button class="bangau-control-btn"
                             id="btnRight"
-                            aria-label="Bergerak kanan">→</button>
                 </div>
 
                 <span class="bangau-control-help">
