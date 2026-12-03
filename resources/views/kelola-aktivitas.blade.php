@@ -89,11 +89,6 @@
             --icon-bg: #fde9ef;
         }
 
-        .guru-aktivitas .orange {
-            --accent: #d99035;
-            --icon-bg: #fff1dc;
-        }
-
 
         /* =========================================
            IKON DAN NOMOR
@@ -469,76 +464,7 @@
             </article>
 
 
-            <!-- =====================================
-                 AKTIVITAS 4
-                 WIRAUSAHA LAHAN BASAH
-            ====================================== -->
 
-            <article class="aktivitas-card orange">
-
-                <div class="card-top">
-
-                    <div class="card-icon">
-
-                        <img
-                            src="{{ asset('images/icons/wetland.png') }}"
-                            alt="Wirausaha Lahan Basah"
-                        >
-
-                    </div>
-
-                    <span class="card-number">04</span>
-
-                </div>
-
-
-                <div class="card-type">
-                    Simulasi Kewirausahaan
-                </div>
-
-
-                <h2>Wirausaha Lahan Basah</h2>
-
-
-                <p class="card-description">
-
-                    Kenali potensi lahan basah, pilih produk,
-                    dan belajar menghitung modal serta keuntungan
-                    melalui permainan interaktif.
-
-                </p>
-
-
-                <div class="preview-icons">
-
-                    <img
-                        src="{{ asset('images/icons/plant.png') }}"
-                        alt="Tumbuhan"
-                    >
-
-                    <img
-                        src="{{ asset('images/icons/fish.png') }}"
-                        alt="Ikan"
-                    >
-
-                    <img
-                        src="{{ asset('images/icons/drop.png') }}"
-                        alt="Air"
-                    >
-
-                </div>
-
-
-                <a
-                    href="{{ route('guru.aktivitas.empat.index') }}"
-                    class="aktivitas-button"
-                >
-
-                    <span>Kelola Aktivitas 4</span>
-
-                </a>
-
-            </article>
 
         </div>
 

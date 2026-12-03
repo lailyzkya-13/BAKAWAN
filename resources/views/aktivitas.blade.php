@@ -33,15 +33,6 @@
            HALAMAN AKTIVITAS
         ===================================== */
 
-        .aktivitas-section {
-            padding: 65px 24px 90px;
-        }
-
-        .aktivitas-container {
-            max-width: 1328px;
-            margin: 0 auto;
-        }
-
         .aktivitas-heading {
             text-align: center;
             margin-bottom: 48px;
@@ -65,11 +56,32 @@
         ===================================== */
 
 
+
+
+        .aktivitas-section {
+            width: 100%;
+            padding: 65px 24px 90px;
+        }
+
+        .aktivitas-container {
+            width: 100%;
+            max-width: 1328px;
+            margin: 0 auto;
+        }
+
         .aktivitas-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 28px;
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
             align-items: stretch;
+        }
+
+        .aktivitas-card {
+            width: 100%;
+            min-width: 0;
         }
 
 
@@ -84,7 +96,7 @@
             flex-direction: column;
 
             height: 100%;
-            min-height: 540px;
+            min-height: 420px;
 
             box-shadow: 0 10px 30px rgba(28, 70, 58, 0.04);
         }
@@ -106,11 +118,6 @@
             --icon-bg: #fde9ef;
         }
 
-        /* AKTIVITAS 4 - KEWIRAUSAHAAN */
-        .aktivitas-card.orange {
-            --accent: #d99035;
-            --icon-bg: #fff1dc;
-        }
 
         /* =====================================
            IKON DAN NOMOR AKTIVITAS
@@ -348,20 +355,10 @@
         }
 
         /* =====================================
-           RESPONSIF TABLET
-        ===================================== */
-
-        @media (max-width: 1050px) {
-            .aktivitas-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        /* =====================================
            RESPONSIF HP
         ===================================== */
 
-        @media (max-width: 700px) {
+        @media (max-width: 600px) {
             .aktivitas-section {
                 padding: 42px 16px 65px;
             }
@@ -391,10 +388,6 @@
 
             .preview-icons {
                 gap: 16px;
-            }
-
-            .popup-box {
-                padding: 30px 22px;
             }
         }
     </style>
@@ -575,7 +568,7 @@
 
 
                     <p class="card-description">
-                        Tangkap makanan yang tepat, hindari sampah, 
+                        Tangkap makanan yang tepat, hindari sampah,
                         dan kenali berbagai satwa dalam ekosistem lahan basah Banua.
                     </p>
 
@@ -598,60 +591,6 @@
                     </a>
 
                 </article>
-
-
-                <!-- =====================================
-     AKTIVITAS 4
-     WIRAUSAHA LAHAN BASAH
-===================================== -->
-
-                <article class="aktivitas-card orange">
-
-                    <div class="card-top">
-
-                        <div class="card-icon">
-                            <img src="{{ asset('images/icons/wetland.png') }}" alt="Ikon lahan basah">
-                        </div>
-
-                        <span class="card-number">04</span>
-
-                    </div>
-
-                    <div class="card-type">
-                        Simulasi Kewirausahaan
-                    </div>
-
-                    <h2>
-                        Wirausaha Lahan Basah
-                    </h2>
-
-                    <p class="card-description">
-                        Kenali potensi lahan basah, pilih produk,
-                        dan belajar menghitung modal serta keuntungan
-                        melalui permainan interaktif.
-                    </p>
-
-                    <div class="preview-icons">
-
-                        <img src="{{ asset('images/icons/plant.png') }}" alt="Tumbuhan">
-
-                        <img src="{{ asset('images/icons/fish.png') }}" alt="Ikan">
-
-                        <img src="{{ asset('images/icons/drop.png') }}" alt="Air">
-
-                    </div>
-
-                    <a href="{{ route('aktivitas.empat') }}" class="aktivitas-button">
-                        <span>Mulai Aktivitas</span>
-                    </a>
-
-                </article>
-
-
-
-
-
-
 
             </div>
 

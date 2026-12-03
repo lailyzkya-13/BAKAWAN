@@ -6,12 +6,26 @@ use Illuminate\Database\Eloquent\Model;
 
 class Siswa extends Model
 {
-    // Nama tabel di database
     protected $table = 'siswa';
 
-    // Kolom yang boleh diisi
     protected $fillable = [
         'nama_lengkap',
-        'kelas'
+        'kelas',
+        'sekolah_id',
     ];
+
+    public function sekolah()
+    {
+        return $this->belongsTo(Sekolah::class);
+    }
+
+    public function hasilKuis()
+    {
+        return $this->hasMany(HasilKuis::class);
+    }
+
+    public function foodDropPlayer()
+    {
+        return $this->hasOne(FoodDropPlayer::class);
+    }
 }

@@ -453,11 +453,8 @@
                             @if ($index > 0)
 
                                 <button type="button" class="btn-sebelumnya"
-                                    data-target="subbab-{{ $daftarSubbab[$index - 1]->id }}">Sebelumnya
                                     data-target="subbab-{{ $daftarSubbab[$index - 1]->id }}">
-
                                     Sebelumnya
-
                                 </button>
 
                             @else
@@ -565,11 +562,8 @@
                         @if ($daftarSubbab->isNotEmpty())
 
                             <button type="button" class="btn-sebelumnya"
-                                data-target="subbab-{{ $daftarSubbab->last()->id }}">Sebelumnya
                                 data-target="subbab-{{ $daftarSubbab->last()->id }}">
-
                                 Sebelumnya
-
                             </button>
 
                         @else
@@ -659,13 +653,13 @@
                     <div class="navigasi-materi">
 
                         <button type="button" class="btn-sebelumnya" data-target="ringkasan"> Sebelumnya
-                        <button type="button" class="btn-sebelumnya" data-target="ringkasan">
+                            <button type="button" class="btn-sebelumnya" data-target="ringkasan">
 
-                            Sebelumnya
+                                Sebelumnya
 
-                        </button>
+                            </button>
 
-                        <span></span>
+                            <span></span>
 
                     </div>
 

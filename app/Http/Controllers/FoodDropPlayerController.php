@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\FoodDropPlayer;
+use App\Models\EvaluasiToken;
 use App\Models\FoodDropCharacter;
 use App\Models\FoodDropResult;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+
 
 class FoodDropPlayerController extends Controller
 {
@@ -95,39 +97,30 @@ class FoodDropPlayerController extends Controller
             trim($validated['schoolCode'])
         );
 
-        $sekolah = DB::table('sekolahs')
-            ->whereRaw(
-                'UPPER(kode_sekolah) = ?',
-                [$schoolCode]
-            )
+        $token = EvaluasiToken::with('sekolah')
+            ->where('kode', $schoolCode)
+            ->where('aktif', true)
             ->first();
 
-        if (!$sekolah) {
-
+        if (!$token || !$token->sekolah) {
             return response()->json([
                 'message' =>
-                    'Kode sekolah tidak ditemukan. Silakan tanyakan kepada guru.',
+                    'Token guru tidak valid atau sudah tidak aktif.',
             ], 422);
         }
 
-        $player = DB::transaction(function () use (
-            $validated,
-            $name,
-            $className,
-            $sekolah
-        ) {
+        $sekolah = $token->sekolah;
+
+        $player = DB::transaction(function () use ($validated, $name, $className, $sekolah) {
 
             $siswaId = DB::table('siswa')
                 ->insertGetId([
                     'nama_lengkap' => $name,
-
                     'kelas' => $className,
-
+                    'sekolah_id' => $sekolah->id,
                     'created_at' => now(),
-
                     'updated_at' => now(),
                 ]);
-
             do {
 
                 $playerCode = 'MSB-' .
@@ -236,10 +229,12 @@ class FoodDropPlayerController extends Controller
 
         if ($player) {
 
-            if (!Hash::check(
-                $pin,
-                $player->pin_hash
-            )) {
+            if (
+                !Hash::check(
+                    $pin,
+                    $player->pin_hash
+                )
+            ) {
 
                 return response()->json([
                     'message' =>
@@ -408,10 +403,7 @@ class FoodDropPlayerController extends Controller
             ->where('active', true)
             ->firstOrFail();
 
-        return DB::transaction(function () use (
-            $player,
-            $character
-        ) {
+        return DB::transaction(function () use ($player, $character) {
 
             $player = FoodDropPlayer::where(
                 'id',
@@ -694,18 +686,7 @@ class FoodDropPlayerController extends Controller
          * satu transaksi database.
          */
 
-        return DB::transaction(function () use (
-            $player,
-            $validated,
-            $mission,
-            $score,
-            $collectedCoins,
-            $foodCaught,
-            $quizCorrect,
-            $quizAnswered,
-            $remainingLives,
-            $rule
-        ) {
+        return DB::transaction(function () use ($player, $validated, $mission, $score, $collectedCoins, $foodCaught, $quizCorrect, $quizAnswered, $remainingLives, $rule) {
 
             $player = FoodDropPlayer::where(
                 'id',

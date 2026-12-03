@@ -17,7 +17,6 @@ use App\Http\Controllers\KelolaAktivitasController;
 use App\Http\Controllers\KelolaHubunganEkosistemController;
 use App\Http\Controllers\KelolaPetualanganBangauController;
 use App\Http\Controllers\FoodDropController;
-use App\Http\Controllers\ProdukWirausahaController;
 
 use App\Models\Materi;
 use App\Models\Siswa;
@@ -210,12 +209,6 @@ Route::get('/aktivitas/petualangan-bangau-3d', [
 ])->name('aktivitas.bangau.3d');
 
 
-// AKTIVITAS 4 - WIRAUSAHA LAHAN BASAH
-
-Route::get('/aktivitas/wirausaha-lahan-basah', [
-    AktivitasController::class,
-    'wirausahaLahanBasah'
-])->name('aktivitas.empat');
 
 
 // Aktivitas Mencocokkan
@@ -957,58 +950,6 @@ Route::middleware('auth')
     });
 
 
-/* =====================================================
-   17. CRUD AKTIVITAS 4 - GURU
-   WIRAUSAHA LAHAN BASAH
-===================================================== */
-
-Route::middleware('auth')
-    ->prefix('guru/aktivitas/wirausaha')
-    ->name('guru.aktivitas.empat.')
-    ->group(function () {
-
-        // READ - Menampilkan Daftar Produk
-
-        Route::get(
-            '/',
-            [ProdukWirausahaController::class, 'index']
-        )->name('index');
-
-
-        // CREATE - Menambahkan Produk
-
-        Route::post(
-            '/',
-            [ProdukWirausahaController::class, 'store']
-        )->name('store');
-
-
-        // UPDATE - Mengedit Produk
-
-        Route::put(
-            '/{id}',
-            [ProdukWirausahaController::class, 'update']
-        )->name('update');
-
-
-        // DELETE - Menghapus Produk
-
-        Route::delete(
-            '/{id}',
-            [ProdukWirausahaController::class, 'destroy']
-        )->name('destroy');
-
-    });
-
-
-/* =====================================================
-   18. UJI COBA AKTIVITAS 4
-===================================================== */
-
-Route::redirect(
-    '/uji-aktivitas-empat',
-    '/aktivitas/wirausaha-lahan-basah'
-)->name('uji.aktivitas.empat');
 
 
 /* =====================================================

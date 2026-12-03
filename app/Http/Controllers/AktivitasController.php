@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\ObjekAktivitas;
 use App\Models\HubunganEkosistem;
 use App\Models\MisiPetualangan;
-use App\Models\ProdukWirausaha;
 
 class AktivitasController extends Controller
 {
@@ -114,22 +113,4 @@ class AktivitasController extends Controller
         );
     }
 
-
-    /* ==========================================
-       AKTIVITAS 4
-       WIRAUSAHA LAHAN BASAH
-    ========================================== */
-
-    public function wirausahaLahanBasah()
-    {
-        $daftarProduk = ProdukWirausaha::query()
-            ->where('aktif', true)
-            ->whereNotNull('sekolah_id')
-            ->latest()
-            ->get();
-
-        return view('aktivitas-empat', [
-            'daftarProduk' => $daftarProduk,
-        ]);
-    }
 }
