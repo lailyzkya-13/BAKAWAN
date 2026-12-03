@@ -99,7 +99,7 @@ body {
 }
 
 .back-arrow {
-    font-size: 19px;
+    display: none !important;
 }
 
 

@@ -218,8 +218,9 @@
 
         .aktivitas-button {
             display: flex;
-            justify-content: space-between;
+            justify-content: center !important;
             align-items: center;
+            text-align: center;
 
             width: 100%;
             margin-top: auto;
@@ -484,7 +485,6 @@
 
                     <a href="{{ route('aktivitas.satu') }}" class="aktivitas-button">
                         <span>Mulai Aktivitas</span>
-                        <span class="button-arrow">→</span>
                     </a>
 
                 </article>
@@ -540,7 +540,6 @@
 
                     <a href="{{ route('aktivitas.dua') }}" class="aktivitas-button">
                         <span>Mulai Aktivitas</span>
-                        <span class="button-arrow">→</span>
                     </a>
 
                 </article>
@@ -571,13 +570,13 @@
 
 
                     <h2>
-                        Petualangan Si Bangau
+                        Misi Satwa Banua
                     </h2>
 
 
                     <p class="card-description">
-                        Ikuti petualangan Si Bangau sambil
-                        mengenali ekosistem lahan basah Banua.
+                        Tangkap makanan yang tepat, hindari sampah, 
+                        dan kenali berbagai satwa dalam ekosistem lahan basah Banua.
                     </p>
 
 
@@ -596,7 +595,6 @@
 
                     <a href="{{ route('aktivitas.bangau') }}" class="aktivitas-button">
                         <span>Mulai Bermain</span>
-                        <span class="button-arrow">→</span>
                     </a>
 
                 </article>
@@ -646,8 +644,6 @@
                     <a href="{{ route('aktivitas.empat') }}" class="aktivitas-button">
 
                         <span>Mulai Aktivitas</span>
-
-                        <span class="button-arrow">→</span>
 
                     </a>
 

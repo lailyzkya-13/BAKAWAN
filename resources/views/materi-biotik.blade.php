@@ -428,7 +428,7 @@
                                 <button type="button" class="btn-sebelumnya"
                                     data-target="subbab-{{ $daftarSubbab[$index - 1]->id }}">
 
-                                    ← Sebelumnya
+                                    Sebelumnya
 
                                 </button>
 
@@ -444,7 +444,7 @@
                                 <button type="button" class="btn-selanjutnya"
                                     data-target="subbab-{{ $daftarSubbab[$index + 1]->id }}">
 
-                                    Selanjutnya →
+                                    Selanjutnya
 
                                 </button>
 
@@ -452,7 +452,7 @@
 
                                 <button type="button" class="btn-selanjutnya" data-target="ringkasan">
 
-                                    Ringkasan →
+                                    Ringkasan
 
                                 </button>
 
@@ -539,7 +539,7 @@
                             <button type="button" class="btn-sebelumnya"
                                 data-target="subbab-{{ $daftarSubbab->last()->id }}">
 
-                                ← Sebelumnya
+                                Sebelumnya
 
                             </button>
 
@@ -551,7 +551,7 @@
 
                         <button type="button" class="btn-selanjutnya" data-target="latihan">
 
-                            Latihan →
+                            Latihan
 
                         </button>
 
@@ -597,7 +597,7 @@
                             </p>
 
                             <a href="{{ route('aktivitas.dua') }}" class="btn-mulai-latihan">
-                                Mulai Aktivitas →
+                                Mulai Aktivitas
                             </a>
 
                         @elseif (trim($materi->judul) === 'Komponen Biotik dan Abiotik')
@@ -611,7 +611,7 @@
                             </p>
 
                             <a href="{{ route('aktivitas.satu') }}" class="btn-mulai-latihan">
-                                Mulai Aktivitas →
+                                Mulai Aktivitas
                             </a>
 
                         @else
@@ -631,7 +631,7 @@
 
                         <button type="button" class="btn-sebelumnya" data-target="ringkasan">
 
-                            ← Sebelumnya
+                            Sebelumnya
 
                         </button>
 

@@ -64,7 +64,7 @@
 
             <!-- KEMBALI -->
             <a href="{{ route('aktivitas') }}" class="btn-kembali-atas">
-                ← Kembali
+                Kembali
             </a>
 
             <!-- JUDUL -->
@@ -373,7 +373,7 @@
                     </button>
 
                     <a href="{{ route('aktivitas') }}" class="btn-aktivitas-lain">
-                        Aktivitas Lain →
+                        Aktivitas Lain
                     </a>
 
                 </div>

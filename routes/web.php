@@ -15,6 +15,7 @@ use App\Http\Controllers\AuthGuruController;
 use App\Http\Controllers\KelolaAktivitasController;
 use App\Http\Controllers\KelolaHubunganEkosistemController;
 use App\Http\Controllers\KelolaPetualanganBangauController;
+use App\Http\Controllers\FoodDropController;
 
 use App\Models\Materi;
 use App\Models\Siswa;
@@ -38,13 +39,16 @@ Route::get('/', function () {
 // Beranda Siswa
 Route::get('/beranda', function () {
 
-    // Mengambil materi berdasarkan judul, bukan ID
     $materiBiotik = Materi::where(
         'judul',
         'Komponen Biotik dan Abiotik'
     )->first();
+    $materiEkosistem = \App\Models\Materi::find(2);
 
-    return view('beranda', compact('materiBiotik'));
+    return view('beranda', compact(
+        'materiBiotik',
+        'materiEkosistem'
+    ));
 
 })->name('beranda');
 
@@ -67,18 +71,40 @@ Route::get('/aktivitas/klasifikasi-biotik-abiotik', [
 ])->name('aktivitas.satu');
 
 
-// Aktivitas 3 - Petualangan Bangau
-Route::get(
-    '/aktivitas/petualangan-bangau',
-    [AktivitasController::class, 'petualanganBangau']
-)->name('aktivitas.bangau');
-
-
 // Aktivitas 2
 Route::get('/aktivitas/hubungan-dalam-ekosistem', [
     AktivitasController::class,
     'aktivitasDua'
 ])->name('aktivitas.dua');
+
+
+/* ==========================================
+   AKTIVITAS 3 - GAME FOOD DROP TERBARU
+========================================== */
+
+Route::get('/aktivitas/misi-satwa-banua', [
+    FoodDropController::class,
+    'index'
+])->name('aktivitas.bangau');
+
+// Mengalihkan URL lama ke URL terbaru
+Route::redirect(
+    '/aktivitas/petualangan-bangau',
+    '/aktivitas/misi-satwa-banua'
+);
+
+// Cadangan Game Petualangan Bangau 2D
+Route::get('/aktivitas/petualangan-bangau-2d', [
+    AktivitasController::class,
+    'petualanganBangau2D'
+])->name('aktivitas.bangau.2d');
+
+
+// Cadangan Game Petualangan Bangau 3D
+Route::get('/aktivitas/petualangan-bangau-3d', [
+    AktivitasController::class,
+    'petualanganBangau'
+])->name('aktivitas.bangau.3d');
 
 
 // Aktivitas Mencocokkan
@@ -96,7 +122,6 @@ Route::get('/aktivitas/mencocokkan', function () {
 // Daftar Materi Siswa
 Route::get('/materi-siswa', function () {
 
-    // Mengurutkan materi berdasarkan judul pembelajaran
     $materi = Materi::orderByRaw("
         CASE
             WHEN judul = 'Komponen Biotik dan Abiotik' THEN 1
@@ -113,18 +138,14 @@ Route::get('/materi-siswa', function () {
 // Detail Materi Siswa
 Route::get('/materi-siswa/{materi}', function (Materi $materi) {
 
-    // Mengambil seluruh subbab dari materi
     $materi->load('subbab');
 
     $semuaSubbab = $materi->subbab;
 
-    // Mengambil ID subbab yang dipilih siswa
     $idSubbab = request()->query('subbab');
 
-    // Menampilkan subbab pertama
     $subbabAktif = $semuaSubbab->first();
 
-    // Jika siswa memilih subbab tertentu
     if ($idSubbab !== null) {
 
         $subbabAktif = $semuaSubbab->first(
@@ -140,7 +161,6 @@ Route::get('/materi-siswa/{materi}', function (Materi $materi) {
         }
     }
 
-    // Mencari posisi subbab aktif
     $posisi = $subbabAktif
         ? $semuaSubbab->search(
             function ($item) use ($subbabAktif) {
@@ -151,12 +171,10 @@ Route::get('/materi-siswa/{materi}', function (Materi $materi) {
         )
         : false;
 
-    // Subbab sebelumnya
     $sebelumnya = $posisi !== false && $posisi > 0
         ? $semuaSubbab->get($posisi - 1)
         : null;
 
-    // Subbab selanjutnya
     $selanjutnya = $posisi !== false
         ? $semuaSubbab->get($posisi + 1)
         : null;
@@ -203,14 +221,12 @@ Route::get('/evaluasi', function () {
 // Memulai Evaluasi
 Route::post('/evaluasi/mulai', function (Request $request) {
 
-    // Memeriksa input siswa
     $data = $request->validate([
         'nama_lengkap' => 'required|string|max:100',
         'kelas' => 'required|string|max:30',
         'kode_token' => 'required|string|max:30',
     ]);
 
-    // Mencari token di database
     $kodeToken = strtoupper(trim($data['kode_token']));
 
     $token = \App\Models\EvaluasiToken::where(
@@ -220,7 +236,6 @@ Route::post('/evaluasi/mulai', function (Request $request) {
         ->where('aktif', true)
         ->first();
 
-    // Jika token salah
     if (!$token) {
 
         return back()
@@ -230,13 +245,11 @@ Route::post('/evaluasi/mulai', function (Request $request) {
             ->withInput();
     }
 
-    // Simpan identitas siswa
     $siswa = Siswa::firstOrCreate([
         'nama_lengkap' => $data['nama_lengkap'],
         'kelas' => $data['kelas'],
     ]);
 
-    // Simpan identitas dan token ke session
     session([
         'evaluasi_siswa_id' => $siswa->id,
         'evaluasi_nama' => $siswa->nama_lengkap,
@@ -255,7 +268,6 @@ Route::post('/evaluasi/mulai', function (Request $request) {
 
 Route::post('/evaluasi/simpan', function (Request $request) {
 
-    // Memeriksa identitas siswa
     $siswaId = session('evaluasi_siswa_id');
 
     if (!$siswaId || !Siswa::whereKey($siswaId)->exists()) {
@@ -265,7 +277,6 @@ Route::post('/evaluasi/simpan', function (Request $request) {
         ], 401);
     }
 
-    // Mengambil ID soal
     $idsSoal = session('evaluasi_daftar_soal_ids', []);
 
     if (empty($idsSoal)) {
@@ -277,7 +288,6 @@ Route::post('/evaluasi/simpan', function (Request $request) {
 
     $jumlahSoal = count($idsSoal);
 
-    // Validasi jawaban
     $data = $request->validate([
 
         'jawaban' => [
@@ -301,7 +311,6 @@ Route::post('/evaluasi/simpan', function (Request $request) {
 
     ]);
 
-    // Memastikan semua soal dijawab sesuai daftar
     $idDikirim = array_map(
         'intval',
         array_column($data['jawaban'], 'id')
@@ -319,7 +328,6 @@ Route::post('/evaluasi/simpan', function (Request $request) {
         ], 422);
     }
 
-    // Mengambil soal dari database
     $daftarSoal = SoalKuis::whereIn('id', $idsSoal)
         ->get()
         ->keyBy('id');
@@ -331,7 +339,6 @@ Route::post('/evaluasi/simpan', function (Request $request) {
         ], 422);
     }
 
-    // Menghitung jawaban benar
     $jumlahBenar = 0;
 
     foreach ($data['jawaban'] as $jawaban) {
@@ -366,12 +373,10 @@ Route::post('/evaluasi/simpan', function (Request $request) {
         }
     }
 
-    // Menghitung nilai
     $nilai = round(
         ($jumlahBenar / $jumlahSoal) * 100
     );
 
-    // Menyimpan hasil ke database
     $hasil = HasilKuis::create([
 
         'siswa_id' => $siswaId,
@@ -381,12 +386,10 @@ Route::post('/evaluasi/simpan', function (Request $request) {
 
     ]);
 
-    // Menyimpan ID hasil ke session
     session([
         'evaluasi_hasil_id' => $hasil->id
     ]);
 
-    // Mengirim hasil ke JavaScript
     return response()->json([
 
         'nilai' => $hasil->nilai,
@@ -420,11 +423,9 @@ Route::get('/evaluasi/petunjuk', function () {
 // Soal Evaluasi
 Route::get('/evaluasi/soal', function () {
 
-    // Mengambil semua soal dari database
     $daftarSoal = \App\Models\SoalKuis::orderBy('id', 'asc')
         ->get();
 
-    // Memeriksa apakah soal tersedia
     if ($daftarSoal->isEmpty()) {
 
         return redirect()
@@ -432,7 +433,6 @@ Route::get('/evaluasi/soal', function () {
             ->with('error', 'Belum ada soal evaluasi.');
     }
 
-    // Menyimpan daftar ID soal
     session([
         'evaluasi_daftar_soal_ids' => $daftarSoal->pluck('id')->all()
     ]);
@@ -690,7 +690,6 @@ Route::post('/guru/token/buat', function () {
         );
     }
 
-    // Membuat kode token otomatis
     do {
 
         $kode = 'BK-' . strtoupper(
@@ -701,7 +700,6 @@ Route::post('/guru/token/buat', function () {
         \App\Models\EvaluasiToken::where('kode', $kode)->exists()
     );
 
-    // Menyimpan token ke database
     \App\Models\EvaluasiToken::create([
         'sekolah_id' => $sekolahId,
         'user_id' => $guru->id,
@@ -740,6 +738,7 @@ Route::middleware('auth')->group(function () {
         [KelolaObjekAktivitasController::class, 'destroy']
     )->name('guru.aktivitas.destroy');
 
+
     // Halaman daftar aktivitas guru
     Route::get('/guru/aktivitas', function () {
 
@@ -762,17 +761,20 @@ Route::middleware('auth')->group(function () {
         [KelolaAktivitasController::class, 'index']
     )->name('guru.kelola-aktivitas.index');
 
+
     // Menambah aktivitas
     Route::post(
         '/guru/kelola-aktivitas',
         [KelolaAktivitasController::class, 'store']
     )->name('guru.kelola-aktivitas.store');
 
+
     // Mengedit aktivitas
     Route::put(
         '/guru/kelola-aktivitas/{id}',
         [KelolaAktivitasController::class, 'update']
     )->name('guru.kelola-aktivitas.update');
+
 
     // Menghapus aktivitas
     Route::delete(
@@ -796,17 +798,20 @@ Route::middleware('auth')->group(function () {
         [KelolaHubunganEkosistemController::class, 'index']
     )->name('guru.aktivitas.dua.index');
 
+
     // CREATE
     Route::post(
         '/guru/aktivitas/hubungan',
         [KelolaHubunganEkosistemController::class, 'store']
     )->name('guru.aktivitas.dua.store');
 
+
     // UPDATE
     Route::put(
         '/guru/aktivitas/hubungan/{hubunganEkosistem}',
         [KelolaHubunganEkosistemController::class, 'update']
     )->name('guru.aktivitas.dua.update');
+
 
     // DELETE
     Route::delete(
@@ -819,6 +824,7 @@ Route::middleware('auth')->group(function () {
 
 /* ==========================================
    CRUD AKTIVITAS 3 - PETUALANGAN SI BANGAU
+   ROUTE PENGELOLAAN GAME LAMA
 ========================================== */
 
 Route::middleware('auth')
@@ -832,11 +838,13 @@ Route::middleware('auth')
             [KelolaPetualanganBangauController::class, 'index']
         )->name('index');
 
+
         // CREATE MISI
         Route::post(
             '/misi',
             [KelolaPetualanganBangauController::class, 'storeMisi']
         )->name('misi.store');
+
 
         // UPDATE MISI
         Route::put(
@@ -844,11 +852,13 @@ Route::middleware('auth')
             [KelolaPetualanganBangauController::class, 'updateMisi']
         )->name('misi.update');
 
+
         // DELETE MISI
         Route::delete(
             '/misi/{misi}',
             [KelolaPetualanganBangauController::class, 'destroyMisi']
         )->name('misi.destroy');
+
 
         // CREATE ITEM
         Route::post(
@@ -856,11 +866,13 @@ Route::middleware('auth')
             [KelolaPetualanganBangauController::class, 'storeItem']
         )->name('item.store');
 
+
         // UPDATE ITEM
         Route::put(
             '/item/{item}',
             [KelolaPetualanganBangauController::class, 'updateItem']
         )->name('item.update');
+
 
         // DELETE ITEM
         Route::delete(
@@ -883,9 +895,136 @@ Route::get('/aktivitas/wirausaha-lahan-basah', function () {
 
 
 // UJI COBA AKTIVITAS 4 VERSI BACKUP
-
 Route::get('/uji-aktivitas-empat', function () {
 
     return view('aktivitas-empat-backup');
 
 })->name('uji.aktivitas.empat');
+
+
+/* ==========================================
+   PREVIEW GAME PETUALANGAN BANGAU 3D
+========================================== */
+
+Route::get('/game-3d-preview', [
+    AktivitasController::class,
+    'petualanganBangau'
+])->name('game.3d.preview');
+
+/*
+|--------------------------------------------------------------------------
+| MISI SATWA BANUA - AKUN DAN TOP UP KOIN
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('misi-satwa-banua/api')
+    ->name('food-drop.')
+    ->group(function () {
+
+        Route::post('/register', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'register'
+        ])->middleware('throttle:5,1');
+
+        Route::post('/login', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'login'
+        ])->middleware('throttle:5,1');
+
+        Route::get('/me', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'me'
+        ]);
+
+        Route::post('/logout', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'logout'
+        ]);
+
+        Route::get('/characters', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'characters'
+        ]);
+
+        Route::post('/characters/buy', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'buyCharacter'
+        ])->middleware('throttle:20,1');
+
+        Route::post('/characters/select', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'selectCharacter'
+        ]);
+
+        Route::post('/tutorial', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'tutorial'
+        ]);
+
+        Route::get('/packages', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'packages'
+        ]);
+
+        Route::post('/checkout', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'checkout'
+        ])->middleware('throttle:5,1');
+
+        Route::get('/payment/history', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'history'
+        ]);
+
+        Route::post('/payment/{orderId}/status', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'status'
+        ])->middleware('throttle:30,1');
+
+        Route::get('/payment/{orderId}/receipt', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'receipt'
+        ])->name('payment.receipt');
+
+        Route::get('/payment/{orderId}/support', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'support'
+        ])->name('payment.support');
+
+        Route::post(
+            '/mission/save',
+            [\App\Http\Controllers\FoodDropPlayerController::class, 'saveMission']
+        )->middleware('throttle:20,1');
+
+    });
+/* ==========================================
+   HASIL GAME MISI SATWA BANUA - GURU
+========================================== */
+
+Route::middleware('auth')
+    ->prefix('guru/hasil-game')
+    ->name('guru.hasil-game.')
+    ->group(function () {
+
+        // Dashboard hasil permainan
+    
+        Route::get('/', [
+            \App\Http\Controllers\GuruFoodDropController::class,
+            'index'
+        ])->name('index');
+
+        // Ekspor data dan kode pemain
+    
+        Route::get('/export', [
+            \App\Http\Controllers\GuruFoodDropController::class,
+            'export'
+        ])->name('export');
+
+        // Detail hasil permainan siswa
+    
+        Route::get('/{id}', [
+            \App\Http\Controllers\GuruFoodDropController::class,
+            'show'
+        ])->whereNumber('id')->name('show');
+
+    });

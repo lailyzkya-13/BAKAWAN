@@ -1,0 +1,530 @@
+/* ==========================================
+   DASHBOARD HASIL GAME MISI SATWA BANUA
+========================================== */
+
+.hg-page {
+    width: 100%;
+    min-width: 0;
+    color: #1b4332;
+    font-family: inherit;
+}
+
+.hg-page * {
+    box-sizing: border-box;
+}
+
+.hg-page [hidden] {
+    display: none !important;
+}
+
+/* HEADER */
+
+.hg-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 220px;
+    padding: 30px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+    overflow: hidden;
+    color: white;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 55, 40, .90),
+            rgba(15, 55, 40, .35)
+        ),
+        url('../images/background-beranda.png')
+        center / cover no-repeat;
+}
+
+.hg-banner h1 {
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    margin: 12px 0 8px;
+}
+
+.hg-banner p {
+    color: white;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.hg-banner-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, .18);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* KARTU RINGKASAN */
+
+.hg-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.hg-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+}
+
+.hg-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d8f3dc;
+    color: #2d6a4f;
+    border-radius: 12px;
+}
+
+.hg-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.hg-stat p {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.hg-stat h2 {
+    color: #1b4332;
+    font-size: 25px;
+    margin: 4px 0;
+}
+
+.hg-stat small {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+/* KARTU KONTEN */
+
+.hg-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+    min-width: 0;
+}
+
+.hg-heading {
+    margin-bottom: 22px;
+}
+
+.hg-heading h2 {
+    font-size: 20px;
+    color: #1b4332;
+    margin: 0 0 6px;
+}
+
+.hg-heading p {
+    color: #6b7280;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* PROGRES MISI */
+
+.hg-progress-item {
+    margin-bottom: 20px;
+}
+
+.hg-progress-item:last-child {
+    margin-bottom: 0;
+}
+
+.hg-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13px;
+}
+
+.hg-progress-info span {
+    color: #2d6a4f;
+    font-weight: 600;
+}
+
+.hg-progress {
+    width: 100%;
+    height: 10px;
+    border-radius: 20px;
+    background: #edf1ee;
+    overflow: hidden;
+}
+
+.hg-progress > div {
+    height: 100%;
+    background: #40916c;
+    border-radius: 20px;
+    transition: width .3s ease;
+}
+
+/* TOOLBAR */
+
+.hg-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.hg-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.hg-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.hg-primary {
+    background: #2d6a4f;
+    color: white !important;
+}
+
+.hg-primary:hover {
+    background: #1b4332;
+}
+
+.hg-secondary {
+    background: #f0f7f2;
+    color: #2d6a4f !important;
+    border-color: #d8e8dc;
+}
+
+.hg-secondary:hover {
+    background: #d8f3dc;
+}
+
+.hg-small {
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+.hg-back {
+    margin-bottom: 18px;
+}
+
+/* FILTER */
+
+.hg-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.hg-filter input,
+.hg-filter select {
+    min-height: 43px;
+    border: 1px solid #dce5df;
+    border-radius: 8px;
+    padding: 10px 13px;
+    background: white;
+    color: #374151;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.hg-filter input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.hg-filter select {
+    min-width: 140px;
+}
+
+.hg-filter input:focus,
+.hg-filter select:focus {
+    border-color: #40916c;
+}
+
+/* TABEL */
+
+.hg-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.hg-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.hg-table thead {
+    background: #edf7ef;
+}
+
+.hg-table th {
+    text-align: left;
+    color: #2d6a4f;
+    padding: 14px 12px;
+    font-weight: 600;
+}
+
+.hg-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #edf0ee;
+    color: #374151;
+}
+
+.hg-table tbody tr:hover {
+    background: #fafcfb;
+}
+
+.hg-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: #6b7280 !important;
+}
+
+/* KODE PEMAIN */
+
+.hg-code {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #f2f6f3;
+    border-radius: 7px;
+    padding: 6px 8px;
+    color: #2d6a4f;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.hg-copy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: #2d6a4f;
+    cursor: pointer;
+}
+
+.hg-copy svg {
+    width: 15px;
+    height: 15px;
+}
+
+.hg-coin {
+    color: #a07815 !important;
+    font-weight: 700;
+}
+
+/* STATUS */
+
+.hg-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fff3d6;
+    color: #926b16;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.hg-complete {
+    background: #d8f3dc;
+    color: #2d6a4f;
+}
+
+/* DETAIL PEMAIN */
+
+.hg-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.hg-info-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f5f8f5;
+    overflow-wrap: anywhere;
+}
+
+.hg-info-grid small {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.hg-info-grid strong {
+    font-size: 14px;
+    color: #1b4332;
+}
+
+/* KOLEKSI KARAKTER */
+
+.hg-characters {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.hg-character {
+    padding: 16px;
+    text-align: center;
+    background: #f5f9f5;
+    border: 1px solid #e3eee4;
+    border-radius: 12px;
+}
+
+.hg-character img {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+}
+
+.hg-character h3 {
+    font-size: 15px;
+    margin: 10px 0;
+    color: #1b4332;
+}
+
+/* MEDALI */
+
+.hg-medal {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.hg-medal img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* PAGINATION */
+
+.hg-pagination {
+    margin-top: 20px;
+}
+
+/* NOTIFIKASI */
+
+.hg-toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 14px 22px;
+    background: #2d6a4f;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+    z-index: 9999;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    .hg-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hg-characters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .hg-banner {
+        padding: 22px;
+        min-height: 180px;
+    }
+
+    .hg-banner h1 {
+        font-size: 25px;
+    }
+
+    .hg-card {
+        padding: 17px;
+    }
+
+    .hg-info-grid,
+    .hg-characters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hg-filter input {
+        flex-basis: 100%;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hg-progress-info {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hg-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .hg-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hg-filter select {
+        width: 100%;
+    }
+
+    .hg-toast {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+    }
+
+}

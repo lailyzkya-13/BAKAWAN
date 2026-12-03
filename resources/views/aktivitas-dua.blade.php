@@ -34,7 +34,7 @@
 
             <!-- KEMBALI -->
             <a href="{{ route('aktivitas') }}" class="btn-kembali">
-                ← Kembali
+                Kembali
             </a>
 
 

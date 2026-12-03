@@ -4,70 +4,112 @@ namespace App\Http\Controllers;
 
 use App\Models\ObjekAktivitas;
 use App\Models\HubunganEkosistem;
+use App\Models\MisiPetualangan;
 
 class AktivitasController extends Controller
 {
-    // Menampilkan 3 aktivitas utama siswa
+    /* ==========================================
+       HALAMAN DAFTAR AKTIVITAS
+    ========================================== */
+
     public function index()
     {
         return view('aktivitas');
     }
 
-    // AKTIVITAS 1
-    // Klasifikasi Biotik dan Abiotik
+
+    /* ==========================================
+       AKTIVITAS 1
+       KLASIFIKASI BIOTIK DAN ABIOTIK
+    ========================================== */
+
     public function aktivitasSatu()
     {
-        // Mengambil objek aktif dari database
         $objekAktivitas = ObjekAktivitas::where('aktif', true)
             ->get()
             ->shuffle();
 
-        // Mengirim objek ke halaman siswa
-        return view('aktivitas-satu', compact('objekAktivitas'));
+        return view(
+            'aktivitas-satu',
+            compact('objekAktivitas')
+        );
     }
 
-    // AKTIVITAS 2
-    // Hubungan dalam Ekosistem
+
+    /* ==========================================
+       AKTIVITAS 2
+       HUBUNGAN DALAM EKOSISTEM
+    ========================================== */
+
     public function aktivitasDua()
     {
-        // Mengambil pasangan aktif dari database
         $hubunganEkosistem = HubunganEkosistem::where('aktif', true)
             ->get();
 
-        // Mengacak posisi pasangan sebelah kanan
         $pasanganKanan = $hubunganEkosistem
             ->map(function ($item) {
+
                 return [
                     'id' => $item->id,
                     'nama' => $item->objek_kanan,
                     'gambar' => $item->gambar_kanan,
                 ];
+
             })
             ->shuffle()
             ->values();
 
-        // Mengirim data ke halaman siswa
         return view(
             'aktivitas-dua',
             compact('hubunganEkosistem', 'pasanganKanan')
         );
     }
 
-    // AKTIVITAS 3
-    // Petualangan Si Bangau
 
-    // AKTIVITAS 3
-    // Petualangan Si Bangau
+    /* ==========================================
+       AKTIVITAS 3
+       PETUALANGAN BANGAU 3D
+    ========================================== */
+
     public function petualanganBangau()
     {
-        // Mengambil misi yang aktif dari database
-        $daftarMisi = \App\Models\MisiPetualangan::with('items.pertanyaan')
+        $daftarMisi = MisiPetualangan::with([
+
+            'items' => function ($query) {
+
+                $query->where('aktif', true)
+                    ->orderBy('urutan');
+
+            },
+
+            'items.pertanyaan'
+
+        ])
             ->where('aktif', true)
             ->orderBy('urutan')
             ->get();
 
-        // Mengirim data misi ke halaman permainan siswa
-        return view('petualangan-bangau', compact('daftarMisi'));
+        return view(
+            'game-3d-preview',
+            compact('daftarMisi')
+        );
     }
 
+
+    /* ==========================================
+       CADANGAN PETUALANGAN BANGAU 2D
+    ========================================== */
+
+    public function petualanganBangau2D()
+    {
+        $daftarMisi = MisiPetualangan::with('items.pertanyaan')
+            ->where('aktif', true)
+            ->orderBy('urutan')
+            ->get();
+
+        return view(
+            'petualangan-bangau',
+            compact('daftarMisi')
+        );
+    }
 }
