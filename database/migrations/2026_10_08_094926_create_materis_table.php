@@ -8,20 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Jika tabel sudah ada, tidak perlu dibuat ulang.
-        if (!Schema::hasTable('subbab_materis')) {
-
-            Schema::create('subbab_materis', function (Blueprint $table) {
+        if (!Schema::hasTable('materis')) {
+            Schema::create('materis', function (Blueprint $table) {
                 $table->id();
-
-                $table->foreignId('materi_id')
-                    ->constrained('materis')
-                    ->cascadeOnDelete();
-
                 $table->string('judul');
-                $table->longText('isi');
-                $table->integer('urutan');
-
+                $table->longText('isi')->nullable();
                 $table->timestamps();
             });
         }
@@ -29,6 +20,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Sengaja tidak menghapus tabel yang sudah ada sebelumnya.
+        Schema::dropIfExists('materis');
     }
 };

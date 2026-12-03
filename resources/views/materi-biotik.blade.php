@@ -454,6 +454,9 @@
 
                                 <button type="button" class="btn-sebelumnya"
                                     data-target="subbab-{{ $daftarSubbab[$index - 1]->id }}">Sebelumnya
+                                    data-target="subbab-{{ $daftarSubbab[$index - 1]->id }}">
+
+                                    Sebelumnya
 
                                 </button>
 
@@ -563,6 +566,9 @@
 
                             <button type="button" class="btn-sebelumnya"
                                 data-target="subbab-{{ $daftarSubbab->last()->id }}">Sebelumnya
+                                data-target="subbab-{{ $daftarSubbab->last()->id }}">
+
+                                Sebelumnya
 
                             </button>
 
@@ -653,6 +659,9 @@
                     <div class="navigasi-materi">
 
                         <button type="button" class="btn-sebelumnya" data-target="ringkasan"> Sebelumnya
+                        <button type="button" class="btn-sebelumnya" data-target="ringkasan">
+
+                            Sebelumnya
 
                         </button>
 

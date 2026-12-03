@@ -218,8 +218,9 @@
 
         .aktivitas-button {
             display: flex;
-            justify-content: space-between;
+            justify-content: center !important;
             align-items: center;
+            text-align: center;
 
             width: 100%;
             margin-top: auto;
@@ -569,13 +570,13 @@
 
 
                     <h2>
-                        Petualangan Si Bangau
+                        Misi Satwa Banua
                     </h2>
 
 
                     <p class="card-description">
-                        Ikuti petualangan Si Bangau sambil
-                        mengenali ekosistem lahan basah Banua.
+                        Tangkap makanan yang tepat, hindari sampah, 
+                        dan kenali berbagai satwa dalam ekosistem lahan basah Banua.
                     </p>
 
 

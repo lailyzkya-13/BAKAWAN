@@ -1,0 +1,2717 @@
+
+/* ==========================================
+   MISI SATWA BANUA - BAKAWAN
+   GAME FOOD DROP
+========================================== */
+
+:root {
+    --fd-green: #517f67;
+    --fd-green-dark: #315943;
+    --fd-green-light: #eaf3e9;
+
+    --fd-pink: #a64d73;
+    --fd-pink-light: #fbe1e9;
+    --fd-pink-border: #edd0dc;
+
+    --fd-cream: #fff5f1;
+    --fd-white: #ffffff;
+    --fd-text: #654653;
+    --fd-muted: #78877d;
+
+    --fd-gold: #e6b84e;
+    --fd-gold-light: #f6ebce;
+
+    --fd-danger: #c65b68;
+    --fd-danger-light: #fce7e9;
+
+    --fd-shadow: 0 12px 35px rgba(80, 70, 65, 0.08);
+    --fd-radius: 24px;
+
+    --fd-background: url('../assets/food-drop/bg/background-siang.png');
+}
+
+
+/* ==========================================
+   01. RESET DAN HALAMAN UTAMA
+========================================== */
+
+.fd-body {
+    margin: 0;
+    min-height: 100vh;
+    background: #fff4f2;
+    color: var(--fd-text);
+    font-family: 'Poppins', sans-serif;
+}
+
+.fd-app,
+.fd-app * {
+    box-sizing: border-box;
+}
+
+.fd-app {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px 30px 45px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.fd-app [hidden] {
+    display: none !important;
+}
+
+.fd-app button,
+.fd-app input,
+.fd-app select {
+    font-family: inherit;
+}
+
+.fd-app button,
+.fd-app a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.fd-app img {
+    max-width: 100%;
+}
+
+.fd-app h1,
+.fd-app h2,
+.fd-app h3,
+.fd-app p {
+    margin-top: 0;
+}
+
+.fd-app button:focus-visible,
+.fd-app a:focus-visible,
+.fd-app input:focus-visible {
+    outline: 3px solid #d5a3b8;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   02. BACKGROUND SIANG DAN SORE
+========================================== */
+
+.fd-app[data-time="siang"],
+.fd-app[data-period="siang"],
+.fd-app.fd-day {
+    --fd-background: url('../assets/food-drop/bg/background-siang.png');
+}
+
+.fd-app[data-time="sore"],
+.fd-app[data-time="malam"],
+.fd-app[data-period="sore"],
+.fd-app[data-period="malam"],
+.fd-app.fd-evening {
+    --fd-background: url('../assets/food-drop/bg/background-sore.png');
+}
+
+
+/* ==========================================
+   03. TOPBAR
+========================================== */
+
+.fd-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.fd-topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.fd-time-label {
+    color: var(--fd-green-dark);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.fd-wallet {
+    min-width: 105px;
+    min-height: 52px;
+    padding: 10px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: var(--fd-white);
+    border: 2px solid var(--fd-pink-border);
+    border-radius: 50px;
+}
+
+.fd-wallet img {
+    width: 29px;
+    height: 29px;
+    object-fit: contain;
+}
+
+.fd-wallet strong {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--fd-text);
+}
+
+#exitActivity {
+    min-width: 135px;
+    justify-content: center;
+    text-align: center;
+}
+
+#exitActivity::before,
+#exitActivity::after {
+    display: none;
+    content: none;
+}
+
+
+/* ==========================================
+   04. TOMBOL
+========================================== */
+
+.fd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+    min-height: 48px;
+    padding: 13px 23px;
+
+    border: 2px solid transparent;
+    border-radius: 15px;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.fd-btn:hover {
+    transform: translateY(-2px);
+}
+
+.fd-btn:active {
+    transform: scale(0.98);
+}
+
+.fd-primary {
+    background: var(--fd-green);
+    color: var(--fd-white);
+}
+
+.fd-primary:hover {
+    background: var(--fd-green-dark);
+    color: var(--fd-white);
+}
+
+.fd-secondary {
+    background: var(--fd-pink-light);
+    color: var(--fd-pink);
+}
+
+.fd-secondary:hover {
+    background: #f3d1df;
+    color: var(--fd-pink);
+}
+
+.fd-btn:disabled,
+.fd-btn.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.fd-icon-btn {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--fd-white);
+    border: 1px solid var(--fd-pink-border);
+    border-radius: 15px;
+
+    color: var(--fd-pink);
+    font-size: 23px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.fd-icon-btn:hover {
+    background: var(--fd-pink-light);
+}
+
+.fd-icon-btn img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+}
+
+
+/* ==========================================
+   05. SCREEN DAN CARD
+========================================== */
+
+.fd-screen {
+    width: 100%;
+    animation: fdFadeIn 0.25s ease;
+}
+
+@keyframes fdFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fd-card {
+    width: 100%;
+    padding: 32px;
+
+    background: var(--fd-white);
+    border: 1px solid var(--fd-pink-border);
+    border-radius: var(--fd-radius);
+
+    box-shadow: var(--fd-shadow);
+}
+
+.fd-small-card {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.fd-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.fd-heading h2,
+.fd-card h2 {
+    margin-bottom: 10px;
+    color: var(--fd-green-dark);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+}
+
+.fd-heading p {
+    margin-bottom: 0;
+    color: var(--fd-text);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.fd-label {
+    display: inline-block;
+    padding: 9px 20px;
+    margin-bottom: 16px;
+
+    background: var(--fd-pink-light);
+    border-radius: 50px;
+
+    color: var(--fd-pink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.fd-muted {
+    color: var(--fd-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.fd-notice {
+    padding: 15px 18px;
+    margin: 18px 0;
+
+    background: var(--fd-green-light);
+    border-radius: 13px;
+
+    color: var(--fd-green-dark);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.fd-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.fd-actions .fd-btn {
+    min-width: 150px;
+}
+
+
+/* ==========================================
+   06. MENU UTAMA GAME
+========================================== */
+
+.fd-home {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    gap: 25px;
+    min-height: 610px;
+    padding: 40px;
+
+    overflow: hidden;
+
+    background-image: var(--fd-background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 30px;
+    box-shadow: var(--fd-shadow);
+}
+
+.fd-home-art {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.fd-home-art img {
+    width: min(85%, 460px);
+    max-height: 490px;
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 15px 12px rgba(40, 65, 45, 0.15)
+    );
+
+    animation: fdCharacterFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes fdCharacterFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.fd-home-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    padding: 32px;
+
+    background: rgba(255, 248, 243, 0.96);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+
+    box-shadow: 0 12px 35px rgba(70, 55, 50, 0.09);
+}
+
+.fd-home-content h1 {
+    margin: 10px 0 20px;
+
+    color: var(--fd-green-dark);
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.fd-home-content h1 span {
+    display: block;
+    color: var(--fd-pink);
+}
+
+.fd-home-content > p {
+    color: var(--fd-text);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.fd-record {
+    margin: 18px 0;
+    padding: 13px 16px;
+
+    background: var(--fd-gold-light);
+    border-radius: 12px;
+
+    font-size: 15px;
+    color: var(--fd-text);
+}
+
+#playerInfo {
+    margin: 12px 0 18px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.fd-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.fd-menu .fd-btn {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+#startButton {
+    grid-column: 1 / -1;
+    min-height: 56px;
+    font-size: 16px;
+}
+
+#changePlayerButton {
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================
+   07. IDENTITAS PEMAIN
+========================================== */
+
+#identity .fd-card {
+    padding: 35px;
+}
+
+#identityForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#identityForm label {
+    margin-bottom: 8px;
+    color: var(--fd-green-dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#identityForm input,
+#identityForm select {
+    width: 100%;
+    min-height: 52px;
+
+    margin-bottom: 20px;
+    padding: 13px 16px;
+
+    background: #fffcfa;
+    border: 1.5px solid var(--fd-pink-border);
+    border-radius: 12px;
+
+    color: var(--fd-text);
+    font-size: 14px;
+}
+
+#identityForm input::placeholder {
+    color: #ac9ca3;
+}
+
+#identityForm input:focus,
+#identityForm select:focus {
+    outline: none;
+    border-color: var(--fd-green);
+    box-shadow: 0 0 0 3px rgba(81, 127, 103, 0.12);
+}
+
+#identityForm .fd-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+
+/* ==========================================
+   08. VIDEO TUTORIAL
+========================================== */
+
+.fd-video {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 26px;
+
+    overflow: hidden;
+    background: #e9f0e8;
+    border: 1px solid #d9e6d8;
+    border-radius: 20px;
+}
+
+.fd-video:empty {
+    display: none;
+}
+
+.fd-video video,
+.fd-video iframe {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+    background: #17231e;
+    border: 0;
+}
+
+.fd-video-placeholder {
+    min-height: 230px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    text-align: center;
+    color: var(--fd-green-dark);
+
+    background-image:
+        linear-gradient(
+            rgba(245, 251, 244, 0.85),
+            rgba(245, 251, 244, 0.85)
+        ),
+        var(--fd-background);
+
+    background-size: cover;
+    background-position: center;
+}
+
+.fd-video-placeholder i {
+    font-size: 45px;
+}
+
+.fd-video-placeholder p {
+    margin: 0;
+    max-width: 500px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   09. PETUNJUK PERMAINAN
+========================================== */
+
+.fd-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.fd-guide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 22px 18px;
+
+    background: #fff8f4;
+    border: 1px solid var(--fd-pink-border);
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.fd-guide img {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 15px;
+    object-fit: contain;
+}
+
+.fd-guide > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+    margin-bottom: 15px;
+
+    background: var(--fd-green-light);
+    border-radius: 18px;
+
+    color: var(--fd-green);
+    font-size: 32px;
+}
+
+.fd-guide h3 {
+    margin-bottom: 9px;
+    color: var(--fd-green-dark);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fd-guide p {
+    margin-bottom: 0;
+    color: var(--fd-text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   10. PILIH DAN TOKO KARAKTER
+========================================== */
+
+.fd-character-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+}
+
+.fd-character-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    padding: 20px 16px;
+
+    background: #fdf6f1;
+    border: 2px solid var(--fd-pink-border);
+    border-radius: 22px;
+
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.fd-character-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--fd-shadow);
+}
+
+.fd-character-card.selected,
+.fd-character-card.active,
+.fd-character-card.is-selected {
+    background: var(--fd-green-light);
+    border-color: var(--fd-green);
+}
+
+.fd-character-card.locked,
+.fd-character-card.is-locked {
+    background: #fdf6f1;
+}
+
+.fd-character-image,
+.fd-character-card > img:not(.fd-lock) {
+    display: block;
+
+    width: 100%;
+    height: 175px;
+    margin: 8px auto 16px;
+
+    object-fit: contain;
+}
+
+.fd-character-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fd-character-card h3 {
+    margin-bottom: 8px;
+    color: var(--fd-text);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.fd-character-card p {
+    margin-bottom: 10px;
+    color: var(--fd-green-dark);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.fd-lock,
+.fd-lock-icon {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    width: 25px;
+    height: 30px;
+    object-fit: contain;
+
+    color: #97869b;
+    font-size: 23px;
+}
+
+.fd-character-card .fd-btn {
+    width: 100%;
+    min-height: 43px;
+    margin-top: 9px;
+    padding: 10px 8px;
+
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.fd-character-card .fd-character-actions {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    margin-top: auto;
+    gap: 0;
+}
+
+.fd-character-card .fd-detail-btn,
+.fd-character-card [data-detail] {
+    background: var(--fd-white);
+    border: 1.5px solid var(--fd-pink-border);
+    color: var(--fd-pink);
+}
+
+.fd-character-card .fd-detail-btn:hover,
+.fd-character-card [data-detail]:hover {
+    background: var(--fd-pink-light);
+}
+
+.fd-price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin: 10px 0;
+
+    color: var(--fd-text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fd-price img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+
+/* ==========================================
+   11. DETAIL KARAKTER
+========================================== */
+
+.fd-detail {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 35px;
+}
+
+.fd-detail-art {
+    position: sticky;
+    top: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 410px;
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            150deg,
+            #e8f2e5,
+            #f8f1df
+        );
+
+    border: 2px solid #d6e6d3;
+    border-radius: 25px;
+}
+
+.fd-detail-art img {
+    width: 100%;
+    max-width: 350px;
+    max-height: 380px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 12px 10px rgba(70, 100, 70, 0.12)
+    );
+}
+
+#detailName {
+    margin: 0 0 15px;
+    color: var(--fd-green-dark);
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 800;
+}
+
+#detailDescription {
+    color: var(--fd-text);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+#detailStatus {
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+#detailPrice {
+    justify-content: flex-start;
+    width: fit-content;
+
+    padding: 10px 18px;
+    margin: 14px 0 20px;
+
+    background: var(--fd-gold-light);
+    border-radius: 12px;
+}
+
+#detailHabitat {
+    color: var(--fd-text);
+    line-height: 1.8;
+}
+
+.fd-good {
+    margin: 24px 0 13px;
+    color: var(--fd-green-dark);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fd-danger {
+    margin: 24px 0 13px;
+    color: var(--fd-danger);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fd-object-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.fd-object,
+.fd-object-card,
+.fd-object-item,
+.fd-object-grid > div,
+.fd-object-grid > article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 105px;
+    padding: 12px 8px;
+
+    background: var(--fd-green-light);
+    border: 1px solid #d6e6d3;
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.fd-object-grid img {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 8px;
+    object-fit: contain;
+}
+
+.fd-object-grid span,
+.fd-object-grid p,
+.fd-object-grid small {
+    margin: 0;
+    color: var(--fd-green-dark);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+#detailDanger > div,
+#detailDanger > article {
+    background: var(--fd-danger-light);
+    border-color: #efc8ce;
+}
+
+#detailDanger span,
+#detailDanger p,
+#detailDanger small {
+    color: var(--fd-danger);
+}
+
+.fd-detail .fd-actions {
+    justify-content: flex-start;
+}
+
+#detailPlay {
+    min-width: 180px;
+}
+
+
+/* ==========================================
+   12. PENGARAHAN MISI
+========================================== */
+
+.fd-target-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    margin: 24px 0;
+}
+
+.fd-target-grid .fd-guide {
+    background: var(--fd-green-light);
+    border-color: #d8e7d6;
+}
+
+.fd-number {
+    display: block;
+    color: var(--fd-green-dark);
+    font-size: 34px;
+    font-weight: 800;
+}
+
+#missionDescription {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+#missionFood {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 150px));
+    justify-content: center;
+}
+
+
+/* ==========================================
+   13. GAMEPLAY SHELL
+========================================== */
+
+.fd-game-shell {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 18px;
+
+    background: var(--fd-white);
+    border: 1px solid var(--fd-pink-border);
+    border-radius: 25px;
+
+    box-shadow: var(--fd-shadow);
+}
+
+.fd-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 4px 4px 16px;
+}
+
+.fd-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 100px;
+    min-height: 57px;
+    padding: 8px 15px;
+
+    background: var(--fd-green-light);
+    border-radius: 13px;
+}
+
+.fd-stat small {
+    color: var(--fd-green-dark);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.fd-stat strong {
+    color: var(--fd-green-dark);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.fd-lives {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.fd-lives img {
+    width: 31px;
+    height: 31px;
+    object-fit: contain;
+}
+
+.fd-lives img.lost,
+.fd-lives img.inactive,
+.fd-lives img.is-lost {
+    opacity: 0.22;
+    filter: grayscale(1);
+}
+
+
+/* ==========================================
+   14. PROGRES MISI
+========================================== */
+
+.fd-progress {
+    margin-bottom: 16px;
+    padding: 12px 15px;
+
+    background: #f7f7f3;
+    border-radius: 13px;
+}
+
+.fd-progress-text {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 7px;
+    margin-bottom: 8px;
+
+    color: var(--fd-green-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fd-progress-track {
+    width: 100%;
+    height: 11px;
+
+    overflow: hidden;
+    background: #dce7d9;
+    border-radius: 20px;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #7cab79,
+        #517f67
+    );
+
+    border-radius: 20px;
+    transition: width 0.25s ease;
+}
+
+
+/* ==========================================
+   15. AREA PERMAINAN
+========================================== */
+
+.fd-game-area {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: clamp(380px, 62vh, 650px);
+
+    overflow: hidden;
+
+    background-image: var(--fd-background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 2px solid #d9e5d5;
+    border-radius: 20px;
+
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+
+    cursor: crosshair;
+}
+
+.fd-game-area::after {
+    position: absolute;
+    z-index: 1;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 80px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(48, 82, 49, 0.15)
+    );
+
+    content: "";
+    pointer-events: none;
+}
+
+#fallingObjects {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fd-game-character {
+    position: absolute;
+    z-index: 5;
+
+    left: 50%;
+    bottom: 12px;
+
+    width: clamp(90px, 12vw, 145px);
+    height: clamp(90px, 12vw, 145px);
+
+    object-fit: contain;
+    transform: translateX(-50%);
+
+    pointer-events: none;
+    will-change: left;
+
+    filter: drop-shadow(
+        0 5px 5px rgba(0, 0, 0, 0.15)
+    );
+}
+
+.fd-game-character.eating {
+    animation: fdEat 0.2s ease;
+}
+
+@keyframes fdEat {
+    0%,
+    100% {
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.08);
+    }
+}
+
+.fd-game-character.hurt {
+    animation: fdHurt 0.45s ease;
+}
+
+@keyframes fdHurt {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    25%,
+    75% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   16. OBJEK YANG JATUH
+========================================== */
+
+.fd-falling-object,
+.fd-falling,
+.falling-object,
+#fallingObjects > img,
+#fallingObjects > div {
+    position: absolute;
+
+    width: clamp(42px, 5vw, 65px);
+    height: clamp(42px, 5vw, 65px);
+
+    object-fit: contain;
+    pointer-events: none;
+
+    will-change: top, transform;
+}
+
+.fd-falling-object img,
+.fd-falling img,
+.falling-object img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fd-falling-object.coin,
+.fd-falling.coin {
+    filter: drop-shadow(
+        0 0 7px rgba(255, 208, 65, 0.65)
+    );
+}
+
+.fd-game-message {
+    position: absolute;
+    z-index: 8;
+
+    top: 20px;
+    left: 50%;
+
+    max-width: 90%;
+    padding: 10px 18px;
+
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 30px;
+
+    color: var(--fd-green-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.fd-game-message:empty {
+    display: none;
+}
+
+.fd-game-message.good,
+.fd-game-message.success {
+    color: var(--fd-green-dark);
+    background: var(--fd-green-light);
+}
+
+.fd-game-message.wrong,
+.fd-game-message.danger {
+    color: var(--fd-danger);
+    background: var(--fd-danger-light);
+}
+
+.fd-floating-score {
+    position: absolute;
+    z-index: 9;
+
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+
+    pointer-events: none;
+    animation: fdScoreFloat 0.7s ease forwards;
+}
+
+@keyframes fdScoreFloat {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+
+/* ==========================================
+   17. KONTROL GAME
+========================================== */
+
+.fd-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.fd-controls p {
+    margin: 0;
+    color: var(--fd-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.fd-control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 55px;
+    flex-shrink: 0;
+
+    background: var(--fd-pink-light);
+    border: 1px solid var(--fd-pink-border);
+    border-radius: 15px;
+
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+.fd-control-btn img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.fd-control-btn:active,
+.fd-control-btn.pressed {
+    background: #ecc3d4;
+    transform: scale(0.95);
+}
+
+
+/* ==========================================
+   18. HASIL PERMAINAN
+========================================== */
+
+.fd-result {
+    padding: 35px;
+    text-align: center;
+}
+
+.fd-result h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 800;
+}
+
+.fd-medal {
+    display: block;
+
+    width: 155px;
+    height: 155px;
+    margin: 20px auto;
+
+    object-fit: contain;
+
+    animation: fdMedalAppear 0.5s ease;
+}
+
+@keyframes fdMedalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.65);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.fd-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-bottom: 24px;
+}
+
+.fd-stars img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.fd-stars img.inactive {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+.fd-result-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fd-result-stats > div,
+.fd-result-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 85px;
+    padding: 15px;
+
+    background: var(--fd-green-light);
+    border-radius: 15px;
+}
+
+.fd-result-stats small,
+.fd-result-stats span {
+    color: var(--fd-green-dark);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.fd-result-stats strong {
+    color: var(--fd-green-dark);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+#resultFact {
+    margin-top: 24px;
+    text-align: left;
+}
+
+
+/* ==========================================
+   19. MODAL UNIVERSAL
+========================================== */
+
+.fd-modal {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(30, 45, 37, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.fd-modal-card {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90dvh;
+
+    padding: 28px;
+    overflow-y: auto;
+
+    background: #fffaf7;
+    border: 2px solid var(--fd-pink-border);
+    border-radius: 25px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+
+    animation: fdModalAppear 0.2s ease;
+}
+
+@keyframes fdModalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.fd-modal-card h2 {
+    margin-bottom: 20px;
+
+    color: var(--fd-green-dark);
+    font-size: 25px;
+    font-weight: 800;
+    text-align: center;
+}
+
+#modalContent {
+    color: var(--fd-text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#modalContent p {
+    margin-bottom: 14px;
+}
+
+#modalActions {
+    margin-top: 22px;
+}
+
+#modalActions .fd-btn {
+    flex: 1;
+    min-width: 110px;
+}
+
+
+/* ==========================================
+   20. PERTANYAAN DAN KUIS
+========================================== */
+
+.fd-question {
+    margin-bottom: 18px;
+    color: var(--fd-green-dark);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.fd-answer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fd-answer,
+.fd-answer-btn,
+.fd-quiz-option {
+    display: block;
+
+    width: 100%;
+    padding: 13px 16px;
+    margin-bottom: 8px;
+
+    background: var(--fd-white);
+    border: 1.5px solid var(--fd-pink-border);
+    border-radius: 12px;
+
+    color: var(--fd-text);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.fd-answer:hover,
+.fd-answer-btn:hover,
+.fd-quiz-option:hover {
+    background: var(--fd-pink-light);
+}
+
+.fd-answer.correct,
+.fd-answer-btn.correct,
+.fd-quiz-option.correct {
+    background: #dcefdc;
+    border-color: #7caa7c;
+    color: var(--fd-green-dark);
+}
+
+.fd-answer.wrong,
+.fd-answer-btn.wrong,
+.fd-quiz-option.wrong {
+    background: var(--fd-danger-light);
+    border-color: var(--fd-danger);
+    color: var(--fd-danger);
+}
+
+.fd-answer:disabled,
+.fd-answer-btn:disabled,
+.fd-quiz-option:disabled {
+    cursor: default;
+}
+
+.fd-feedback {
+    padding: 13px 16px;
+    margin-top: 14px;
+
+    background: var(--fd-green-light);
+    border-radius: 12px;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.fd-feedback.wrong {
+    background: var(--fd-danger-light);
+    color: var(--fd-danger);
+}
+
+
+/* ==========================================
+   21. PENGATURAN MUSIK
+========================================== */
+
+.fd-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eee2e5;
+}
+
+.fd-setting-row:last-child {
+    border-bottom: 0;
+}
+
+.fd-setting-row label {
+    color: var(--fd-green-dark);
+    font-weight: 600;
+}
+
+.fd-setting-row input[type="range"] {
+    width: 130px;
+    accent-color: var(--fd-green);
+}
+
+.fd-setting-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--fd-green);
+}
+
+
+/* ==========================================
+   22. PEMBELIAN KARAKTER
+========================================== */
+
+.fd-purchase-image {
+    display: block;
+
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 15px;
+
+    object-fit: contain;
+}
+
+.fd-purchase-price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    padding: 13px;
+
+    background: var(--fd-gold-light);
+    border-radius: 13px;
+
+    color: var(--fd-text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.fd-purchase-price img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.fd-purchase-warning {
+    padding: 14px;
+    margin-top: 15px;
+
+    background: var(--fd-danger-light);
+    border-radius: 12px;
+
+    color: var(--fd-danger);
+    text-align: center;
+}
+
+
+/* ==========================================
+   23. RESPONSIVE LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .fd-app {
+        padding: 22px;
+    }
+
+    .fd-home {
+        min-height: 540px;
+        padding: 28px;
+        gap: 20px;
+    }
+
+    .fd-home-content {
+        padding: 26px;
+    }
+
+    .fd-home-art img {
+        max-height: 410px;
+    }
+
+    .fd-character-grid {
+        gap: 12px;
+    }
+
+    .fd-character-card {
+        padding: 17px 12px;
+    }
+
+    .fd-character-image,
+    .fd-character-card > img:not(.fd-lock) {
+        height: 145px;
+    }
+
+    .fd-character-card h3 {
+        font-size: 18px;
+    }
+
+    .fd-character-card .fd-btn {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================
+   24. RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+    .fd-app {
+        padding: 20px;
+    }
+
+    .fd-card {
+        padding: 24px;
+    }
+
+    .fd-home {
+        grid-template-columns: 0.85fr 1fr;
+        min-height: 500px;
+        padding: 24px;
+    }
+
+    .fd-home-content h1 {
+        font-size: 43px;
+    }
+
+    .fd-home-content > p {
+        font-size: 14px;
+    }
+
+    .fd-home-art {
+        min-height: 300px;
+    }
+
+    .fd-character-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fd-character-image,
+    .fd-character-card > img:not(.fd-lock) {
+        height: 165px;
+    }
+
+    .fd-guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fd-detail {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 22px;
+    }
+
+    .fd-detail-art {
+        min-height: 320px;
+        padding: 22px;
+    }
+
+    .fd-menu .fd-btn {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   25. RESPONSIVE HP
+========================================== */
+
+@media (max-width: 768px) {
+
+    .fd-app {
+        padding: 15px 13px 30px;
+    }
+
+    .fd-topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .fd-topbar-right {
+        gap: 8px;
+        flex: 1;
+    }
+
+    .fd-time-label {
+        display: none;
+    }
+
+    #exitActivity {
+        min-width: 100px;
+        min-height: 42px;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .fd-wallet {
+        min-width: 75px;
+        min-height: 42px;
+        padding: 7px 12px;
+        gap: 5px;
+    }
+
+    .fd-wallet img {
+        width: 23px;
+        height: 23px;
+    }
+
+    .fd-wallet strong {
+        font-size: 15px;
+    }
+
+    .fd-icon-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .fd-icon-btn img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .fd-home {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 15px;
+        gap: 10px;
+
+        background-position: center;
+        border-radius: 22px;
+    }
+
+    .fd-home-art {
+        min-height: 210px;
+        height: 230px;
+        padding-top: 15px;
+    }
+
+    .fd-home-art img {
+        width: 210px;
+        height: 210px;
+    }
+
+    .fd-home-content {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .fd-home-content h1 {
+        font-size: 39px;
+        margin-bottom: 15px;
+    }
+
+    .fd-home-content > p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .fd-label {
+        padding: 7px 14px;
+        margin-bottom: 12px;
+        font-size: 10px;
+    }
+
+    .fd-menu {
+        gap: 9px;
+    }
+
+    .fd-menu .fd-btn {
+        min-height: 45px;
+        padding: 10px 7px;
+        font-size: 11px;
+    }
+
+    #startButton {
+        min-height: 49px;
+        font-size: 14px;
+    }
+
+    .fd-record {
+        font-size: 13px;
+    }
+
+    .fd-card,
+    #identity .fd-card {
+        padding: 20px 16px;
+        border-radius: 20px;
+    }
+
+    .fd-heading {
+        margin-bottom: 22px;
+    }
+
+    .fd-heading h2,
+    .fd-card h2 {
+        font-size: 25px;
+    }
+
+    .fd-heading p {
+        font-size: 13px;
+    }
+
+    .fd-character-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .fd-character-card {
+        padding: 15px 10px;
+        border-radius: 17px;
+    }
+
+    .fd-character-image,
+    .fd-character-card > img:not(.fd-lock) {
+        height: 120px;
+        margin-bottom: 10px;
+    }
+
+    .fd-character-card h3 {
+        font-size: 17px;
+    }
+
+    .fd-character-card p {
+        font-size: 11px;
+    }
+
+    .fd-character-card .fd-btn {
+        font-size: 11px;
+        min-height: 40px;
+    }
+
+    .fd-lock,
+    .fd-lock-icon {
+        width: 20px;
+        height: 24px;
+        top: 10px;
+        right: 10px;
+    }
+
+    .fd-price {
+        font-size: 15px;
+    }
+
+    .fd-price img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .fd-detail {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .fd-detail-art {
+        position: relative;
+        top: auto;
+
+        min-height: 230px;
+        padding: 20px;
+    }
+
+    .fd-detail-art img {
+        max-width: 220px;
+        max-height: 230px;
+    }
+
+    #detailName {
+        font-size: 32px;
+    }
+
+    #detailDescription {
+        font-size: 13px;
+    }
+
+    .fd-good,
+    .fd-danger {
+        font-size: 16px;
+    }
+
+    .fd-object-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .fd-object-grid > div,
+    .fd-object-grid > article {
+        min-height: 95px;
+        padding: 10px 5px;
+    }
+
+    .fd-object-grid img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .fd-object-grid span,
+    .fd-object-grid p,
+    .fd-object-grid small {
+        font-size: 10px;
+    }
+
+    .fd-guide-grid {
+        gap: 10px;
+    }
+
+    .fd-guide {
+        padding: 16px 10px;
+        border-radius: 15px;
+    }
+
+    .fd-guide img,
+    .fd-guide > i {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+    }
+
+    .fd-guide > i {
+        font-size: 25px;
+    }
+
+    .fd-guide h3 {
+        font-size: 13px;
+    }
+
+    .fd-guide p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .fd-target-grid {
+        gap: 8px;
+    }
+
+    .fd-target-grid .fd-guide {
+        padding: 12px 5px;
+    }
+
+    .fd-target-grid h3 {
+        font-size: 11px;
+    }
+
+    .fd-number {
+        font-size: 25px;
+    }
+
+    .fd-video {
+        border-radius: 14px;
+    }
+
+    .fd-video-placeholder {
+        min-height: 180px;
+        padding: 18px;
+        font-size: 12px;
+    }
+
+    .fd-actions {
+        gap: 9px;
+    }
+
+    .fd-actions .fd-btn {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 9px;
+        font-size: 12px;
+    }
+
+    #detailPlay {
+        min-width: 0;
+    }
+
+    .fd-game-shell {
+        padding: 10px;
+        border-radius: 18px;
+    }
+
+    .fd-hud {
+        display: grid;
+        grid-template-columns: 40px 1fr 1fr 1fr;
+        gap: 7px;
+        padding: 3px 0 10px;
+    }
+
+    .fd-hud .fd-icon-btn {
+        width: 37px;
+        height: 37px;
+    }
+
+    .fd-stat {
+        min-width: 0;
+        min-height: 45px;
+        padding: 6px 4px;
+    }
+
+    .fd-stat small {
+        font-size: 9px;
+    }
+
+    .fd-stat strong {
+        font-size: 17px;
+    }
+
+    .fd-lives {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        padding: 5px;
+    }
+
+    .fd-lives img {
+        width: 26px;
+        height: 26px;
+    }
+
+    .fd-progress {
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+    .fd-progress-text {
+        font-size: 10px;
+    }
+
+    .fd-progress-track {
+        height: 8px;
+    }
+
+    .fd-game-area {
+        height: clamp(340px, 52dvh, 520px);
+        border-radius: 15px;
+    }
+
+    .fd-game-character {
+        width: 95px;
+        height: 95px;
+        bottom: 8px;
+    }
+
+    .fd-falling-object,
+    .fd-falling,
+    .falling-object,
+    #fallingObjects > img,
+    #fallingObjects > div {
+        width: 45px;
+        height: 45px;
+    }
+
+    .fd-game-message {
+        top: 12px;
+        padding: 8px 13px;
+        font-size: 11px;
+    }
+
+    .fd-controls {
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .fd-control-btn {
+        width: 55px;
+        height: 48px;
+    }
+
+    .fd-controls p {
+        font-size: 10px;
+    }
+
+    .fd-modal {
+        padding: 13px;
+    }
+
+    .fd-modal-card {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .fd-modal-card h2 {
+        font-size: 22px;
+    }
+
+    #modalContent {
+        font-size: 13px;
+    }
+
+    .fd-result {
+        padding: 25px 18px;
+    }
+
+    .fd-medal {
+        width: 125px;
+        height: 125px;
+    }
+
+    .fd-result-stats {
+        gap: 9px;
+    }
+
+}
+
+
+/* ==========================================
+   26. HP UKURAN KECIL
+========================================== */
+
+@media (max-width: 380px) {
+
+    .fd-app {
+        padding: 12px 10px 25px;
+    }
+
+    .fd-home-content h1 {
+        font-size: 33px;
+    }
+
+    .fd-topbar-right {
+        gap: 5px;
+    }
+
+    #exitActivity {
+        min-width: 85px;
+    }
+
+    .fd-wallet {
+        min-width: 65px;
+    }
+
+    .fd-icon-btn {
+        width: 37px;
+        height: 37px;
+    }
+
+    .fd-character-card {
+        padding: 13px 8px;
+    }
+
+    .fd-character-image,
+    .fd-character-card > img:not(.fd-lock) {
+        height: 100px;
+    }
+
+    .fd-menu .fd-btn {
+        font-size: 10px;
+    }
+
+    .fd-guide h3 {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   27. HP POSISI LANDSCAPE
+========================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .fd-game-area {
+        height: 280px;
+    }
+
+    .fd-game-character {
+        width: 80px;
+        height: 80px;
+    }
+
+    .fd-modal-card {
+        max-height: 92dvh;
+    }
+
+    .fd-game-shell {
+        padding: 10px;
+    }
+
+}
+
+
+/* ==========================================
+   28. AKSESIBILITAS ANIMASI
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fd-screen,
+    .fd-home-art img,
+    .fd-medal,
+    .fd-modal-card {
+        animation: none;
+    }
+
+    .fd-btn,
+    .fd-character-card,
+    #progressFill {
+        transition: none;
+    }
+
+}
+
+/* ==========================================
+   UKURAN OBJEK GAME TERBARU
+========================================== */
+
+/* Makanan dan benda pengganggu */
+.fd-falling-object {
+    width: 130px !important;
+    height: 130px !important;
+    object-fit: contain !important;
+}
+
+/* Koin yang jatuh */
+.fd-falling-object.coin {
+    width: 95px !important;
+    height: 95px !important;
+}
+
+/* Karakter pemain */
+#gameCharacter {
+    width: 200px !important;
+    height: 200px !important;
+    object-fit: contain !important;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 768px) {
+
+    .fd-falling-object {
+        width: 95px !important;
+        height: 95px !important;
+    }
+
+    .fd-falling-object.coin {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    #gameCharacter {
+        width: 140px !important;
+        height: 140px !important;
+    }
+
+}
+/* RESPONSIVE LAYAR LAPTOP */
+@media (min-width: 992px) {
+
+    #foodDropApp {
+        width: 95%;
+        max-width: 1250px;
+        margin: 0 auto;
+        padding: 10px;
+    }
+
+    #home {
+        zoom: 0.75;
+    }
+
+    #game {
+        zoom: 0.8;
+    }
+
+    #gameArea {
+        height: 48vh !important;
+        min-height: 0 !important;
+        max-height: 450px !important;
+    }
+
+}
+
+/* INDIKATOR NYAWA */
+#hudLives {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#hudLives img {
+    width: 30px !important;
+    height: 30px !important;
+}
+
+#hudLives img.lost {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}
+
+.fd-life-count {
+    font-size: 18px;
+    font-weight: 700;
+    color: #315943;
+}
+/* ==========================================
+   PERBESAR AREA GAMEPLAY
+========================================== */
+
+@media (min-width: 992px) {
+
+    #foodDropApp {
+        width: 96% !important;
+        max-width: 1500px !important;
+        padding: 5px !important;
+        margin: 0 auto !important;
+    }
+
+    #game {
+        zoom: 0.85 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 auto !important;
+        padding: 10px !important;
+    }
+
+    #gameArea {
+        width: 100% !important;
+        height: 62vh !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        background-size: cover !important;
+        background-position: center bottom !important;
+    }
+
+    #hudLives {
+        gap: 8px !important;
+    }
+
+    #hudLives img {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .fd-life-count {
+        font-size: 20px !important;
+        font-weight: 700 !important;
+    }
+
+    #gameCharacter {
+        width: 200px !important;
+        height: 200px !important;
+        bottom: 5px !important;
+    }
+
+    .fd-falling-object {
+        width: 150px !important;
+        height: 150px !important;
+    }
+
+    .fd-falling-object.coin {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+}
+/* ==========================================
+   RESPONSIVE GAME KHUSUS HP DAN TABLET
+========================================== */
+
+@media (max-width: 991px) {
+
+    #foodDropApp {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 8px !important;
+        box-sizing: border-box;
+    }
+
+    #home,
+    #game {
+        zoom: 1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 8px !important;
+        box-sizing: border-box;
+    }
+
+    #gameArea {
+        width: 100% !important;
+        height: 50dvh !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        background-size: cover !important;
+        background-position: center bottom !important;
+        touch-action: none;
+        overflow: hidden;
+    }
+
+    #gameCharacter {
+        width: 125px !important;
+        height: 125px !important;
+        bottom: 5px !important;
+    }
+
+    .fd-falling-object {
+        width: 90px !important;
+        height: 90px !important;
+    }
+
+    .fd-falling-object.coin {
+        width: 65px !important;
+        height: 65px !important;
+    }
+
+    #hudLives {
+        gap: 4px !important;
+    }
+
+    #hudLives img {
+        width: 20px !important;
+        height: 20px !important;
+    }
+
+    .fd-life-count {
+        font-size: 14px !important;
+    }
+
+    #moveLeft,
+    #moveRight {
+        min-width: 48px;
+        min-height: 48px;
+        touch-action: none;
+        user-select: none;
+    }
+
+    #characterGrid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px !important;
+    }
+
+    .fd-character-image {
+        width: 100% !important;
+        max-width: 140px !important;
+        object-fit: contain;
+    }
+
+}
+
+/* HP POSISI LANDSCAPE */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    #gameArea {
+        height: 55dvh !important;
+    }
+
+    #gameCharacter {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    .fd-falling-object {
+        width: 75px !important;
+        height: 75px !important;
+    }
+
+}
+
+/* PERBAIKAN TOMBOL TAMBAH KOIN */
+
+#topUpButton,
+.fd-wallet-add {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: #548369 !important;
+    color: #ffffff !important;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 1;
+    transition: .2s ease;
+}
+
+#topUpButton:hover,
+.fd-wallet-add:hover {
+    background: #355d47 !important;
+    transform: scale(1.08);
+}
+
+#topUpButton:active,
+.fd-wallet-add:active {
+    transform: scale(.95);
+}
+
+#homeTopUpButton {
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+
+    #topUpButton,
+    .fd-wallet-add {
+        width: 25px !important;
+        height: 25px !important;
+        min-width: 25px;
+        font-size: 16px;
+    }
+}
+
+/* Menghilangkan seluruh video tutorial dan misi */
+#foodDropApp #tutorialVideo,
+#foodDropApp #missionVideo {
+    display: none !important;
+}
