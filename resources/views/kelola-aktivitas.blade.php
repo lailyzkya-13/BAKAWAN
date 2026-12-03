@@ -1,8 +1,13 @@
+
 @extends('layouts.app-guru')
 
 @section('content')
 
     <style>
+        /* =========================================
+           HALAMAN KELOLA AKTIVITAS
+        ========================================= */
+
         .guru-aktivitas {
             max-width: 1200px;
             margin: 0 auto;
@@ -10,7 +15,11 @@
             color: #145545;
         }
 
-        /* JUDUL HALAMAN */
+
+        /* =========================================
+           JUDUL HALAMAN
+        ========================================= */
+
         .guru-aktivitas .judul-halaman {
             text-align: center;
             margin-bottom: 38px;
@@ -28,7 +37,11 @@
             font-size: 14px;
         }
 
-        /* GRID AKTIVITAS */
+
+        /* =========================================
+           GRID AKTIVITAS
+        ========================================= */
+
         .guru-aktivitas .aktivitas-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -36,20 +49,31 @@
             align-items: stretch;
         }
 
-        /* KARTU */
+
+        /* =========================================
+           KARTU AKTIVITAS
+        ========================================= */
+
         .guru-aktivitas .aktivitas-card {
             background: #ffffff;
             border: 1px solid #dce8e4;
             border-top: 4px solid var(--accent);
             border-radius: 22px;
-            padding: 24px 20px;
+            padding: 24px;
+
             display: flex;
             flex-direction: column;
-            min-height: 425px;
+
+            min-height: 400px;
+
             box-shadow: 0 5px 20px rgba(28, 70, 58, 0.04);
         }
 
-        /* WARNA AKTIVITAS */
+
+        /* =========================================
+           WARNA AKTIVITAS
+        ========================================= */
+
         .guru-aktivitas .green {
             --accent: #2b7b61;
             --icon-bg: #e5f4eb;
@@ -70,7 +94,11 @@
             --icon-bg: #fff1dc;
         }
 
-        /* IKON DAN NOMOR */
+
+        /* =========================================
+           IKON DAN NOMOR
+        ========================================= */
+
         .guru-aktivitas .card-top {
             display: flex;
             align-items: flex-start;
@@ -81,11 +109,14 @@
         .guru-aktivitas .card-icon {
             width: 64px;
             height: 64px;
+
             background: var(--icon-bg);
             border-radius: 17px;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             flex-shrink: 0;
         }
 
@@ -101,7 +132,11 @@
             color: #d2dfdc;
         }
 
-        /* JENIS AKTIVITAS */
+
+        /* =========================================
+           JENIS AKTIVITAS
+        ========================================= */
+
         .guru-aktivitas .card-type {
             font-size: 12px;
             font-weight: bold;
@@ -110,7 +145,11 @@
             text-transform: uppercase;
         }
 
-        /* JUDUL */
+
+        /* =========================================
+           JUDUL KARTU
+        ========================================= */
+
         .guru-aktivitas .aktivitas-card h2 {
             font-size: 19px;
             line-height: 1.5;
@@ -120,7 +159,11 @@
             margin-bottom: 0;
         }
 
-        /* DESKRIPSI */
+
+        /* =========================================
+           DESKRIPSI
+        ========================================= */
+
         .guru-aktivitas .card-description {
             font-size: 13px;
             line-height: 1.8;
@@ -130,15 +173,22 @@
             flex-grow: 1;
         }
 
-        /* PREVIEW GAMBAR */
+
+        /* =========================================
+           PREVIEW GAMBAR
+        ========================================= */
+
         .guru-aktivitas .preview-icons {
             display: flex;
             justify-content: center;
             align-items: center;
+
             gap: 15px;
+
             background: #f7f9f8;
             padding: 14px;
             border-radius: 12px;
+
             margin-bottom: 20px;
             min-height: 56px;
         }
@@ -155,21 +205,32 @@
             color: #145545;
         }
 
-        /* TOMBOL */
+
+        /* =========================================
+           TOMBOL
+        ========================================= */
+
         .guru-aktivitas .aktivitas-button {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            background: var(--accent);
-            padding: 15px;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
+
             width: 100%;
             margin-top: auto;
+
+            background: var(--accent);
+            padding: 15px;
+
+            color: white;
+
+            border: none;
+            border-radius: 10px;
+
+            text-decoration: none;
+            text-align: center;
+
+            font-size: 13px;
+            font-weight: bold;
         }
 
         .guru-aktivitas a.aktivitas-button:hover {
@@ -183,20 +244,19 @@
             pointer-events: none;
         }
 
-        /* RESPONSIF TABLET */
+
+        /* =========================================
+           RESPONSIVE TABLET
+        ========================================= */
+
         @media (max-width: 900px) {
+
             .guru-aktivitas {
                 padding: 0 12px;
             }
 
             .guru-aktivitas .aktivitas-grid {
                 gap: 18px;
-            }
-        }
-
-        /* RESPONSIF HP */
-        @media (max-width: 700px) {
-            .guru-aktivitas .aktivitas-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -208,14 +268,40 @@
             .guru-aktivitas .aktivitas-card h2 {
                 min-height: 0;
             }
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE HP
+        ========================================= */
+
+        @media (max-width: 480px) {
+
+            .guru-aktivitas .judul-halaman h1 {
+                font-size: 24px;
+            }
+
+            .guru-aktivitas .judul-halaman {
+                margin-bottom: 24px;
+            }
+
+            .guru-aktivitas .aktivitas-card {
+                padding: 18px;
+            }
+
         }
     </style>
 
 
     <div class="guru-aktivitas">
 
-        <!-- JUDUL HALAMAN -->
+        <!-- =====================================
+             JUDUL HALAMAN
+        ====================================== -->
+
         <div class="judul-halaman">
+
             <h1>Kelola Aktivitas BAKAWAN</h1>
 
             <p>
@@ -223,165 +309,238 @@
                 Objek yang ditambahkan akan digunakan
                 dalam permainan siswa.
             </p>
+
         </div>
 
 
-        <!-- GRID EMPAT KARTU AKTIVITAS -->
+        <!-- =====================================
+             GRID AKTIVITAS
+        ====================================== -->
+
         <div class="aktivitas-grid">
 
 
-            <!-- AKTIVITAS 1 -->
+            <!-- =====================================
+                 AKTIVITAS 1
+                 KLASIFIKASI BIOTIK DAN ABIOTIK
+            ====================================== -->
+
             <article class="aktivitas-card green">
 
                 <div class="card-top">
+
                     <div class="card-icon">
-                        <img src="{{ asset('images/icons/drag-and-drop.png') }}" alt="Drag and Drop">
+
+                        <img
+                            src="{{ asset('images/icons/drag-and-drop.png') }}"
+                            alt="Drag and Drop"
+                        >
+
                     </div>
 
                     <span class="card-number">01</span>
+
                 </div>
 
-                <div class="card-type">Drag & Drop</div>
+
+                <div class="card-type">
+                    Drag & Drop
+                </div>
+
 
                 <h2>Klasifikasi Biotik & Abiotik</h2>
 
+
                 <p class="card-description">
+
                     Kelola objek biotik dan abiotik,
                     gambar, kategori, serta penjelasan
                     jawaban yang akan ditampilkan kepada siswa.
+
                 </p>
 
+
                 <div class="preview-icons">
-                    <img src="{{ asset('images/icons/fish.png') }}" alt="Ikan">
-                    <img src="{{ asset('images/icons/plant.png') }}" alt="Tumbuhan">
-                    <img src="{{ asset('images/icons/drop.png') }}" alt="Air">
-                    <img src="{{ asset('images/icons/sun.png') }}" alt="Matahari">
+
+                    <img
+                        src="{{ asset('images/icons/fish.png') }}"
+                        alt="Ikan"
+                    >
+
+                    <img
+                        src="{{ asset('images/icons/plant.png') }}"
+                        alt="Tumbuhan"
+                    >
+
+                    <img
+                        src="{{ asset('images/icons/drop.png') }}"
+                        alt="Air"
+                    >
+
+                    <img
+                        src="{{ asset('images/icons/sun.png') }}"
+                        alt="Matahari"
+                    >
+
                 </div>
 
-                <a href="{{ route('guru.aktivitas.index') }}" class="aktivitas-button">
+
+                <a
+                    href="{{ route('guru.aktivitas.index') }}"
+                    class="aktivitas-button"
+                >
+
                     <span>Kelola Aktivitas 1</span>
-                    <span>→</span>
+
                 </a>
 
             </article>
 
 
-            <!-- AKTIVITAS 2 -->
+            <!-- =====================================
+                 AKTIVITAS 2
+                 HUBUNGAN DALAM EKOSISTEM
+            ====================================== -->
+
             <article class="aktivitas-card blue">
 
                 <div class="card-top">
+
                     <div class="card-icon">
-                        <img src="{{ asset('images/icons/game.png') }}" alt="Mencocokkan">
+
+                        <img
+                            src="{{ asset('images/icons/game.png') }}"
+                            alt="Mencocokkan"
+                        >
+
                     </div>
 
                     <span class="card-number">02</span>
+
                 </div>
 
-                <div class="card-type">Mencocokkan</div>
+
+                <div class="card-type">
+                    Mencocokkan
+                </div>
+
 
                 <h2>Hubungan dalam Ekosistem</h2>
 
+
                 <p class="card-description">
+
                     Kelola pasangan objek, gambar,
                     hubungan dalam ekosistem,
                     serta petunjuk jawaban untuk siswa.
+
                 </p>
 
+
                 <div class="preview-icons">
-                    <img src="{{ asset('images/icons/fish.png') }}" alt="Ikan">
+
+                    <img
+                        src="{{ asset('images/icons/fish.png') }}"
+                        alt="Ikan"
+                    >
 
                     <span class="symbol">+</span>
 
-                    <img src="{{ asset('images/icons/drop.png') }}" alt="Air">
+                    <img
+                        src="{{ asset('images/icons/drop.png') }}"
+                        alt="Air"
+                    >
 
-                    <img src="{{ asset('images/icons/check.png') }}" alt="Benar">
+                    <img
+                        src="{{ asset('images/icons/check.png') }}"
+                        alt="Benar"
+                    >
+
                 </div>
 
-                <a href="{{ route('guru.aktivitas.dua.index') }}" class="aktivitas-button">
+
+                <a
+                    href="{{ route('guru.aktivitas.dua.index') }}"
+                    class="aktivitas-button"
+                >
+
                     <span>Kelola Aktivitas 2</span>
-                    <span>→</span>
+
                 </a>
 
             </article>
 
 
-            <!-- AKTIVITAS 3 -->
-            <article class="aktivitas-card pink">
+            <!-- =====================================
+                 AKTIVITAS 4
+                 WIRAUSAHA LAHAN BASAH
+            ====================================== -->
 
-                <div class="card-top">
-                    <div class="card-icon">
-                        <img src="{{ asset('images/icons/stork.png') }}" alt="Si Bangau">
-                    </div>
-
-                    <span class="card-number">03</span>
-                </div>
-
-                <div class="card-type">Aktivitas Utama</div>
-
-                <h2>Petualangan Si Bangau</h2>
-
-                <p class="card-description">
-                    Kelola konten petualangan
-                    Si Bangau agar siswa dapat belajar
-                    tentang ekosistem lahan basah.
-                </p>
-
-                <div class="preview-icons">
-                    <img src="{{ asset('images/icons/stork.png') }}" alt="Bangau">
-                    <img src="{{ asset('images/icons/wetland.png') }}" alt="Rawa">
-                    <img src="{{ asset('images/icons/fish.png') }}" alt="Ikan">
-                    <img src="{{ asset('images/icons/flag.png') }}" alt="Selesai">
-                </div>
-
-                <div class="aktivitas-button button-disabled">
-                    <span>CRUD belum dibuat</span>
-                    <span>03</span>
-                </div>
-
-            </article>
-
-
-            <!-- AKTIVITAS 4 -->
             <article class="aktivitas-card orange">
 
                 <div class="card-top">
+
                     <div class="card-icon">
-                        <img src="{{ asset('images/icons/wetland.png') }}" alt="Wirausaha Lahan Basah">
+
+                        <img
+                            src="{{ asset('images/icons/wetland.png') }}"
+                            alt="Wirausaha Lahan Basah"
+                        >
+
                     </div>
 
                     <span class="card-number">04</span>
+
                 </div>
+
 
                 <div class="card-type">
                     Simulasi Kewirausahaan
                 </div>
 
+
                 <h2>Wirausaha Lahan Basah</h2>
 
+
                 <p class="card-description">
+
                     Kenali potensi lahan basah, pilih produk,
                     dan belajar menghitung modal serta keuntungan
                     melalui permainan interaktif.
+
                 </p>
 
+
                 <div class="preview-icons">
-                    <img src="{{ asset('images/icons/plant.png') }}" alt="Tumbuhan">
 
-                    <img src="{{ asset('images/icons/fish.png') }}" alt="Ikan">
+                    <img
+                        src="{{ asset('images/icons/plant.png') }}"
+                        alt="Tumbuhan"
+                    >
 
-                    <img src="{{ asset('images/icons/drop.png') }}" alt="Air">
+                    <img
+                        src="{{ asset('images/icons/fish.png') }}"
+                        alt="Ikan"
+                    >
+
+                    <img
+                        src="{{ asset('images/icons/drop.png') }}"
+                        alt="Air"
+                    >
+
                 </div>
 
-                <a href="{{ route('guru.aktivitas.empat.index') }}" class="aktivitas-button"
-                    style="background: var(--accent);">
+
+                <a
+                    href="{{ route('guru.aktivitas.empat.index') }}"
+                    class="aktivitas-button"
+                >
 
                     <span>Kelola Aktivitas 4</span>
-                    <span>→</span>
 
                 </a>
 
             </article>
-
 
         </div>
 

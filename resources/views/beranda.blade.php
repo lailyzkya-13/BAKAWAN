@@ -1,39 +1,29 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Beranda | BAKAWAN</title>
 
     <!-- BOOTSTRAP -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- GOOGLE FONT -->
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <!-- CSS HEADER -->
-    <link rel="stylesheet"
-          href="{{ asset('css/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/header.css') }}">
 
     <!-- CSS BERANDA -->
-    <link rel="stylesheet"
-          href="{{ asset('css/beranda.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/beranda.css') }}">
 
 </head>
 
@@ -69,9 +59,7 @@
                 </p>
 
                 <!-- MENUJU DAFTAR MATERI SISWA -->
-                <a
-                    href="{{ route('materi.siswa') }}"
-                    class="btn-mulai">
+                <a href="{{ route('materi.siswa') }}" class="btn-mulai">
                     <span>Mulai Belajar</span>
                 </a>
 
@@ -114,20 +102,17 @@
                      DATA DARI DATABASE
                 ================================= -->
 
-                <div class="col-lg-5 col-md-6 col-12">
+                <div class="col-lg-6 col-md-6 col-12">
 
                     <div class="materi-card card-hijau">
 
                         <!-- GAMBAR -->
                         <div class="materi-image">
 
-                            <img
-                                src="{{ $materiBiotik?->gambar
-                                    ? asset('storage/' . $materiBiotik->gambar)
-                                    : asset('images/materi-biotik.png') }}"
-
-                                alt="{{ $materiBiotik?->judul ?? 'Komponen Biotik dan Abiotik' }}"
-                            >
+                            <img src="{{ $materiBiotik?->gambar
+    ? asset('storage/' . $materiBiotik->gambar)
+    : asset('images/materi-biotik.png') }}"
+                                alt="{{ $materiBiotik?->judul ?? 'Komponen Biotik dan Abiotik' }}">
 
                         </div>
 
@@ -150,16 +135,14 @@
                             <!-- DESKRIPSI DATABASE -->
                             <p>
                                 {{ $materiBiotik?->deskripsi
-                                    ?: 'Kenali makhluk hidup dan benda tidak hidup di lahan basah.' }}
+    ?: 'Kenali makhluk hidup dan benda tidak hidup di lahan basah.' }}
                             </p>
 
 
                             <!-- TOMBOL DETAIL MATERI -->
                             @if ($materiBiotik)
 
-                                <a
-                                    href="{{ route('materi.biotik') }}"
-                                    class="btn-materi">
+                                <a href="{{ route('materi.biotik') }}" class="btn-materi">
 
                                     Pelajari Materi
 
@@ -175,24 +158,23 @@
 
 
                 <!-- =================================
-                     MATERI 2
-                     KONTEN BAWAAN
-                ================================= -->
+     MATERI 2
+     DATA DARI DATABASE
+================================= -->
 
-                <div class="col-lg-5 col-md-6 col-12">
+                <div class="col-lg-6 col-md-6 col-12">
 
                     <div class="materi-card card-pink">
 
-                        <!-- GAMBAR -->
+                        <!-- GAMBAR DATABASE -->
                         <div class="materi-image">
 
-                            <img
-                                src="{{ asset('images/materi-ekosistem.png') }}"
-                                alt="Hubungan dalam Ekosistem"
-                            >
+                            <img src="{{ $materiEkosistem?->gambar
+    ? asset('storage/' . $materiEkosistem->gambar)
+    : asset('images/materi-ekosistem.png') }}" alt="{{ $materiEkosistem?->judul
+    ?? 'Hubungan dalam Ekosistem' }}">
 
                         </div>
-
 
                         <!-- ISI KARTU -->
                         <div class="materi-content">
@@ -202,24 +184,20 @@
                                 2
                             </span>
 
-
-                            <!-- JUDUL -->
+                            <!-- JUDUL DATABASE -->
                             <h3>
-                                Hubungan dalam Ekosistem
+                                {{ $materiEkosistem?->judul
+    ?? 'Hubungan dalam Ekosistem' }}
                             </h3>
 
-
-                            <!-- DESKRIPSI -->
+                            <!-- DESKRIPSI DATABASE -->
                             <p>
-                                Pelajari bagaimana komponen ekosistem
-                                saling berhubungan.
+                                {{ $materiEkosistem?->deskripsi
+    ?: 'Pelajari hubungan antara makhluk hidup dan lingkungan dalam ekosistem lahan basah.' }}
                             </p>
 
-
-                            <!-- MENUJU DAFTAR MATERI SISWA -->
-                            <a
-                                href="{{ route('materi.siswa') }}"
-                                class="btn-materi">
+                            <!-- TOMBOL -->
+                            <a href="{{ route('materi.siswa') }}" class="btn-materi">
 
                                 Pelajari Materi
 
@@ -254,8 +232,7 @@
 
 
     <!-- BOOTSTRAP JS -->
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
     </script>
 
 </body>

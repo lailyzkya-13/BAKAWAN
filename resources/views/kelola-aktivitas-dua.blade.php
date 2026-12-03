@@ -75,16 +75,25 @@
 
         .kelola-dua .gambar-pasangan {
             display: flex;
-            gap: 25px;
-            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-start;
             margin-bottom: 15px;
+            max-width: 100%;
         }
 
         .kelola-dua .gambar-pasangan img {
-            width: 500px;
-            height: 500px;
+            display: block;
+            width: 130px;
+            height: 130px;
+            max-width: 100%;
             object-fit: cover;
             border-radius: 10px;
+        }
+
+        .kelola-dua .gambar-pasangan>div {
+            min-width: 0;
+            max-width: 100%;
         }
 
         .kelola-dua details {
@@ -104,12 +113,93 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* TOMBOL KEMBALI */
+
+        .kelola-dua .tombol-kembali {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            background: #2d6a4f;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .kelola-dua .tombol-kembali:hover {
+            background: #1b4332;
+            color: white;
+        }
+
+        /* HILANGKAN PANAH EDIT PASANGAN */
+
+        .kelola-dua summary {
+            list-style: none;
+        }
+
+        .kelola-dua summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* MENCEGAH SCROLL HORIZONTAL */
+
+        .kelola-dua,
+        .kelola-dua * {
+            box-sizing: border-box;
+        }
+
+        .kelola-dua {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .kelola-dua .kotak {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .kelola-dua .form-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .kelola-dua .form-grid>div {
+            min-width: 0;
+        }
+
+        .kelola-dua input,
+        .kelola-dua textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 700px) {
+            .kelola-dua .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kelola-dua .kotak {
+                padding: 16px;
+            }
+
+            .kelola-dua .gambar-pasangan {
+                gap: 12px;
+            }
+
+            .kelola-dua .gambar-pasangan img {
+                width: 100px;
+                height: 100px;
+            }
+        }
     </style>
 
     <div class="kelola-dua">
 
-        <a href="{{ route('guru.aktivitas.beranda') }}" style="color:#2d6a4f;text-decoration:none;font-weight:bold;">
-            ← Kembali ke Daftar Aktivitas
+        <a href="{{ route('guru.aktivitas.beranda') }}" class="tombol-kembali">
+            Kembali ke Daftar Aktivitas
         </a>
 
         <h1 style="margin-top:20px;">Kelola Aktivitas 2</h1>
@@ -216,7 +306,6 @@
                             <p><strong>{{ $item->objek_kiri }}</strong></p>
                         </div>
 
-                        <strong>→</strong>
 
                         <div>
                             <img src="{{ asset('images/aktivitas/' . $item->gambar_kanan) }}" alt="{{ $item->objek_kanan }}">

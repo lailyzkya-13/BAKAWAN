@@ -340,7 +340,8 @@ body {
 
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
 
     gap: 10px;
 
@@ -364,7 +365,7 @@ body {
 }
 
 .btn-aktivitas span {
-    font-size: 19px;
+    display: none !important;
 }
 
 .btn-aktivitas:hover {
@@ -761,4 +762,32 @@ body {
     .btn-aktivitas {
         width: 100%;
     }
+}
+
+/* HILANGKAN PANAH DAN PUSATKAN TOMBOL */
+
+.aktivitas-page .btn-aktivitas {
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+.aktivitas-page .btn-aktivitas::after {
+    content: none !important;
+}
+
+/* PUSATKAN TEKS SELURUH TOMBOL AKTIVITAS */
+
+.aktivitas-card .btn-aktivitas {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.aktivitas-card .btn-aktivitas::before,
+.aktivitas-card .btn-aktivitas::after {
+    display: none !important;
+    content: none !important;
 }

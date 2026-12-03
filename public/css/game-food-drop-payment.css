@@ -1,0 +1,2370 @@
+/* ==================================================
+   BAKAWAN - MISI SATWA BANUA
+   AKUN, LOGIN, TOP UP DAN PEMBAYARAN
+   File: game-food-drop-payment.css
+================================================== */
+
+:root {
+    --fd-pay-green: #548369;
+    --fd-pay-green-dark: #305844;
+    --fd-pay-green-light: #eaf5ed;
+    --fd-pay-pink: #a74870;
+    --fd-pay-pink-light: #fbe0e9;
+    --fd-pay-border: #edccd8;
+    --fd-pay-cream: #fffaf6;
+    --fd-pay-text: #70505e;
+    --fd-pay-gold: #efbd45;
+    --fd-pay-error: #b94f65;
+    --fd-pay-error-light: #fce8ed;
+}
+
+/* ==================================================
+   01. TOMBOL TAMBAH KOIN
+================================================== */
+
+#topUpButton,
+.fd-wallet-add {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: var(--fd-pay-green) !important;
+    color: #ffffff !important;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: .2s ease;
+}
+
+#topUpButton:hover,
+.fd-wallet-add:hover {
+    background: var(--fd-pay-green-dark) !important;
+    transform: scale(1.08);
+}
+
+#topUpButton:active,
+.fd-wallet-add:active {
+    transform: scale(.95);
+}
+
+#homeTopUpButton {
+    cursor: pointer;
+}
+
+.fd-wallet {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.fd-wallet img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* ==================================================
+   02. INFORMASI AKUN PEMAIN
+================================================== */
+
+.fd-account-info,
+#playerAccountInfo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 14px;
+    background: var(--fd-pay-cream);
+}
+
+.fd-account-info span {
+    font-size: 12px;
+    color: var(--fd-pay-text);
+}
+
+#activePlayerCode {
+    color: var(--fd-pay-green-dark);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#copyPlayerCode,
+#copyNewPlayerCode {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--fd-pay-pink-light);
+    color: var(--fd-pay-pink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ==================================================
+   03. HALAMAN LOGIN DAN REGISTER
+================================================== */
+
+#identity {
+    width: 100%;
+}
+
+#identity .fd-small-card {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.fd-auth-tabs,
+#identity .fd-auth-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 6px;
+    margin: 25px 0;
+    border-radius: 16px;
+    background: var(--fd-pay-pink-light);
+}
+
+#registerTab,
+#loginTab,
+.fd-auth-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 45px;
+    padding: 12px 16px;
+    border: none !important;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--fd-pay-pink);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#registerTab.active,
+#loginTab.active,
+.fd-auth-tab.active {
+    background: #ffffff;
+    color: var(--fd-pay-green-dark);
+    box-shadow: 0 3px 12px rgba(80, 50, 60, .08);
+}
+
+#registerTab:hover,
+#loginTab:hover {
+    background: #ffffff;
+}
+
+/* ==================================================
+   04. FORM IDENTITAS DAN LOGIN
+================================================== */
+
+#identityForm,
+#playerLoginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+}
+
+#identityForm label,
+#playerLoginForm label {
+    display: block;
+    width: 100%;
+    margin: 8px 0 2px;
+    color: var(--fd-pay-green-dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#identityForm input,
+#playerLoginForm input,
+#identityForm select,
+#playerLoginForm select {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--fd-pay-border) !important;
+    border-radius: 12px !important;
+    background: #fffdfb;
+    color: var(--fd-pay-text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: .2s ease;
+}
+
+#identityForm input:focus,
+#playerLoginForm input:focus,
+#identityForm select:focus {
+    border-color: var(--fd-pay-green) !important;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(84, 131, 105, .12);
+}
+
+#identityForm input::placeholder,
+#playerLoginForm input::placeholder {
+    color: #b39ba5;
+    font-size: 13px;
+}
+
+#identityForm .fd-actions,
+#playerLoginForm .fd-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#identityForm .fd-actions .fd-btn,
+#playerLoginForm .fd-actions .fd-btn {
+    flex: 1;
+    min-height: 48px;
+}
+
+#loginPlayerCode {
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+/* ==================================================
+   05. INPUT PIN DAN TOMBOL MATA
+================================================== */
+
+.fd-password-field,
+.fd-password-wrapper,
+.fd-pin-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.fd-password-field input,
+.fd-password-wrapper input,
+.fd-pin-field input {
+    padding-right: 50px !important;
+}
+
+#playerPin,
+#loginPlayerPin,
+#playerPinConfirmation {
+    letter-spacing: 2px;
+}
+
+#toggleRegisterPin,
+#toggleLoginPin,
+.fd-password-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    border: none !important;
+    border-radius: 9px;
+    background: var(--fd-pay-pink-light);
+    color: var(--fd-pay-pink);
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.fd-password-field .fd-password-toggle,
+.fd-password-wrapper .fd-password-toggle,
+.fd-pin-field .fd-password-toggle,
+.fd-password-field #toggleRegisterPin,
+.fd-password-field #toggleLoginPin {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    transform: translateY(-50%);
+}
+
+#toggleRegisterPin:hover,
+#toggleLoginPin:hover,
+.fd-password-toggle:hover {
+    background: #f4c9da;
+}
+
+/* ==================================================
+   06. LUPA PIN DAN PESAN ERROR
+================================================== */
+
+#forgotPlayerPin,
+.fd-text-button {
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0;
+    padding: 7px;
+    border: none !important;
+    background: transparent !important;
+    color: var(--fd-pay-pink);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.fd-form-error,
+#registerError,
+#loginError,
+#checkoutError,
+#coinPackageError,
+#paymentStatusError,
+#historyError {
+    margin: 10px 0;
+    padding: 12px 15px;
+    border: 1px solid #edc1cc;
+    border-radius: 10px;
+    background: var(--fd-pay-error-light);
+    color: var(--fd-pay-error);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ==================================================
+   07. PENDAFTARAN BERHASIL
+================================================== */
+
+.fd-account-success {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.fd-success-icon {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--fd-pay-green-light);
+    color: var(--fd-pay-green);
+    font-size: 42px;
+}
+
+.fd-player-code-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    padding: 25px 15px;
+    border: 2px dashed var(--fd-pay-green);
+    border-radius: 18px;
+    background: var(--fd-pay-green-light);
+}
+
+.fd-player-code-card span {
+    color: var(--fd-pay-green-dark);
+    font-size: 13px;
+}
+
+#newPlayerCode,
+.fd-player-code-card strong {
+    color: var(--fd-pay-green-dark);
+    font-size: clamp(16px, 3vw, 24px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+/* ==================================================
+   08. HALAMAN TOP UP
+================================================== */
+
+.fd-topup-card,
+.fd-history-card {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+#topup .fd-heading,
+#paymentHistory .fd-heading {
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+#topup .fd-heading h2,
+#paymentHistory .fd-heading h2 {
+    color: var(--fd-pay-green-dark);
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 800;
+}
+
+#topup .fd-heading p,
+#paymentHistory .fd-heading p {
+    color: var(--fd-pay-text);
+    font-size: 13px;
+}
+
+/* ==================================================
+   09. INFORMASI SIMULASI PEMBAYARAN
+================================================== */
+
+.fd-sandbox-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border: 1px solid #efdfac;
+    border-radius: 14px;
+    background: #fff8e4;
+    color: #8c7135;
+}
+
+.fd-sandbox-notice i {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.fd-sandbox-notice strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fd-sandbox-notice p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ==================================================
+   10. SALDO KOIN
+================================================== */
+
+.fd-topup-balance {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        #fff8e9,
+        #fff3f6
+    );
+}
+
+.fd-topup-balance img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.fd-topup-balance > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.fd-topup-balance span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--fd-pay-text);
+    font-size: 12px;
+}
+
+#topUpBalance,
+.fd-topup-balance strong {
+    display: block;
+    color: var(--fd-pay-green-dark);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.fd-topup-balance .fd-btn {
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+/* ==================================================
+   11. PILIH PAKET KOIN
+================================================== */
+
+.fd-topup-heading {
+    margin-bottom: 15px;
+}
+
+.fd-topup-heading h3 {
+    margin: 0 0 6px;
+    color: var(--fd-pay-green-dark);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fd-topup-heading p {
+    color: var(--fd-pay-text);
+    font-size: 12px;
+}
+
+#coinPackageGrid,
+.fd-coin-package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.fd-coin-package,
+.fd-coin-package-card,
+.fd-package-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 180px;
+    padding: 20px 10px;
+    border: 2px solid var(--fd-pay-border);
+    border-radius: 18px;
+    background: var(--fd-pay-cream);
+    color: var(--fd-pay-text);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.fd-coin-package:hover,
+.fd-coin-package-card:hover,
+.fd-package-card:hover {
+    border-color: var(--fd-pay-green);
+    background: #f8fcf8;
+    transform: translateY(-3px);
+}
+
+.fd-coin-package.selected,
+.fd-coin-package-card.selected,
+.fd-package-card.selected,
+.fd-coin-package-card[aria-pressed="true"] {
+    border-color: var(--fd-pay-green);
+    background: var(--fd-pay-green-light);
+    box-shadow: 0 0 0 2px rgba(84, 131, 105, .12);
+}
+
+.fd-coin-package img,
+.fd-coin-package-card img,
+.fd-package-card img {
+    display: block;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.fd-package-coins,
+.fd-coin-amount,
+.fd-package-amount {
+    color: var(--fd-pay-green-dark);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.fd-package-name {
+    color: var(--fd-pay-text);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.fd-package-price,
+.fd-coin-price {
+    color: var(--fd-pay-pink);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fd-package-bonus,
+.fd-coin-bonus {
+    padding: 4px 10px;
+    border-radius: 30px;
+    background: #fff1cf;
+    color: #9a7525;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.fd-package-badge {
+    position: absolute;
+    top: -8px;
+    right: 10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--fd-pay-pink);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ==================================================
+   12. RINGKASAN PEMBELIAN
+================================================== */
+
+.fd-checkout-summary {
+    margin: 20px 0;
+    padding: 22px;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 17px;
+    background: var(--fd-pay-cream);
+}
+
+.fd-checkout-summary h3 {
+    margin-bottom: 15px;
+    color: var(--fd-pay-green-dark);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fd-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    font-size: 13px;
+}
+
+.fd-summary-row span {
+    color: var(--fd-pay-text);
+}
+
+.fd-summary-row strong {
+    min-width: 0;
+    color: var(--fd-pay-green-dark);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.fd-summary-total {
+    margin-top: 10px;
+    padding-top: 17px;
+    border-top: 1px dashed var(--fd-pay-border);
+}
+
+.fd-summary-total span {
+    font-weight: 700;
+}
+
+.fd-summary-total strong,
+#selectedPackagePrice {
+    color: var(--fd-pay-green-dark);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* ==================================================
+   13. METODE PEMBAYARAN
+================================================== */
+
+.fd-payment-methods {
+    margin: 25px 0;
+}
+
+.fd-payment-methods h3 {
+    margin-bottom: 8px;
+    color: var(--fd-pay-green-dark);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fd-payment-methods p {
+    font-size: 12px;
+}
+
+.fd-payment-method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.fd-payment-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 20px 10px;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 14px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.fd-payment-method i {
+    color: var(--fd-pay-green);
+    font-size: 28px;
+}
+
+.fd-payment-method span {
+    color: var(--fd-pay-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==================================================
+   14. PERSETUJUAN PEMBAYARAN
+================================================== */
+
+.fd-payment-consent {
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 12px;
+    background: var(--fd-pay-cream);
+}
+
+.fd-payment-consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    cursor: pointer;
+}
+
+#paymentConsent {
+    appearance: auto !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 2px 0 0;
+    padding: 0;
+    accent-color: var(--fd-pay-green);
+    flex-shrink: 0;
+}
+
+.fd-payment-consent span {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#checkoutButton {
+    flex: 1;
+    min-height: 48px;
+}
+
+#checkoutButton:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.fd-payment-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 15px 0;
+    color: var(--fd-pay-green);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ==================================================
+   15. WHATSAPP PENGEMBANG
+================================================== */
+
+.fd-support-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--fd-pay-border);
+    text-align: center;
+}
+
+.fd-support-footer p {
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.fd-whatsapp-btn,
+#topUpSupport,
+#paymentSupportButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid #cde7d5;
+    border-radius: 12px;
+    background: #e9f7ed;
+    color: #287748;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.fd-whatsapp-btn:hover,
+#topUpSupport:hover,
+#paymentSupportButton:hover {
+    background: #d8f0df;
+    color: #205e39;
+}
+
+/* ==================================================
+   16. STATUS PEMBAYARAN
+================================================== */
+
+.fd-payment-status-card {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#paymentStatusIcon,
+.fd-payment-status-icon {
+    display: grid;
+    place-items: center;
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    font-size: 42px;
+}
+
+.fd-payment-status-icon.pending {
+    background: #fff3d5;
+    color: #c5982c;
+}
+
+.fd-payment-status-icon.success,
+.fd-payment-status-icon.paid {
+    background: var(--fd-pay-green-light);
+    color: var(--fd-pay-green);
+}
+
+.fd-payment-status-icon.failed,
+.fd-payment-status-icon.error {
+    background: var(--fd-pay-error-light);
+    color: var(--fd-pay-error);
+}
+
+#paymentStatusTitle {
+    color: var(--fd-pay-green-dark);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+#paymentStatusDescription {
+    color: var(--fd-pay-text);
+    font-size: 13px;
+}
+
+.fd-payment-detail {
+    margin: 22px 0;
+    padding: 17px;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 15px;
+    background: var(--fd-pay-cream);
+    text-align: left;
+}
+
+.fd-payment-detail .fd-summary-row {
+    border-bottom: 1px dashed var(--fd-pay-border);
+}
+
+.fd-payment-detail .fd-summary-row:last-child {
+    border-bottom: none;
+}
+
+#paymentOrderId {
+    max-width: 65%;
+    font-size: 11px;
+    word-break: break-all;
+}
+
+/* ==================================================
+   17. LABEL STATUS TRANSAKSI
+================================================== */
+
+.fd-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 6px 11px;
+    border-radius: 25px;
+    font-size: 10px !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fd-status-badge.pending {
+    background: #fff1cf;
+    color: #9c7624;
+}
+
+.fd-status-badge.paid,
+.fd-status-badge.success,
+.fd-status-badge.settlement {
+    background: #dff0e3;
+    color: #39704d;
+}
+
+.fd-status-badge.failed,
+.fd-status-badge.error,
+.fd-status-badge.expire,
+.fd-status-badge.cancel,
+.fd-status-badge.deny,
+.fd-status-badge.checkout_error {
+    background: #fbe3e9;
+    color: #a8465c;
+}
+
+/* ==================================================
+   18. PEMBAYARAN MENUNGGU DAN BERHASIL
+================================================== */
+
+#paymentPendingNotice {
+    margin: 15px 0;
+    padding: 16px;
+    border: 1px solid #efdfac;
+    border-radius: 14px;
+    background: #fff8e4;
+    color: #8c7135;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.fd-payment-success-notice,
+#paymentSuccessNotice {
+    margin: 20px 0;
+    padding: 23px 15px;
+    border: 1px solid #cce3d2;
+    border-radius: 16px;
+    background: var(--fd-pay-green-light);
+    color: var(--fd-pay-green-dark);
+}
+
+.fd-payment-success-notice > i {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.fd-payment-success-notice h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fd-payment-success-notice p {
+    font-size: 12px;
+}
+
+.fd-payment-new-balance {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    margin: 15px auto 0;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: #ffffff;
+}
+
+.fd-payment-new-balance img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+#paymentNewBalance {
+    color: var(--fd-pay-green-dark);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.fd-payment-failed-notice,
+#paymentFailedNotice {
+    margin: 15px 0;
+    padding: 18px;
+    border: 1px solid #edc6d0;
+    border-radius: 14px;
+    background: var(--fd-pay-error-light);
+    color: var(--fd-pay-error);
+    font-size: 12px;
+}
+
+/* ==================================================
+   19. TOMBOL STATUS DAN SLIP PDF
+================================================== */
+
+.fd-payment-status-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.fd-payment-status-actions .fd-btn {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 10px;
+    font-size: 12px;
+    text-align: center;
+    text-decoration: none;
+}
+
+#downloadReceiptButton {
+    grid-column: 1 / -1;
+    background: var(--fd-pay-green);
+    color: #ffffff;
+}
+
+#checkPaymentButton {
+    grid-column: 1 / -1;
+}
+
+/* ==================================================
+   20. RIWAYAT TRANSAKSI
+================================================== */
+
+.fd-history-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.fd-history-filter {
+    flex: 1;
+    max-width: 300px;
+}
+
+.fd-history-filter label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--fd-pay-green-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#transactionFilter,
+.fd-history-filter select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 10px;
+    background: var(--fd-pay-cream);
+    color: var(--fd-pay-text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+#transactionHistoryList,
+.fd-transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.fd-transaction-card,
+.fd-history-item {
+    padding: 18px;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 16px;
+    background: #ffffff;
+    transition: .2s ease;
+}
+
+.fd-transaction-card:hover {
+    border-color: var(--fd-pay-green);
+    box-shadow: 0 4px 15px rgba(101, 70, 83, .06);
+}
+
+.fd-transaction-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.fd-transaction-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fd-transaction-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    background: #fff1cf;
+    flex-shrink: 0;
+}
+
+.fd-transaction-icon img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.fd-transaction-name {
+    color: var(--fd-pay-green-dark);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.fd-transaction-date {
+    color: #9d858f;
+    font-size: 11px;
+}
+
+.fd-transaction-order {
+    margin: 8px 0;
+    color: #9d858f;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+.fd-transaction-amount {
+    color: var(--fd-pay-green-dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.fd-transaction-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px dashed var(--fd-pay-border);
+}
+
+.fd-transaction-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.fd-transaction-actions .fd-btn {
+    padding: 9px 13px;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.fd-history-pagination,
+#historyPagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+#historyPageLabel {
+    color: var(--fd-pay-green-dark);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==================================================
+   21. RIWAYAT KOSONG
+================================================== */
+
+.fd-empty-state,
+#historyEmpty {
+    margin: 15px 0;
+    padding: 45px 15px;
+    border: 1px dashed var(--fd-pay-border);
+    border-radius: 18px;
+    background: var(--fd-pay-cream);
+    text-align: center;
+}
+
+.fd-empty-state > i {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--fd-pay-pink);
+    font-size: 50px;
+}
+
+.fd-empty-state h3 {
+    margin-bottom: 8px;
+    color: var(--fd-pay-green-dark);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.fd-empty-state p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* ==================================================
+   22. LOADING
+================================================== */
+
+.fd-loading,
+#coinPackageLoading,
+#historyLoading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 25px 15px;
+    color: var(--fd-pay-green);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.fd-loading-overlay,
+#foodDropLoading {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(47, 38, 42, .45);
+    backdrop-filter: blur(3px);
+}
+
+.fd-loading-card {
+    width: 100%;
+    max-width: 330px;
+    padding: 35px 25px;
+    border: 1px solid var(--fd-pay-border);
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .12);
+    text-align: center;
+}
+
+.fd-loading-card .spinner-border {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 20px;
+    color: var(--fd-pay-green);
+}
+
+.fd-loading-card h3 {
+    margin-bottom: 10px;
+    color: var(--fd-pay-green-dark);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.fd-loading-card p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* ==================================================
+   23. NOTIFIKASI TOAST
+================================================== */
+
+.fd-toast,
+#foodDropToast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    max-width: min(420px, calc(100vw - 30px));
+    padding: 15px 18px;
+    border: 1px solid #cde2d3;
+    border-radius: 14px;
+    background: #ffffff;
+    color: var(--fd-pay-green-dark);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .13);
+    animation: fdPaymentToast .25s ease;
+}
+
+.fd-toast > i {
+    color: var(--fd-pay-green);
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.fd-toast > span {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.fd-toast.error {
+    border-color: #e8bdc7;
+    color: var(--fd-pay-error);
+}
+
+.fd-toast.error > i {
+    color: var(--fd-pay-error);
+}
+
+#closeFoodDropToast {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--fd-pay-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+@keyframes fdPaymentToast {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================================
+   24. PENGATURAN UMUM
+================================================== */
+
+#foodDropApp [hidden] {
+    display: none !important;
+}
+
+#foodDropApp button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#foodDropApp button:focus-visible,
+#foodDropApp a:focus-visible,
+#foodDropApp select:focus-visible {
+    outline: 3px solid rgba(84, 131, 105, .4);
+    outline-offset: 3px;
+}
+
+/* ==================================================
+   25. RESPONSIVE TABLET
+================================================== */
+
+@media (max-width: 991px) {
+
+    .fd-topup-card,
+    .fd-history-card {
+        padding: 24px;
+    }
+
+    #coinPackageGrid,
+    .fd-coin-package-grid {
+        gap: 12px;
+    }
+
+    .fd-coin-package-card {
+        min-height: 165px;
+        padding: 16px 10px;
+    }
+
+    .fd-package-coins {
+        font-size: 23px;
+    }
+
+}
+
+/* ==================================================
+   26. RESPONSIVE HP
+================================================== */
+
+@media (max-width: 700px) {
+
+    #topUpButton,
+    .fd-wallet-add {
+        width: 25px !important;
+        height: 25px !important;
+        min-width: 25px;
+        font-size: 16px;
+    }
+
+    .fd-wallet {
+        gap: 5px;
+    }
+
+    .fd-wallet img {
+        width: 22px;
+        height: 22px;
+    }
+
+    #identity .fd-small-card,
+    .fd-topup-card,
+    .fd-history-card,
+    .fd-payment-status-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px;
+        border-radius: 17px;
+        box-sizing: border-box;
+    }
+
+    #identity .fd-heading h2 {
+        font-size: 25px;
+    }
+
+    #identity .fd-heading p {
+        font-size: 12px;
+    }
+
+    .fd-auth-tabs {
+        margin: 15px 0 20px;
+        gap: 5px;
+    }
+
+    #registerTab,
+    #loginTab,
+    .fd-auth-tab {
+        padding: 10px 7px;
+        font-size: 11px;
+    }
+
+    #identityForm label,
+    #playerLoginForm label {
+        font-size: 12px;
+    }
+
+    #identityForm input,
+    #playerLoginForm input,
+    #identityForm select {
+        min-height: 45px;
+        font-size: 16px;
+    }
+
+    #identityForm .fd-actions,
+    #playerLoginForm .fd-actions {
+        gap: 8px;
+    }
+
+    #identityForm .fd-actions .fd-btn,
+    #playerLoginForm .fd-actions .fd-btn {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .fd-sandbox-notice {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .fd-sandbox-notice strong {
+        font-size: 11px;
+    }
+
+    .fd-sandbox-notice p {
+        font-size: 10px;
+    }
+
+    .fd-topup-balance {
+        gap: 9px;
+        padding: 13px;
+        margin-bottom: 20px;
+    }
+
+    .fd-topup-balance img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .fd-topup-balance span {
+        font-size: 10px;
+    }
+
+    #topUpBalance {
+        font-size: 18px;
+    }
+
+    .fd-topup-balance .fd-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    #coinPackageGrid,
+    .fd-coin-package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .fd-coin-package,
+    .fd-coin-package-card,
+    .fd-package-card {
+        min-height: 150px;
+        padding: 15px 8px;
+        border-radius: 15px;
+    }
+
+    .fd-coin-package img,
+    .fd-coin-package-card img,
+    .fd-package-card img {
+        width: 53px;
+        height: 53px;
+    }
+
+    .fd-package-coins {
+        font-size: 21px;
+    }
+
+    .fd-package-price {
+        font-size: 13px;
+    }
+
+    .fd-package-name {
+        font-size: 11px;
+    }
+
+    .fd-package-bonus {
+        font-size: 9px;
+    }
+
+    .fd-checkout-summary {
+        padding: 15px;
+    }
+
+    .fd-summary-row {
+        gap: 8px;
+        padding: 9px 0;
+        font-size: 11px;
+    }
+
+    .fd-summary-row strong {
+        font-size: 11px;
+    }
+
+    #selectedPackagePrice,
+    .fd-summary-total strong {
+        font-size: 19px;
+    }
+
+    .fd-payment-method-grid {
+        gap: 7px;
+    }
+
+    .fd-payment-method {
+        padding: 13px 5px;
+    }
+
+    .fd-payment-method i {
+        font-size: 23px;
+    }
+
+    .fd-payment-method span {
+        font-size: 10px;
+    }
+
+    .fd-payment-consent {
+        padding: 12px;
+    }
+
+    .fd-payment-consent span {
+        font-size: 11px;
+    }
+
+    #topup .fd-actions,
+    #paymentHistory .fd-actions {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 9px;
+    }
+
+    #topup .fd-actions .fd-btn,
+    #paymentHistory .fd-actions .fd-btn {
+        width: 100%;
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .fd-payment-status-icon {
+        width: 78px;
+        height: 78px;
+        font-size: 35px;
+    }
+
+    #paymentStatusTitle {
+        font-size: 21px;
+    }
+
+    .fd-payment-detail {
+        padding: 12px;
+    }
+
+    .fd-payment-status-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .fd-history-toolbar {
+        gap: 8px;
+    }
+
+    .fd-transaction-card {
+        padding: 13px;
+    }
+
+    .fd-transaction-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .fd-transaction-name {
+        font-size: 13px;
+    }
+
+    .fd-transaction-amount {
+        font-size: 14px;
+    }
+
+    .fd-transaction-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fd-transaction-actions .fd-btn {
+        padding: 9px 7px;
+        font-size: 10px;
+    }
+
+    #foodDropToast {
+        right: 12px;
+        bottom: 15px;
+        max-width: calc(100vw - 24px);
+    }
+
+}
+
+/* ==================================================
+   27. HP LAYAR KECIL
+================================================== */
+
+@media (max-width: 360px) {
+
+    #identity .fd-small-card,
+    .fd-topup-card,
+    .fd-history-card {
+        padding: 13px;
+    }
+
+    .fd-topup-balance {
+        flex-wrap: wrap;
+    }
+
+    .fd-topup-balance .fd-btn {
+        width: 100%;
+    }
+
+    #coinPackageGrid {
+        gap: 8px;
+    }
+
+    .fd-coin-package-card {
+        min-height: 140px;
+    }
+
+}
+
+/* ==================================================
+   28. AKSESIBILITAS
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #topUpButton,
+    .fd-auth-tab,
+    .fd-coin-package-card,
+    .fd-transaction-card,
+    .fd-toast {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+/* ==================================================
+   PEMBARUAN DESAIN METODE PEMBAYARAN
+   MISI SATWA BANUA - BAKAWAN
+================================================== */
+
+
+/* ==================================================
+   01. BAGIAN METODE PEMBAYARAN
+================================================== */
+
+#foodDropApp .fd-payment-methods {
+    width: 100%;
+    margin-top: 28px;
+    margin-bottom: 24px;
+}
+
+#foodDropApp .fd-payment-methods h3 {
+    color: #305844;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+#foodDropApp .fd-payment-methods > p {
+    color: #70505e;
+    font-size: 15px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   02. GRID METODE PEMBAYARAN
+================================================== */
+
+#foodDropApp .fd-payment-method-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+
+/* ==================================================
+   03. KARTU PILIHAN PEMBAYARAN
+================================================== */
+
+#foodDropApp button.fd-payment-method {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 160px;
+
+    padding: 25px 15px;
+
+    background: #ffffff;
+    border: 1.5px solid #efc7d5;
+    border-radius: 18px;
+
+    color: #70505e;
+
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+
+    cursor: pointer !important;
+    pointer-events: auto !important;
+
+    outline: none;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* ==================================================
+   04. EFEK HOVER
+================================================== */
+
+#foodDropApp button.fd-payment-method:hover {
+    background: #f2f8f3;
+    border-color: #507e66;
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 16px rgba(48, 88, 68, 0.08);
+}
+
+#foodDropApp button.fd-payment-method:active {
+    transform: scale(0.98);
+}
+
+#foodDropApp button.fd-payment-method:focus-visible {
+    outline: 3px solid rgba(80, 126, 102, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   05. IKON METODE PEMBAYARAN
+================================================== */
+
+#foodDropApp .fd-payment-method .fd-method-icon {
+    display: block;
+    font-size: 38px;
+    line-height: 1.2;
+    color: #507e66;
+    margin: 0;
+}
+
+#foodDropApp .fd-payment-method strong {
+    display: block;
+    color: #70505e;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+#foodDropApp .fd-payment-method small {
+    display: block;
+    color: #947b85;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+
+/* ==================================================
+   06. TANDA CENTANG
+================================================== */
+
+#foodDropApp .fd-method-check {
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    color: #507e66;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(0.7);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+#foodDropApp .fd-method-check i {
+    font-size: 20px;
+    color: #507e66;
+    margin: 0;
+}
+
+
+/* ==================================================
+   07. METODE PEMBAYARAN AKTIF
+================================================== */
+
+#foodDropApp button.fd-payment-method.active,
+#foodDropApp button.fd-payment-method.selected,
+#foodDropApp button.fd-payment-method[aria-pressed="true"] {
+    background: #e8f3eb !important;
+    border: 2px solid #507e66 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(80, 126, 102, 0.08);
+
+    transform: none;
+}
+
+#foodDropApp .fd-payment-method.active strong,
+#foodDropApp .fd-payment-method.selected strong,
+#foodDropApp .fd-payment-method[aria-pressed="true"] strong {
+    color: #305844;
+}
+
+#foodDropApp .fd-payment-method.active small,
+#foodDropApp .fd-payment-method.selected small,
+#foodDropApp .fd-payment-method[aria-pressed="true"] small {
+    color: #507e66;
+}
+
+#foodDropApp .fd-payment-method.active .fd-method-check,
+#foodDropApp .fd-payment-method.selected .fd-method-check,
+#foodDropApp .fd-payment-method[aria-pressed="true"] .fd-method-check {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+
+/* ==================================================
+   08. RINGKASAN METODE PEMBAYARAN
+================================================== */
+
+#foodDropApp #selectedPaymentMethod {
+    color: #305844;
+    font-weight: 700;
+    text-align: right;
+}
+
+#foodDropApp .fd-summary-row {
+    gap: 12px;
+}
+
+#foodDropApp .fd-summary-row strong {
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   09. PERSETUJUAN PEMBAYARAN RINGKAS
+================================================== */
+
+#foodDropApp .fd-payment-consent-compact {
+    background: transparent !important;
+    border: none !important;
+
+    padding: 8px 0 !important;
+
+    margin-top: 12px;
+    margin-bottom: 18px;
+
+    border-radius: 0;
+    box-shadow: none !important;
+}
+
+#foodDropApp .fd-payment-consent-compact label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #70505e;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    cursor: pointer;
+}
+
+#foodDropApp #paymentConsent {
+    width: 18px;
+    height: 18px;
+
+    min-width: 18px;
+
+    margin: 0;
+
+    accent-color: #507e66;
+    cursor: pointer;
+}
+
+
+/* ==================================================
+   10. TOMBOL KEMBALI
+================================================== */
+
+#foodDropApp #topUpBack {
+    min-width: 150px;
+    justify-content: center;
+
+    background: #fbe0e9;
+    color: #a74870;
+
+    border: none;
+    border-radius: 16px;
+
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#foodDropApp #topUpBack:hover {
+    background: #f6d0df;
+}
+
+#foodDropApp #topUpBack .bi-arrow-left,
+#foodDropApp #topUpBack .bi-chevron-left {
+    display: none !important;
+}
+
+
+/* ==================================================
+   11. TOMBOL LANJUTKAN PEMBAYARAN
+================================================== */
+
+#foodDropApp #topup .fd-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    margin-top: 18px;
+}
+
+#foodDropApp #checkoutButton {
+    flex: 1;
+
+    min-height: 58px;
+
+    padding: 15px 22px;
+
+    background: #305844;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 16px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+#foodDropApp #checkoutButton:hover:not(:disabled) {
+    background: #254735;
+    transform: translateY(-1px);
+}
+
+#foodDropApp #checkoutButton:disabled {
+    background: #a7b9ae !important;
+    color: #ffffff !important;
+
+    opacity: 0.8;
+    cursor: not-allowed !important;
+
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ==================================================
+   12. INFORMASI PEMBAYARAN
+================================================== */
+
+#foodDropApp #topup .fd-payment-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 18px;
+    margin-bottom: 20px;
+
+    color: #507e66;
+
+    font-size: 12px;
+    font-weight: 400;
+    text-align: center;
+}
+
+#foodDropApp #topup .fd-payment-security i {
+    color: #507e66;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   13. BANTUAN PENGEMBANG
+================================================== */
+
+#foodDropApp #topup .fd-support-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+    padding-top: 24px;
+
+    border-top: 1px solid #efc7d5;
+}
+
+#foodDropApp #topup .fd-support-footer p {
+    margin: 0;
+
+    color: #70505e;
+    font-size: 14px;
+    text-align: center;
+}
+
+#foodDropApp #topUpSupport {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    background: #e8f3eb;
+    color: #305844;
+
+    padding: 13px 24px;
+
+    border: 1px solid #b8d5c3;
+    border-radius: 14px;
+
+    font-weight: 600;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+#foodDropApp #topUpSupport:hover {
+    background: #d7ebdd;
+}
+
+#foodDropApp #topUpSupport i {
+    font-size: 19px;
+}
+
+
+/* ==================================================
+   14. PESAN ERROR PEMBAYARAN
+================================================== */
+
+#foodDropApp #checkoutError:not([hidden]) {
+    display: block;
+
+    width: 100%;
+
+    padding: 14px 16px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+
+    background: #fbe8ec;
+    color: #b84761;
+
+    border: 1px solid #efb8c7;
+    border-radius: 12px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   15. RESPONSIVE TABLET
+================================================== */
+
+@media (max-width: 991px) {
+
+    #foodDropApp .fd-payment-method-grid {
+        gap: 12px;
+    }
+
+    #foodDropApp button.fd-payment-method {
+        min-height: 145px;
+        padding: 24px 12px;
+    }
+
+    #foodDropApp .fd-payment-method .fd-method-icon {
+        font-size: 32px;
+    }
+
+    #foodDropApp .fd-payment-method strong {
+        font-size: 14px;
+    }
+
+    #foodDropApp .fd-payment-method small {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==================================================
+   16. RESPONSIVE HP
+================================================== */
+
+@media (max-width: 576px) {
+
+    #foodDropApp .fd-payment-methods {
+        margin-top: 22px;
+        margin-bottom: 18px;
+    }
+
+    #foodDropApp .fd-payment-methods h3 {
+        font-size: 17px;
+    }
+
+    #foodDropApp .fd-payment-methods > p {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    #foodDropApp .fd-payment-method-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #foodDropApp button.fd-payment-method {
+        min-height: 120px;
+
+        padding: 24px 5px 12px;
+
+        gap: 7px;
+
+        border-radius: 12px;
+    }
+
+    #foodDropApp .fd-payment-method .fd-method-icon {
+        font-size: 27px;
+    }
+
+    #foodDropApp .fd-payment-method strong {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    #foodDropApp .fd-payment-method small {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    #foodDropApp .fd-method-check {
+        top: 7px;
+        right: 7px;
+
+        width: 16px;
+        height: 16px;
+    }
+
+    #foodDropApp .fd-method-check i {
+        font-size: 15px;
+    }
+
+    #foodDropApp .fd-payment-consent-compact label {
+        font-size: 11px;
+        align-items: flex-start;
+    }
+
+    #foodDropApp #paymentConsent {
+        margin-top: 2px;
+    }
+
+    #foodDropApp #topup .fd-actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    #foodDropApp #topUpBack,
+    #foodDropApp #checkoutButton {
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+
+        padding: 12px;
+
+        font-size: 13px;
+        border-radius: 12px;
+    }
+
+    #foodDropApp #topup .fd-payment-security {
+        font-size: 10px;
+    }
+
+    #foodDropApp #topUpSupport {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    #foodDropApp #topup .fd-support-footer p {
+        font-size: 12px;
+    }
+
+    #foodDropApp #checkoutError:not([hidden]) {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+}
+
+
+/* ==================================================
+   17. RESPONSIVE HP LAYAR KECIL
+================================================== */
+
+@media (max-width: 360px) {
+
+    #foodDropApp .fd-payment-method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #foodDropApp button.fd-payment-method {
+        min-height: 95px;
+        padding: 15px;
+    }
+
+    #foodDropApp .fd-payment-method strong {
+        font-size: 13px;
+    }
+
+    #foodDropApp .fd-payment-method small {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==================================================
+   18. MEMASTIKAN ELEMEN HIDDEN TETAP TERSEMBUNYI
+================================================== */
+
+#foodDropApp [hidden] {
+    display: none !important;
+}

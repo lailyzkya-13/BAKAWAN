@@ -1,0 +1,288 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff5f3;
+    font-family: 'Poppins', sans-serif;
+    color: #654653;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game-page {
+    width: 100%;
+    max-width: 1440px;
+    margin: auto;
+    padding: 20px;
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.game-brand h1 {
+    font-size: clamp(20px, 3vw, 30px);
+    color: #a75d79;
+    margin: 0;
+}
+
+.game-brand p {
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.btn-kembali {
+    text-decoration: none;
+    color: #75495c;
+    background: #f5d5df;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: clamp(380px, 72vh, 720px);
+    overflow: hidden;
+    border-radius: 22px;
+    background: #a9dce9;
+    border: 4px solid #ffffff;
+    box-shadow: 0 8px 30px rgba(167, 93, 121, 0.15);
+    touch-action: none;
+    user-select: none;
+}
+
+#game-world {
+    position: absolute;
+    inset: 0;
+}
+
+#game-world canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.mission-panel {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 5;
+    width: 260px;
+    max-width: 65%;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255, 248, 244, 0.95);
+    pointer-events: none;
+}
+
+.mission-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #b36c88;
+}
+
+.mission-panel h2 {
+    font-size: 17px;
+    margin: 4px 0;
+}
+
+.mission-panel p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.score-panel {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 5;
+    padding: 12px 18px;
+    background: #fff7f3;
+    border-radius: 12px;
+    font-weight: 700;
+    color: #a75d79;
+    pointer-events: none;
+}
+
+.game-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 9px 16px;
+    background: rgba(38, 54, 45, 0.75);
+    color: white;
+    border-radius: 12px;
+    font-size: 12px;
+    text-align: center;
+    max-width: 50%;
+    pointer-events: none;
+}
+
+.game-actions {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-actions button {
+    min-width: 90px;
+    min-height: 44px;
+    border: 2px solid white;
+    border-radius: 14px;
+    background: #efb7ca;
+    color: #75495c;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.game-actions button:active {
+    transform: scale(0.95);
+}
+
+.joystick {
+    display: none;
+    position: absolute;
+    left: 25px;
+    bottom: 25px;
+    width: 110px;
+    height: 110px;
+    background: rgba(255, 255, 255, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    z-index: 10;
+    touch-action: none;
+}
+
+.joystick-knob {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 46px;
+    height: 46px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+}
+
+.game-instructions {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-top: 18px;
+}
+
+.game-instructions h3 {
+    margin: 0 0 8px;
+    color: #a75d79;
+}
+
+.game-instructions p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+@media (any-pointer: coarse), (max-width: 768px) {
+
+    .joystick {
+        display: block;
+    }
+
+    .game-page {
+        padding: 10px;
+    }
+
+    #game-container {
+        height: 72dvh;
+        min-height: 360px;
+        border-radius: 14px;
+    }
+
+    .mission-panel {
+        top: 10px;
+        left: 10px;
+        padding: 10px;
+        width: 190px;
+    }
+
+    .mission-panel h2 {
+        font-size: 13px;
+    }
+
+    .mission-panel p {
+        font-size: 10px;
+    }
+
+    .score-panel {
+        top: 10px;
+        right: 10px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .game-actions {
+        right: 12px;
+        bottom: 15px;
+        gap: 7px;
+    }
+
+    .game-actions button {
+        min-width: 68px;
+        min-height: 44px;
+        font-size: 11px;
+    }
+
+    .joystick {
+        left: 15px;
+        bottom: 15px;
+        width: 90px;
+        height: 90px;
+    }
+
+    .joystick-knob {
+        width: 38px;
+        height: 38px;
+    }
+
+    .game-hint {
+        bottom: 125px;
+        font-size: 10px;
+        max-width: 70%;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    #game-container {
+        height: 85dvh;
+        min-height: 250px;
+    }
+
+    .game-header {
+        margin-bottom: 8px;
+    }
+
+    .game-brand p {
+        display: none;
+    }
+}

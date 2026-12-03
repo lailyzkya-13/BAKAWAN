@@ -576,3 +576,65 @@ body {
     }
 
 }
+/* =========================================
+   PENYESUAIAN WARNA MATERI DENGAN BERANDA
+========================================= */
+
+body,
+.materi-page {
+    background: #fffaf4;
+}
+
+.materi-heading h1 {
+    color: #174f3f;
+}
+
+.materi-heading h1 span {
+    color: #ed5f7d;
+}
+
+.materi-heading p {
+    color: #71827d;
+}
+
+/* MATERI 1 - HIJAU */
+
+.materi-row > div:nth-child(odd) .materi-card {
+    background: #dceee2 !important;
+}
+
+.materi-row > div:nth-child(odd) .nomor {
+    background: #28735b !important;
+}
+
+/* MATERI 2 - PINK */
+
+.materi-row > div:nth-child(even) .materi-card {
+    background: #f7d9df !important;
+}
+
+.materi-row > div:nth-child(even) .nomor {
+    background: #ed5f7d !important;
+}
+
+/* JUDUL DAN DESKRIPSI */
+
+.materi-card-content h2 {
+    color: #17604a;
+}
+
+.materi-card-content p {
+    color: #62776f;
+}
+
+/* TOMBOL */
+
+.btn-pelajari {
+    background: #ed5f7d;
+    color: #ffffff;
+}
+
+.btn-pelajari:hover {
+    background: #db526f;
+    color: #ffffff;
+}

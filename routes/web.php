@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,7 @@ use App\Http\Controllers\AuthGuruController;
 use App\Http\Controllers\KelolaAktivitasController;
 use App\Http\Controllers\KelolaHubunganEkosistemController;
 use App\Http\Controllers\KelolaPetualanganBangauController;
+use App\Http\Controllers\FoodDropController;
 use App\Http\Controllers\ProdukWirausahaController;
 
 use App\Models\Materi;
@@ -45,7 +47,12 @@ Route::get('/beranda', function () {
         'Komponen Biotik dan Abiotik'
     )->first();
 
-    return view('beranda', compact('materiBiotik'));
+    $materiEkosistem = \App\Models\Materi::find(2);
+
+    return view('beranda', compact(
+        'materiBiotik',
+        'materiEkosistem'
+    ));
 
 })->name('beranda');
 
@@ -168,20 +175,47 @@ Route::get('/aktivitas/hubungan-dalam-ekosistem', [
 ])->name('aktivitas.dua');
 
 
-// AKTIVITAS 3 - PETUALANGAN SI BANGAU
+/* ==========================================
+   AKTIVITAS 3 - MISI SATWA BANUA
+   GAME FOOD DROP TERBARU
+========================================== */
 
-Route::get(
+Route::get('/aktivitas/misi-satwa-banua', [
+    FoodDropController::class,
+    'index'
+])->name('aktivitas.bangau');
+
+
+// Mengalihkan URL lama ke URL terbaru
+
+Route::redirect(
     '/aktivitas/petualangan-bangau',
-    [AktivitasController::class, 'petualanganBangau']
-)->name('aktivitas.bangau');
+    '/aktivitas/misi-satwa-banua'
+);
+
+
+// Cadangan Game Petualangan Bangau 2D
+
+Route::get('/aktivitas/petualangan-bangau-2d', [
+    AktivitasController::class,
+    'petualanganBangau2D'
+])->name('aktivitas.bangau.2d');
+
+
+// Cadangan Game Petualangan Bangau 3D
+
+Route::get('/aktivitas/petualangan-bangau-3d', [
+    AktivitasController::class,
+    'petualanganBangau'
+])->name('aktivitas.bangau.3d');
 
 
 // AKTIVITAS 4 - WIRAUSAHA LAHAN BASAH
 
-Route::get(
-    '/aktivitas/wirausaha-lahan-basah',
-    [AktivitasController::class, 'wirausahaLahanBasah']
-)->name('aktivitas.empat');
+Route::get('/aktivitas/wirausaha-lahan-basah', [
+    AktivitasController::class,
+    'wirausahaLahanBasah'
+])->name('aktivitas.empat');
 
 
 // Aktivitas Mencocokkan
@@ -787,7 +821,7 @@ Route::middleware('auth')->group(function () {
     )->name('guru.kelola-aktivitas.index');
 
 
-    // CREATE
+    // Menambah Aktivitas
 
     Route::post(
         '/guru/kelola-aktivitas',
@@ -795,7 +829,7 @@ Route::middleware('auth')->group(function () {
     )->name('guru.kelola-aktivitas.store');
 
 
-    // UPDATE
+    // Mengedit Aktivitas
 
     Route::put(
         '/guru/kelola-aktivitas/{id}',
@@ -803,7 +837,7 @@ Route::middleware('auth')->group(function () {
     )->name('guru.kelola-aktivitas.update');
 
 
-    // DELETE
+    // Menghapus Aktivitas
 
     Route::delete(
         '/guru/kelola-aktivitas/{id}',
@@ -857,6 +891,7 @@ Route::middleware('auth')->group(function () {
 /* =====================================================
    16. CRUD AKTIVITAS 3 - GURU
    PETUALANGAN SI BANGAU
+   ROUTE PENGELOLAAN GAME LAMA
 ===================================================== */
 
 Route::middleware('auth')
@@ -962,5 +997,191 @@ Route::middleware('auth')
             '/{id}',
             [ProdukWirausahaController::class, 'destroy']
         )->name('destroy');
+
+    });
+
+
+/* =====================================================
+   18. UJI COBA AKTIVITAS 4
+===================================================== */
+
+Route::redirect(
+    '/uji-aktivitas-empat',
+    '/aktivitas/wirausaha-lahan-basah'
+)->name('uji.aktivitas.empat');
+
+
+/* =====================================================
+   19. PREVIEW GAME PETUALANGAN BANGAU 3D
+===================================================== */
+
+Route::get('/game-3d-preview', [
+    AktivitasController::class,
+    'petualanganBangau'
+])->name('game.3d.preview');
+
+
+/* =====================================================
+   20. MISI SATWA BANUA
+   AKUN PEMAIN DAN TOP UP KOIN
+===================================================== */
+
+Route::prefix('misi-satwa-banua/api')
+    ->name('food-drop.')
+    ->group(function () {
+
+        // Registrasi Pemain
+
+        Route::post('/register', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'register'
+        ])->middleware('throttle:5,1');
+
+
+        // Login Pemain
+
+        Route::post('/login', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'login'
+        ])->middleware('throttle:5,1');
+
+
+        // Data Pemain
+
+        Route::get('/me', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'me'
+        ]);
+
+
+        // Logout Pemain
+
+        Route::post('/logout', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'logout'
+        ]);
+
+
+        // Daftar Karakter
+
+        Route::get('/characters', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'characters'
+        ]);
+
+
+        // Membeli Karakter
+
+        Route::post('/characters/buy', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'buyCharacter'
+        ])->middleware('throttle:20,1');
+
+
+        // Memilih Karakter
+
+        Route::post('/characters/select', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'selectCharacter'
+        ]);
+
+
+        // Tutorial Game
+
+        Route::post('/tutorial', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'tutorial'
+        ]);
+
+
+        // Daftar Paket Koin
+
+        Route::get('/packages', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'packages'
+        ]);
+
+
+        // Checkout Pembayaran Midtrans
+
+        Route::post('/checkout', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'checkout'
+        ])->middleware('throttle:5,1');
+
+
+        // Riwayat Pembayaran
+
+        Route::get('/payment/history', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'history'
+        ]);
+
+
+        // Status Pembayaran
+
+        Route::post('/payment/{orderId}/status', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'status'
+        ])->middleware('throttle:30,1');
+
+
+        // Bukti Pembayaran
+
+        Route::get('/payment/{orderId}/receipt', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'receipt'
+        ])->name('payment.receipt');
+
+
+        // Bantuan Pembayaran
+
+        Route::get('/payment/{orderId}/support', [
+            \App\Http\Controllers\CoinPaymentController::class,
+            'support'
+        ])->name('payment.support');
+
+
+        // Menyimpan Hasil Misi
+
+        Route::post('/mission/save', [
+            \App\Http\Controllers\FoodDropPlayerController::class,
+            'saveMission'
+        ])->middleware('throttle:20,1');
+
+    });
+
+
+/* =====================================================
+   21. HASIL GAME MISI SATWA BANUA - GURU
+===================================================== */
+
+Route::middleware('auth')
+    ->prefix('guru/hasil-game')
+    ->name('guru.hasil-game.')
+    ->group(function () {
+
+        // Dashboard Hasil Permainan
+
+        Route::get('/', [
+            \App\Http\Controllers\GuruFoodDropController::class,
+            'index'
+        ])->name('index');
+
+
+        // Ekspor Data dan Kode Pemain
+
+        Route::get('/export', [
+            \App\Http\Controllers\GuruFoodDropController::class,
+            'export'
+        ])->name('export');
+
+
+        // Detail Hasil Permainan Siswa
+
+        Route::get('/{id}', [
+            \App\Http\Controllers\GuruFoodDropController::class,
+            'show'
+        ])->whereNumber('id')->name('show');
 
     });
