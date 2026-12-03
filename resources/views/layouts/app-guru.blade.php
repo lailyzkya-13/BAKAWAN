@@ -43,9 +43,7 @@
             justify-content: space-between;
             padding: 0 30px;
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            top: 0;
-            left: 0;
+            position: relative;
             z-index: 100;
         }
 
@@ -99,23 +97,19 @@
 
         .layout {
             display: flex;
-            margin-top: 70px;
+            min-height: calc(100vh - 70px);
         }
 
         /* ================= SIDEBAR ================= */
 
         .sidebar {
             width: 240px;
-            height: calc(100vh - 70px);
             background-color: #b7e4c7;
             padding: 25px 18px;
-            position: fixed;
-            left: 0;
-            top: 70px;
             display: flex;
             flex-direction: column;
+            flex-shrink: 0;
             box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
-            overflow-y: auto;
         }
 
         /* Judul sidebar */
@@ -173,8 +167,8 @@
         /* ================= CONTENT ================= */
 
         .content {
-            margin-left: 240px;
-            width: calc(100% - 240px);
+            flex: 1;
+            min-width: 0;
             padding: 30px;
         }
 
