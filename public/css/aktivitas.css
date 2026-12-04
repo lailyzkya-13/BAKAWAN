@@ -790,3 +790,28 @@ body {
     display: none !important;
     content: none !important;
 }
+@media (max-width: 767.98px) {
+    .aktivitas-page .aktivitas-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+
+    .aktivitas-page .aktivitas-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 22px !important;
+    }
+
+    .aktivitas-page .aktivitas-card h2 {
+        font-size: 21px !important;
+        overflow-wrap: anywhere;
+    }
+
+    .aktivitas-page .contoh-mini {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

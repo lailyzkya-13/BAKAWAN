@@ -3,8 +3,8 @@
 @section('content')
 
     <!-- ==========================================
-                                 1. HEADER DASHBOARD
-                            ========================================== -->
+                                     1. HEADER DASHBOARD
+                                ========================================== -->
 
     <div class="dashboard-background">
 
@@ -17,8 +17,8 @@
 
 
     <!-- ==========================================
-                                 2. RINGKASAN DATA
-                            ========================================== -->
+                                     2. RINGKASAN DATA
+                                ========================================== -->
 
     <div class="summary-container">
 
@@ -95,8 +95,8 @@
 
     </div>
     <!-- ==========================================
-         MONITORING GAME MISI SATWA BANUA
-    ========================================== -->
+             MONITORING GAME MISI SATWA BANUA
+        ========================================== -->
 
     <div class="dashboard-box" style="margin-bottom: 25px;">
 
@@ -112,16 +112,16 @@
         </div>
 
         <a href="{{ route('guru.hasil-game.index') }}" style="
-                display: inline-flex;
-                align-items: center;
-                gap: 10px;
-                background: #2d6a4f;
-                color: white;
-                padding: 12px 20px;
-                border-radius: 8px;
-                font-weight: 600;
-                text-decoration: none;
-           ">
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 10px;
+                    background: #2d6a4f;
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 8px;
+                    font-weight: 600;
+                    text-decoration: none;
+               ">
 
             <i data-lucide="gamepad-2"></i>
 
@@ -132,65 +132,69 @@
     </div>
 
     <!-- ==========================================
-                                 TOKEN EVALUASI SISWA
-                            ========================================== -->
+                 TOKEN AKSES SISWA
+    ========================================== -->
 
     <div class="dashboard-box" style="margin-bottom: 25px;">
 
         <div class="box-header">
-            <h2>Token Evaluasi Siswa</h2>
-            <p>Buat token untuk akses evaluasi siswa</p>
+            <h2>Token Akses Siswa</h2>
+            <p>Buat token untuk akses evaluasi dan Misi Satwa Banua.</p>
         </div>
 
-    <form action="{{ route('guru.token.buat') }}" method="POST">
-        @csrf
+        <form action="{{ route('guru.token.buat') }}" method="POST">
+            @csrf
 
-        <button type="submit" style="
-                                            background-color: #2d6a4f;
-                                            color: white;
-                                            border: none;
-                                            padding: 12px 20px;
-                                            border-radius: 8px;
-                                            cursor: pointer;
-                                            font-weight: 600;
-                                        ">
-            Buat Token Evaluasi
-        </button>
-    </form>
-            
+            <button type="submit" style="
+                background-color: #2d6a4f;
+                color: white;
+                border: none;
+                padding: 12px 20px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: 600;
+            ">
+                Buat Token Akses
+            </button>
+        </form>
 
-    @if(session('token_baru'))
-        <div style="margin-top: 20px;">
-            <p>Token berhasil dibuat:</p>
+        @if(session('token_baru'))
+            <div style="margin-top: 20px;">
 
-            <h2 style="color: #2d6a4f;">
-                {{ session('token_baru') }}
-            </h2>
+                <p>Token akses berhasil dibuat:</p>
 
-            <p>Bagikan token ini kepada siswa.</p>
-        </div>
-    @endif
+                <h2 style="color: #2d6a4f;">
+                    {{ session('token_baru') }}
+                </h2>
 
-    @if(session('error'))
-        <p style="color: red; margin-top: 15px;">
-            {{ session('error') }}
-        </p>
-    @endif
+                <p>
+                    Bagikan token ini kepada siswa untuk mengakses
+                    evaluasi dan Misi Satwa Banua.
+                </p>
+
+            </div>
+        @endif
+
+        @if(session('error'))
+            <p style="color: red; margin-top: 15px;">
+                {{ session('error') }}
+            </p>
+        @endif
 
     </div>
 
     <!-- ==========================================
 
-                                 3. BAGIAN BAWAH DASHBOARD
-                            ========================================== -->
+                                     3. BAGIAN BAWAH DASHBOARD
+                                ========================================== -->
 
     <div class="dashboard-grid">
 
 
         <!-- ======================================
 
-                                     AKTIVITAS MURID
-                                ======================================= -->
+                                         AKTIVITAS MURID
+                                    ======================================= -->
 
         <div class="dashboard-box">
 
@@ -278,8 +282,8 @@
 
         <!-- ======================================
 
-                                     REKAP NILAI KUIS PER KELAS
-                                ======================================= -->
+                                         REKAP NILAI KUIS PER KELAS
+                                    ======================================= -->
 
         <div class="dashboard-box">
 
@@ -363,8 +367,8 @@
 
 
     <!-- ==========================================
-                                 4. CSS DASHBOARD GURU
-                            ========================================== -->
+                                     4. CSS DASHBOARD GURU
+                                ========================================== -->
 
     <style>
         /* Background Bagian Atas */
@@ -441,8 +445,8 @@
 
 
         /* ======================================
-                                   KARTU RINGKASAN
-                                ====================================== */
+                                       KARTU RINGKASAN
+                                    ====================================== */
 
         .summary-container {
             display: grid;
@@ -509,8 +513,8 @@
 
 
         /* ======================================
-                                   BAGIAN BAWAH DASHBOARD
-                                ====================================== */
+                                       BAGIAN BAWAH DASHBOARD
+                                    ====================================== */
 
         .dashboard-grid {
             display: grid;
@@ -544,8 +548,8 @@
 
 
         /* ======================================
-                                   AKTIVITAS MURID
-                                ====================================== */
+                                       AKTIVITAS MURID
+                                    ====================================== */
         /* FILTER KELAS */
 
         .activity-header {
@@ -625,8 +629,8 @@
 
 
         /* ======================================
-                                   REKAP NILAI KUIS
-                                ====================================== */
+                                       REKAP NILAI KUIS
+                                    ====================================== */
 
         .score-item {
             margin-bottom: 20px;
@@ -678,8 +682,8 @@
 
 
         /* ======================================
-                                   RESPONSIVE
-                                ====================================== */
+                                       RESPONSIVE
+                                    ====================================== */
 
         @media (max-width: 1000px) {
 
@@ -704,8 +708,8 @@
 
 
     <!-- ==========================================
-                                 5. ICON DASHBOARD
-                            ========================================== -->
+                                     5. ICON DASHBOARD
+                                ========================================== -->
 
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 

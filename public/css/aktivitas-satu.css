@@ -1570,3 +1570,46 @@ body {
         grid-column: 1;
     }
 }
+@media (max-width: 767.98px) {
+    .aktivitas-page .objek-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .aktivitas-page .objek-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 120px !important;
+        padding: 8px !important;
+    }
+
+    .aktivitas-page .objek-image {
+        width: 100% !important;
+        height: 85px !important;
+    }
+
+    .aktivitas-page .objek-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        border-radius: 8px;
+    }
+
+    .aktivitas-page .nama-objek {
+        font-size: 13px !important;
+    }
+
+    .aktivitas-page .drag-text {
+        font-size: 11px !important;
+    }
+
+    .aktivitas-page .drop-section {
+        grid-template-columns: 1fr !important;
+    }
+
+    .aktivitas-page .drop-area {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}

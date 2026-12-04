@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
     <title>Aktivitas - BAKAWAN</title>
 
     <!-- GOOGLE FONT -->
@@ -14,8 +15,12 @@
     <!-- BOOTSTRAP -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- HEADER CSS -->
     <link rel="stylesheet" href="{{ asset('css/header.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('css/responsive.css') }}">
+
+    <link rel="stylesheet" href="{{ asset('css/aktivitas.css') }}?v=20261204">
+
 
     <style>
         * {
@@ -355,40 +360,69 @@
         }
 
         /* =====================================
-           RESPONSIF HP
-        ===================================== */
+   TAMPILAN LAPTOP
+===================================== */
 
-        @media (max-width: 600px) {
-            .aktivitas-section {
-                padding: 42px 16px 65px;
+        @media (min-width: 768px) {
+
+            main.aktivitas-section .aktivitas-container .aktivitas-grid {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 20px !important;
+                align-items: stretch !important;
+            }
+
+            main.aktivitas-section .aktivitas-card {
+                width: 100% !important;
+                height: 100% !important;
+                min-height: 420px !important;
+                padding: 34px 30px 28px !important;
+            }
+
+        }
+
+        /* =====================================
+   TAMPILAN HP
+===================================== */
+
+        @media (max-width: 767.98px) {
+
+            main.aktivitas-section {
+                padding: 30px 16px 50px !important;
+            }
+
+            main.aktivitas-section .aktivitas-container .aktivitas-grid {
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 18px !important;
+            }
+
+            main.aktivitas-section .aktivitas-card {
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                padding: 24px !important;
             }
 
             .aktivitas-heading h1 {
-                font-size: 27px;
-            }
-
-            .aktivitas-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .aktivitas-card {
-                min-height: 0;
-                padding: 26px 24px;
+                font-size: 27px !important;
             }
 
             .aktivitas-card h2 {
-                font-size: 21px;
-                min-height: auto;
+                min-height: 0 !important;
+                font-size: 21px !important;
             }
 
             .card-description {
-                min-height: auto;
+                min-height: 0 !important;
+                font-size: 14px !important;
             }
 
             .preview-icons {
-                gap: 16px;
+                flex-wrap: wrap !important;
+                gap: 14px !important;
             }
+
         }
     </style>
 </head>
