@@ -26,6 +26,94 @@
 
     <link rel="stylesheet" href="{{ asset('css/game-food-drop-payment.css') }}">
 
+    <style>
+        /* ==========================================
+       PERBAIKAN INPUT PIN PEMAIN
+    =========================================== */
+
+        #identity .fd-password-field {
+            position: relative !important;
+            display: block !important;
+            width: 100%;
+            padding: 0 !important;
+        }
+
+        #identity .fd-password-field input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0 !important;
+            padding-right: 80px !important;
+        }
+
+        #identity .fd-password-toggle {
+            position: absolute !important;
+            top: 50% !important;
+            right: 10px !important;
+            bottom: auto !important;
+            left: auto !important;
+
+            transform: translateY(-50%) !important;
+
+            width: 44px;
+            height: 44px;
+            padding: 0 !important;
+            margin: 0 !important;
+
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: 12px;
+            background: #f9dce6;
+            color: #b34870;
+
+            cursor: pointer;
+            line-height: 1;
+            z-index: 2;
+
+            transition: background 0.2s ease;
+        }
+
+        #identity .fd-password-toggle i {
+            font-size: 20px;
+            line-height: 1;
+            margin: 0;
+        }
+
+        #identity .fd-password-toggle:hover {
+            background: #f3cbd9;
+        }
+
+        #identity .fd-password-toggle:focus-visible {
+            outline: 2px solid #b34870;
+            outline-offset: 2px;
+        }
+
+        #identity .fd-password-field input::-ms-reveal,
+        #identity .fd-password-field input::-ms-clear {
+            display: none;
+        }
+
+        @media (max-width: 576px) {
+            #identity .fd-password-toggle {
+                width: 36px;
+                height: 36px;
+                right: 8px !important;
+                border-radius: 10px;
+            }
+
+            #identity .fd-password-toggle i {
+                font-size: 18px;
+            }
+
+            #identity .fd-password-field input {
+                padding-right: 60px !important;
+            }
+        }
+    </style>
+
 </head>
 
 <body class="fd-body">
@@ -282,8 +370,20 @@
                         Konfirmasi PIN
                     </label>
 
-                    <input id="playerPinConfirmation" type="password" inputmode="numeric" autocomplete="new-password"
-                        minlength="6" maxlength="6" pattern="[0-9]{6}" required placeholder="Ulangi PIN">
+                    <div class="fd-password-field">
+
+                        <input id="playerPinConfirmation" type="password" inputmode="numeric"
+                            autocomplete="new-password" minlength="6" maxlength="6" pattern="[0-9]{6}" required
+                            placeholder="Ulangi PIN">
+
+                        <button id="toggleConfirmationPin" type="button" class="fd-password-toggle"
+                            aria-label="Tampilkan konfirmasi PIN">
+
+                            <i class="bi bi-eye"></i>
+
+                        </button>
+
+                    </div>
 
                     <div class="fd-notice">
 
@@ -1711,6 +1811,52 @@
 =========================================== -->
 
     <script src="{{ asset('js/game-food-drop.js') }}" defer>
+    </script>
+
+    <!-- ==========================================
+     TOGGLE KONFIRMASI PIN
+=========================================== -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const confirmationInput = document.getElementById(
+                'playerPinConfirmation'
+            );
+
+            const confirmationToggle = document.getElementById(
+                'toggleConfirmationPin'
+            );
+
+            if (!confirmationInput || !confirmationToggle) {
+                return;
+            }
+
+            confirmationToggle.addEventListener('click', function () {
+
+                const isHidden = confirmationInput.type === 'password';
+
+                confirmationInput.type = isHidden
+                    ? 'text'
+                    : 'password';
+
+                const icon = confirmationToggle.querySelector('i');
+
+                if (icon) {
+                    icon.classList.toggle('bi-eye', !isHidden);
+                    icon.classList.toggle('bi-eye-slash', isHidden);
+                }
+
+                confirmationToggle.setAttribute(
+                    'aria-label',
+                    isHidden
+                        ? 'Sembunyikan konfirmasi PIN'
+                        : 'Tampilkan konfirmasi PIN'
+                );
+
+            });
+
+        });
     </script>
 
 </body>
